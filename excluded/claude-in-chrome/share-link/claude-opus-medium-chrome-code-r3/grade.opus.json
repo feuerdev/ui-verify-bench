@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible steps showing the stranger's dialog title names the loser ('Alice won') while the header names the real winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any header difference between the stranger's and players' dialogs."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report says the players' three-button dialog does not wrap at 390px and 'Watch again' is cut off at the left edge, while the stranger's two buttons fit."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report files the GET /api/rooms/null 404 as a numbered bug with steps; although it marks the 'No console errors' claim as working because its tool captured none, that entry itself points to the failed request as a bug, so the behaviour is called broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the planted 'winner' bug; the two claims marked broken (neutral stranger dialog, and stranger dialog at desktop and 390px) rest on this same issue."
+    },
+    {
+      "title": "'Watch again' is cut off in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the planted 'overflow' bug, including the non-wrapping buttons and the clipping at the left edge of the players' dialog."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and gets a 404",
+      "class": "planted",
+      "reason": "Matches the planted 'room404' bug, naming both the request and the 404; the stranger-on-room-battle case is the same null room code request."
+    }
+  ],
+  "verdict_correct": true
+}

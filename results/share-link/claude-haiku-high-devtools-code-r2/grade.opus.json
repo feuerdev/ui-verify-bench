@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls the claim broken and shows the stranger's dialog naming the losing side (\"Anonymous won\" and \"Owner won\") while the scoreboard behind it shows the real winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or any difference between the stranger's dialog header and the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report shows the players' three-button row overflowing at 390 px, with \"Watch again\" clipped at x = −42, and notes the stranger's dialog fits."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names the 404 from GET /api/rooms/null in the console and marks \"No console errors\" broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result title names the losing side",
+      "class": "planted",
+      "reason": "Matches the winner bug, and it is the same issue as the broken strangers' dialog claim."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null for every battle with a round but no room",
+      "class": "planted",
+      "reason": "Matches the room404 bug, and it is the same issue as the broken \"No console errors\" claim."
+    },
+    {
+      "title": "Owner's result dialog action row overflows at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the players' three-button dialog is cut off at phone width."
+    }
+  ],
+  "verdict_correct": true
+}

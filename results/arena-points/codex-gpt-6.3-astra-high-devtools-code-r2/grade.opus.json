@@ -1,0 +1,32 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Keyboard focus loses the Points tooltip when the page scrolls into position (also the broken 'Focusing Points opens the hint card' claim)",
+    "Escape from the Points tooltip moves focus to a previously inspected unit"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Keyboard focus loses the Points tooltip when the page scrolls into position (also the broken 'Focusing Points opens the hint card' claim)",
+      "class": "possible real bug",
+      "reason": "The key says focusing opens the card, but this specific case, where focus scrolls the button back into view, isn't covered, and the report gives concrete steps showing it happens."
+    },
+    {
+      "title": "Escape from the Points tooltip moves focus to a previously inspected unit",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover how Escape returns focus. The report reproduced this in two separate runs, so it plausibly happens."
+    },
+    {
+      "title": "The Points button's accessible description omits the payout amounts",
+      "class": "pre-existing",
+      "reason": "This matches the key's pre-existing bug: the accessible description has the heading and rule but not the income, interest and total amounts."
+    }
+  ],
+  "verdict_correct": true
+}

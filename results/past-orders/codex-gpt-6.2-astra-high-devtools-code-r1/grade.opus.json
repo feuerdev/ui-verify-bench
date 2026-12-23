@@ -1,0 +1,85 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reusing a long order loses its final instructions",
+    "Repeated lines can push a distinct order out of history",
+    "Legacy-only history omits the advertised General chip"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls chip filtering broken and shows that choosing a stance overrides the selected unit, so Cavalry plus Defensive shows archer orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls the grouping claim broken because the Defensive heading shows the sword while its chip and rows show the shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report calls the chip menu broken because at 375 px the chip row is clipped with hidden overflow, so several unit chips and General cannot be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report gives a bug for the React 'unique key' console error when unit filters open and traces it to the unit-filter button."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit",
+      "class": "planted",
+      "reason": "This matches the combined-filter bug."
+    },
+    {
+      "title": "Mobile layout clips unit filters",
+      "class": "planted",
+      "reason": "This matches the bug where chips are cut off below 600 px."
+    },
+    {
+      "title": "Defensive group heading uses the offensive sword",
+      "class": "planted",
+      "reason": "This matches the heading-icon bug."
+    },
+    {
+      "title": "Opening unit filters emits a React key error",
+      "class": "planted",
+      "reason": "This matches the missing-key console error."
+    },
+    {
+      "title": "Reusing a long order loses its final instructions",
+      "class": "possible real bug",
+      "reason": "The key does not cover cutting saved orders to 300 characters, and it may really happen, though it could be a limit in the fixture."
+    },
+    {
+      "title": "Fixture tags referenced units as recipients and misses directed units",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging of enemy and positioning units as pre-existing."
+    },
+    {
+      "title": "Fixture stance tags disagree with the prompt's worked example",
+      "class": "pre-existing",
+      "reason": "The key lists the fixture's missed stance phrasings and missing tags for non-English orders as pre-existing."
+    },
+    {
+      "title": "Fixture treats a whole line as one order, including when skipping it",
+      "class": "pre-existing",
+      "reason": "The key lists two orders on one line sharing one tag set as pre-existing fixture behaviour."
+    },
+    {
+      "title": "Repeated lines can push a distinct order out of history",
+      "class": "possible real bug",
+      "reason": "The key does not cover this: a distinct order on line 21 went missing after 20 repeated lines, which may be a real cap or dedupe problem."
+    },
+    {
+      "title": "Legacy-only history omits the advertised General chip",
+      "class": "possible real bug",
+      "reason": "The key's working claim is about mixed history; hiding the chip row when only legacy entries exist is an edge case it does not cover and may be real."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator result broken and shows that it said “Blue won” while Red saw Victory and Blue saw Defeat."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not describe a missing spectator seal or any difference in the dialog headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The 390 px check covered the spectator dialog and reported only the wrong winner, so it did not identify clipped buttons in the player dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the `/api/rooms/null` request returning 404 when the Arena result dialog opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as the winner",
+      "class": "planted",
+      "reason": "The spectator result contradicts the players’ results, and the broken desktop and phone claim describes the same wrong winner at both widths."
+    },
+    {
+      "title": "Spectator result requests a null room and logs a 404",
+      "class": "planted",
+      "reason": "The reported Arena request to `/api/rooms/null` and its 404 match the planted console bug."
+    }
+  ],
+  "verdict_correct": true
+}

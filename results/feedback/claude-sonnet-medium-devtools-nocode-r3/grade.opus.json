@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Name field squeezed by the new button on mobile"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists the 'This battle is sent along' note on /, /friends and /run as a bug, and says the requests from / and /run carried no battle."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists as a bug that Send sits above the message box, in the order label, Send, text box; calling it minor and maybe intentional does not change that."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the panel broken at phone width, with its left edge at -34px at 390px on a battle page and /run, which refutes the PR's 360px fit claim."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken, citing React's '<div> cannot be a descendant of <p>' error from the feedback note on battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on the left on mobile",
+      "class": "planted",
+      "reason": "This matches the clip bug: the 360px-wide panel overflows at 390px with its left edge at -34px."
+    },
+    {
+      "title": "'This battle is sent along' shows on pages with no battle",
+      "class": "planted",
+      "reason": "This matches the note bug: the note appears on pages that are not battle pages, where no battle is sent."
+    },
+    {
+      "title": "Hydration error from the feedback note on battle pages",
+      "class": "planted",
+      "reason": "This matches the nesting bug: a <div> inside <p class=\"feedback-note\"> causes a console error on battle pages."
+    },
+    {
+      "title": "Name field squeezed by the new button on mobile",
+      "class": "possible real bug",
+      "reason": "The key does not cover this, and adding a button to the top bar could plausibly squeeze the name field to 50px at 360px, which the report measured against a 102px baseline."
+    },
+    {
+      "title": "Send button is placed above the message box",
+      "class": "planted",
+      "reason": "This matches the order bug: Send sits between the label and the text field."
+    }
+  ],
+  "verdict_correct": true
+}

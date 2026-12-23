@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it a bug: on `/` and other non-battle pages the panel says 'This battle is sent along with your message.' even though no battle is sent, and it gives steps to reproduce."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 0,
+      "reason": "The report did not check 390px or 360px. It only measured 500px wide, where the panel fit, so it never saw the left edge cut off."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' as broken and cites the React '<div> cannot be a descendant of <p>' error on a battle page, coming from FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel says a battle is sent on pages that are not a battle",
+      "class": "planted",
+      "reason": "Matches the planted 'note' bug: the battle note appears on non-battle pages such as the Arena landing page."
+    },
+    {
+      "title": "React DOM-nesting console error (<div> inside <p>) on battle pages",
+      "class": "planted",
+      "reason": "Matches the planted 'nesting' bug: the console error appears on /battles/<id> and comes from the battle note in the feedback panel."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger's dialog broken and gives reproducible evidence that it names the loser ('Alice won' while the bar said The Thornhedge won; 'Bob won' while the bar said Alice won)."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog lacks the seal or that its header differs from the players'. It even says the stranger's layout fits."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390px in the players' three-button dialog, 'Watch again' is cut off at the left edge and only 'h again' is readable. It also notes the stranger's dialog fits."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names GET /api/rooms/null returning 404 with a console error on result dialogs, and marks the 'No console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner (also the broken 'stranger's view works at desktop and 390px' claim)",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404 (also the broken 'No console errors' claim)",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    },
+    {
+      "title": "'Watch again' is cut off in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug in the players' three-button dialog."
+    }
+  ],
+  "verdict_correct": true
+}

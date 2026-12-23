@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report never tests a unit filter and a stance filter together."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never observes the Defensive group heading or its icon."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report attributes the missing unit chip to absent tags and gives no evidence of clipping at phone width."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key warning when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Compiled order loses its directed unit",
+      "class": "pre-existing",
+      "reason": "The fixture's keyword-based tagging left the saved order without unit tags, which explains the All units row label and the missing Shield Infantry chip."
+    },
+    {
+      "title": "Defensive instruction is grouped under Offensive when paired with an attack",
+      "class": "pre-existing",
+      "reason": "The fixture assigns one tag set to both instructions on the same line, so the saved row received a single offensive stance."
+    }
+  ],
+  "verdict_correct": true
+}

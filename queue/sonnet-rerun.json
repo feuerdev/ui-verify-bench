@@ -1,0 +1,218 @@
+[
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "low",
+    "browser": "playwright-cli",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "low",
+    "browser": "playwright-mcp",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "firefox-devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "firefox-devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "playwright-cli",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "playwright-cli",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "playwright-mcp-firefox",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "playwright-mcp-firefox",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "firefox-devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "firefox-devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "playwright-mcp-firefox",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "playwright-mcp-firefox",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "low",
+    "browser": "playwright-cli",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "low",
+    "browser": "playwright-mcp",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "firefox-devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "firefox-devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "playwright-cli",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "playwright-mcp-firefox",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "playwright-mcp-firefox",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "low",
+    "browser": "playwright-cli",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "firefox-devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "firefox-devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "playwright-mcp-firefox",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "sonnet",
+    "effort": "medium",
+    "browser": "playwright-mcp-firefox",
+    "code": true,
+    "rep": 2
+  }
+]

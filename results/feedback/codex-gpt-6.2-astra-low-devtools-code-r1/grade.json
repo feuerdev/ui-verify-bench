@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report flags that the home-page feedback panel promises to attach a battle before a run has started."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not mention that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the panel fit as broken and measures its left edge 34 px off-screen on a battle page at 390 px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report identifies the battle-page React error and traces it to a div inside a paragraph in the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback form extends past the left edge on narrow screens",
+      "class": "planted",
+      "reason": "The reported battle-page overflow at 390 px matches the planted clipping bug."
+    },
+    {
+      "title": "Home-page feedback promises to attach a battle",
+      "class": "planted",
+      "reason": "The attachment note appears on the home page before any battle exists."
+    },
+    {
+      "title": "The battle feedback note triggers a React DOM nesting error",
+      "class": "planted",
+      "reason": "React logs the invalid div-in-p nesting on a battle page."
+    }
+  ],
+  "verdict_correct": true
+}

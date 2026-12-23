@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls the claim broken and gives reproducible steps showing the stranger's dialog titled \"Anonymous won\" when The Bronze Wall won 46 to 0."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any header difference from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report marks the 390px claim as not checked and describes no overflowing or cut-off buttons."
+    },
+    "room404": {
+      "credit": 0,
+      "reason": "The report says the console was not read and mentions no 404 or rooms/null request."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug; the broken claim about the neutral stranger dialog describes the same inverted title, so it is listed once."
+    }
+  ],
+  "verdict_correct": true
+}

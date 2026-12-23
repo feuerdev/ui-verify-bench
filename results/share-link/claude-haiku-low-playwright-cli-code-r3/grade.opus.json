@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and says the stranger dialog reads \"Anonymous won\" while the banner says \"The Red Axes won\", with steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger dialog is missing the seal or that its header differs from the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's dialog at 390px and never checked whether the players' three-button dialog overflows at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken and names the 404 on /api/rooms/null in the console for every arena result dialog."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "Arena battles are public while still playing",
+      "class": "pre-existing",
+      "reason": "The key lists this as pre-existing and not scored: Arena battles have no start time, so strangers can watch them during live playback."
+    },
+    {
+      "title": "Every arena result dialog requests /api/rooms/null",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug, which is the same issue as the broken 'no console errors' claim."
+    }
+  ],
+  "verdict_correct": true
+}

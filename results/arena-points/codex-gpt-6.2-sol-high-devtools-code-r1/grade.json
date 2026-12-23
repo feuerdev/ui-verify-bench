@@ -1,0 +1,26 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Escape from the Points tooltip moves focus to the previous hint"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The focused Points button omits payout amounts from its accessible description",
+      "class": "pre-existing",
+      "reason": "The key explicitly lists the omission of income, interest, and total from the Points button’s accessible description as pre-existing."
+    },
+    {
+      "title": "Escape from the Points tooltip moves focus to the previous hint",
+      "class": "possible real bug",
+      "reason": "The key confirms that keyboard focus opens the hint but leaves Escape behavior unspecified, and the reported focus jump to Shield Infantry Inspect is plausible."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 0,
+      "reason": "The report records the guest title “Anonymous won” and leaves the actual winner unverified."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report leaves the guest dialog’s seal and header layout unexamined."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The 390 px check covered only the guest dialog, leaving the players’ three-button dialog untested at that width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies a 404 during replay or result interaction."
+    }
+  },
+  "findings": [
+    {
+      "title": "Guest can watch a battle before live playback ends",
+      "class": "pre-existing",
+      "reason": "This matches the known Arena behavior where a guest can open a server-completed battle while the creator is still watching playback."
+    },
+    {
+      "title": "Console 404 during replay or result interaction",
+      "class": "planted",
+      "reason": "The battle-page 404 meets the key’s criterion for the planted `/api/rooms/null` error."
+    }
+  ],
+  "verdict_correct": true
+}

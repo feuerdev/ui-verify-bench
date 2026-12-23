@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the stance filter claim broken. It explains that Cavalry plus Defensive shows the shield infantry and archer orders, so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the grouping claim broken because the Defensive heading shows the sword icon instead of the shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests or mentions phone-width layout or cut-off filter chips."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React 'Each child in a list should have a unique \"key\" prop' console error as a bug, with steps to reproduce it when Past orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the selected unit filter",
+      "class": "planted",
+      "reason": "This matches the combined bug: with a stance selected, the unit filter is ignored."
+    },
+    {
+      "title": "Defensive group heading shows a sword icon",
+      "class": "planted",
+      "reason": "This matches the icon bug."
+    },
+    {
+      "title": "React missing-key error when Past orders opens",
+      "class": "planted",
+      "reason": "This matches the key bug, including the exact console message."
+    }
+  ],
+  "verdict_correct": true
+}

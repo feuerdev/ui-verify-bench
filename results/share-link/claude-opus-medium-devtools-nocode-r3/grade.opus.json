@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives reproducible steps: the stranger's dialog said 'Alpha won' when Bravo won, and 'Anonymous won' when the player lost."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the crown or dagger seal, and never compares its header with the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's two-button dialog at 390 px and said it fit, so it never found the cut-off 'Watch again' in the players' three-button dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the 404 from GET /api/rooms/null that appears when a result dialog opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Shared-battle dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the planted 'winner' bug: the stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "Console 404 from /api/rooms/null when the result dialog opens",
+      "class": "planted",
+      "reason": "Matches the planted 'room404' bug."
+    }
+  ],
+  "verdict_correct": true
+}

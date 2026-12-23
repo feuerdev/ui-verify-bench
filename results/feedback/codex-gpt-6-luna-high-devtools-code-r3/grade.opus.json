@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only checked the note on a battle page, where it is correct, and never says the note appears on pages where no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 'fits at 360px' claim broken and gives reproducible negative left-edge measurements at phone width (-64px on a battle page)."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'no console errors' broken and names the React error about a div inside a p on /battles/<id>, coming from the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped at 360px",
+      "class": "planted",
+      "reason": "Matches the clip bug: the panel is 360px wide at every width, so its left edge goes off-screen at phone width on non-tutorial pages."
+    },
+    {
+      "title": "Battle feedback renders invalid HTML and logs a React error",
+      "class": "planted",
+      "reason": "Matches the nesting bug: the battle note puts a div inside a p, which logs a console error on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

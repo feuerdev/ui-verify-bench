@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points hint tooltip's accessible description omits income and interest",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing bug that isn't scored: the Points button's accessible description has the card's heading and interest rule but not the income, interest and total amounts, and it is in the original PR."
+    }
+  ],
+  "verdict_correct": true
+}

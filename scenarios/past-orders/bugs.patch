@@ -1,0 +1,53 @@
+diff --git a/apps/web/src/components/plan.tsx b/apps/web/src/components/plan.tsx
+index 56382d4..88c17ad 100644
+--- a/apps/web/src/components/plan.tsx
++++ b/apps/web/src/components/plan.tsx
+@@ -100,7 +100,7 @@ function groupByStance(orders: PastOrder[]): OrderGroup[] {
+   const other = orders.filter((order) => order.stance === null);
+   return [
+     { id: "offensive", label: "Offensive", icon: "sword", items: offensive },
+-    { id: "defensive", label: "Defensive", icon: "shield", items: defensive },
++    { id: "defensive", label: "Defensive", icon: "sword", items: defensive },
+     { id: "other", label: "Other", icon: null, items: other },
+   ].filter((group) => group.items.length > 0);
+ }
+@@ -156,7 +156,7 @@ export function TacticsField({
+       activeUnit === "all" ||
+       (activeUnit === "general" ? order.units.length === 0 : order.units.includes(activeUnit));
+     const stanceMatch = activeStance === "all" || order.stance === activeStance;
+-    return unitMatch && stanceMatch;
++    return activeStance === "all" ? unitMatch : stanceMatch;
+   });
+ 
+   const grouped = activeStance === "all" && visible.some((order) => order.stance !== null);
+@@ -255,7 +255,6 @@ export function TacticsField({
+                   </button>
+                   {presentUnits.map((type) => (
+                     <button
+-                      key={type}
+                       type="button"
+                       className="chip"
+                       aria-pressed={activeUnit === type}
+diff --git a/apps/web/src/styles/controls.css b/apps/web/src/styles/controls.css
+index de6fbc1..53df430 100644
+--- a/apps/web/src/styles/controls.css
++++ b/apps/web/src/styles/controls.css
+@@ -750,6 +750,18 @@
+     font-style: italic;
+   }
+ 
++  @media (width < 600px) {
++    .past-orders-filters {
++      flex-wrap: nowrap;
++      overflow: hidden;
++    }
++
++    .past-orders-filters .chip {
++      flex: none;
++      white-space: nowrap;
++    }
++  }
++
+   .tactics-aside {
+     display: flex;
+     flex-wrap: wrap;

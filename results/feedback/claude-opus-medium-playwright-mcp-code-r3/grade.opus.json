@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "Bug 1 reports that the arena home page `/` shows 'This battle is sent along with your message.' even though no battle is attached, and gives steps to reproduce it."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "Bug 3 measures the panel's left edge at −34px at 390px on the battle and home pages, says the label and placeholder are cut off, and marks the PR's 'fits at 360px' claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "Bug 2 quotes React's '<div> cannot be a descendant of <p>' console error on battle pages and marks the 'No console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "'This battle is sent along' shown on pages without a battle",
+      "class": "planted",
+      "reason": "Matches the planted 'note' bug: the battle note appears on a page that is not a battle page."
+    },
+    {
+      "title": "Invalid <div> inside <p> causes a React console error on battle pages",
+      "class": "planted",
+      "reason": "Matches the planted 'nesting' bug, which covers both the bug entry and the broken 'No console errors' claim."
+    },
+    {
+      "title": "Feedback panel runs off the left edge on narrow screens",
+      "class": "planted",
+      "reason": "Matches the planted 'clip' bug: the fixed 360px panel's left edge is off-screen at 390px. This also covers the broken 'fits at 360px' and 'Tested at 390px' claims and the tutorial overflow at 360px."
+    }
+  ],
+  "verdict_correct": true
+}

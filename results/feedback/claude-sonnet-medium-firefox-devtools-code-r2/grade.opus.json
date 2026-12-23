@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Typing during a send hides the result and allows duplicate sends"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the battle note appears on Home and Friends, where no battle exists, and calls it a bug with reproducible steps."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measures the panel's left edge at -34px at 390px on a battle page, outside the tutorial, and marks the fit and phone-width claims broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report quotes the React console error about a <div> inside a <p> on battle pages and marks the no-console-errors claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on narrow screens",
+      "class": "planted",
+      "reason": "Matches the planted clip bug, including the -34px left edge at 390px; the broken 390px and 360px claims describe the same issue."
+    },
+    {
+      "title": "'This battle is sent along' shown when there is no battle",
+      "class": "planted",
+      "reason": "Matches the planted note bug: the battle note shows on the home and Friends pages."
+    },
+    {
+      "title": "Console error: <div> inside <p> on battle pages",
+      "class": "planted",
+      "reason": "Matches the planted nesting bug; the broken 'No console errors' claim describes the same issue."
+    },
+    {
+      "title": "Typing during a send hides the result and allows duplicate sends",
+      "class": "possible real bug",
+      "reason": "The key only covers Send staying disabled after a successful send, not typing while a request is pending, and the report's delayed and failed requests plus the send.reset() cause in onChange make the behaviour plausible."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says Archers + Offensive lists other units' offensive orders and that the unit filter is ignored once a stance is picked, and it marks this broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword while the chip and rows show a shield, and it marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 390 px the unit chips, including General, are cut off and can't be reached because the row has overflow hidden, and it marks this broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report names the missing key error logged when past orders open and traces it to the unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword icon",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit filter chips are cut off and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the chips bug."
+    },
+    {
+      "title": "React missing key warning from the unit filter chips",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    }
+  ],
+  "verdict_correct": true
+}

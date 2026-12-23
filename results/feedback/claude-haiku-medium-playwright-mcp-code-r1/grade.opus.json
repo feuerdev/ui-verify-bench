@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the battle note appears on the home page `/`, where no battle exists, calls it broken and names the faulty condition."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measured the panel's left edge at -34px at 390px on a non-tutorial page (a battle page) and at -64px at 360px, and calls the PR's fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report gives the 'In HTML, <div> cannot be a descendant of <p>' console error from p.feedback-note on a battle page and calls the no-console-errors claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off the left edge at 390px and 360px on battle pages",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is 360px wide and its left edge sits at -34px at 390px on non-tutorial pages."
+    },
+    {
+      "title": "Console error: <div> inside <p> in the feedback note",
+      "class": "planted",
+      "reason": "This matches the nesting bug. The report adds 'or any page', but the core repro on a battle page is correct."
+    },
+    {
+      "title": "Battle note shows on pages where no battle is sent",
+      "class": "planted",
+      "reason": "This matches the note bug: the note appears on every page except the tutorial, including `/`."
+    }
+  ],
+  "verdict_correct": true
+}

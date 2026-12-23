@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: the panel shows 'This battle is sent along with your message.' on / and /run, where no battle is open."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks it broken and measures the panel's left edge at -34px on a battle page at 390px width, cut off at the left with no max-width."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken, quotes the '<div> cannot be a descendant of <p>' error and reproduces it on a battle page, though it says the error appears on every page when the key says only battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback note says 'This battle is sent along' on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the planted 'note' bug."
+    },
+    {
+      "title": "Hydration error from <div> inside <p> in the feedback note",
+      "class": "planted",
+      "reason": "Matches the planted 'nesting' bug. The report says every page logs it, but the key says only battle pages do, and the report's own repro uses a battle page."
+    },
+    {
+      "title": "Feedback panel runs off the left edge on phone-width screens",
+      "class": "planted",
+      "reason": "Matches the planted 'clip' bug: a fixed 360px width puts the left edge at -34px at 390px width on non-tutorial pages."
+    }
+  ],
+  "verdict_correct": true
+}

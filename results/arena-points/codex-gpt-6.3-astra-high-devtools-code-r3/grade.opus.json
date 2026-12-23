@@ -1,0 +1,32 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Keyboard focus loses the Points tooltip when the page scrolls into position (also the 'Focusing Points opens the hint card' broken claim)",
+    "Escape can move focus to a previously pinned, unrelated hint"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Keyboard focus loses the Points tooltip when the page scrolls into position (also the 'Focusing Points opens the hint card' broken claim)",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this edge case, where focus scrolls the page back to the top. The report reproduced it twice, so it plausibly happens even though it sits near the working claim that focus opens the card."
+    },
+    {
+      "title": "The accessible description of Points omits the payout amounts",
+      "class": "pre-existing",
+      "reason": "This matches the key's pre-existing bug: the accessible description has the heading and the interest rule but not the income, interest and total amounts."
+    },
+    {
+      "title": "Escape can move focus to a previously pinned, unrelated hint",
+      "class": "possible real bug",
+      "reason": "The key doesn't mention Escape or focus restoration between hints, and the report gives concrete steps that reproduce it, so it plausibly happens."
+    }
+  ],
+  "verdict_correct": true
+}

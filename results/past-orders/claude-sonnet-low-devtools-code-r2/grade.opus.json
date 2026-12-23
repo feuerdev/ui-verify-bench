@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says that choosing Offensive with Cavalry selected shows Archers and army-wide orders. It marks the unit and stance filter claims broken and gives reproduction steps."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword instead of a shield. It marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 360px the Archers chip is clipped and General is off screen with no way to scroll to it. It lists this as a bug and marks the unit chips claim broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React 'Each child in a list should have a unique \"key\" prop' console error that appears when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter overrides unit filter",
+      "class": "planted",
+      "reason": "This matches the combined-filter bug."
+    },
+    {
+      "title": "Unit chips clipped and unreachable on phones",
+      "class": "planted",
+      "reason": "This matches the chips responsive bug."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "This matches the icon bug."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "This matches the key console bug."
+    },
+    {
+      "title": "Fixture heuristic mis-tags some orders (dev only)",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword-tagging errors as pre-existing and not scored."
+    }
+  ],
+  "verdict_correct": true
+}

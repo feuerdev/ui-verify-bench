@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report never describes the unit filter being ignored when a stance is selected; it marks both the unit and stance filters as working."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report says the icons match the PR and only notes the shield was not visually confirmed, without noticing that the Defensive heading shows a sword."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not mention phone width or any filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React 'Each child in a list should have a unique \"key\" prop' console error from the unit chips as a bug, with steps to reproduce it."
+    }
+  },
+  "findings": [
+    {
+      "title": "React key warning from unit filter chips in Past orders",
+      "class": "planted",
+      "reason": "Matches the planted 'key' bug: the missing key on the unit chips logs React's console error when past orders open."
+    },
+    {
+      "title": "Fixture marks a multi-clause line as army-wide when it contains 'Everyone'",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging quirks as not scored, including that several orders on one line share one tag set."
+    }
+  ],
+  "verdict_correct": true
+}

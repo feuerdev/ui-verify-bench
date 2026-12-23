@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives reproducible steps: Cavalry + Defensive shows an Archers-only order and an army-wide order, so the unit filter is ignored once a stance is selected."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report only checks the sword and shield SVGs on the filter chips and never says the Defensive group heading shows a sword."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never mentions chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists as a bug that opening Past orders logs React's \"Each child in a list should have a unique key prop\" error, with reproduction steps."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the active unit filter",
+      "class": "planted",
+      "reason": "Matches the 'combined' planted bug: with a stance selected, orders from other units appear."
+    },
+    {
+      "title": "Opening grouped Past orders triggers a React list-key error",
+      "class": "planted",
+      "reason": "Matches the 'key' planted bug: React's missing-key console error when Past orders opens."
+    }
+  ],
+  "verdict_correct": true
+}

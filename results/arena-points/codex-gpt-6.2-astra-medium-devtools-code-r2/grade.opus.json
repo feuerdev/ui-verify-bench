@@ -1,0 +1,21 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Moving the pointer away hides the Points hint while the button still has keyboard focus"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Moving the pointer away hides the Points hint while the button still has keyboard focus",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover what happens when the pointer leaves while Points still has keyboard focus. The report gives specific steps and saw it happen, and tooltips that close on mouseleave without checking focus are a common real bug, so this isn't contradicted by the working claims."
+    }
+  ],
+  "verdict_correct": true
+}

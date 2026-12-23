@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the home-page panel wrongly shows 'This battle is sent along with your message.' when no battle is open, and calls this broken."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the panel broken at phone widths and measures its left edge 34px off-screen on a battle page at 390px, which matches the key."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report gives the React console error on the battle page about a div inside a p in the feedback note, and marks the 'no console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This is the clip bug: the panel stays 360px wide, so on a battle page at 390px its left edge sits at -34px."
+    },
+    {
+      "title": "Feedback on the home page incorrectly claims a battle is attached",
+      "class": "planted",
+      "reason": "This is the note bug: the battle notice appears on a page that is not a battle page."
+    },
+    {
+      "title": "Battle page logs invalid HTML nesting error",
+      "class": "planted",
+      "reason": "This is the nesting bug: React's error about a div inside a p, logged on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

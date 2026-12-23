@@ -1,0 +1,63 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "General disappears when only army-wide orders remain"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the interaction broken and shows that an army-wide order remains visible with both Archers and Offensive selected."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report identifies the sword on the Defensive group heading and confirms that defensive order rows still show shields."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report reproduces the clipping at 390 px and identifies several unreachable unit chips, including General."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report reproduces React's missing list-key warning when Past Orders opens with a unit-tagged order."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filtering ignores the selected unit",
+      "class": "planted",
+      "reason": "The army-wide order appears with Archers and Offensive both selected, demonstrating that the stance selection overrides the unit filter."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "The Defensive heading uses the same sword icon as the Offensive heading."
+    },
+    {
+      "title": "Unit filter chips are clipped on mobile",
+      "class": "planted",
+      "reason": "At 390 px, hidden horizontal overflow makes several chips unreachable."
+    },
+    {
+      "title": "General disappears when only army-wide orders remain",
+      "class": "possible real bug",
+      "reason": "The report describes the entire unit filter row disappearing after the last unit-specific order is removed, an army-wide-only state the key does not specifically cover."
+    },
+    {
+      "title": "Fixture tagging misidentifies directed units and misses non-English orders",
+      "class": "pre-existing",
+      "reason": "The key explicitly identifies keyword tagging of enemy or positioning units and missing tags on non-English orders as fixture limitations."
+    },
+    {
+      "title": "Opening Past Orders logs a React list-key error",
+      "class": "planted",
+      "reason": "Opening the populated menu produces React's unique-key warning in both Arena and Friends."
+    }
+  ],
+  "verdict_correct": true
+}

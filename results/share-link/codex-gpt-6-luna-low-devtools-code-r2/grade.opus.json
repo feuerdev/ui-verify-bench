@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 0,
+      "reason": "The report marks the stranger's \"Guest won\" dialog as working and never compares it with the result the players saw, so it never flags the wrong winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions that the stranger's dialog is missing the seal, and never compares its header with the players' header."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report marks the 390px layout as not checked because the viewport resized to 500px, so it never saw the players' buttons get cut off."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"no console errors\" as broken and files a bug naming the 404 on GET /api/rooms/null."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result requests a room named \"null\" (404 on /api/rooms/null)",
+      "class": "planted",
+      "reason": "This matches the room404 planted bug, which logs a 404 for rooms/null in the console and network log."
+    }
+  ],
+  "verdict_correct": true
+}

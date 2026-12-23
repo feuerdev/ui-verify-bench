@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger's dialog broken because its title reads 'Anonymous won' while The Grey Fletchers won, and it gives reproduction steps."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or any difference between the stranger's and the players' dialog headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the two-button stranger dialog at 390px and said it fits; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the GET /api/rooms/null 404 on arena result dialogs."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result title names the wrong side",
+      "class": "planted",
+      "reason": "Matches the winner bug: a stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "Arena battles are public while still in progress",
+      "class": "pre-existing",
+      "reason": "The key lists this as an original-PR issue: Arena battles have no start time, so strangers can watch them early."
+    },
+    {
+      "title": "Battle result page requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the room404 bug, including the 'No console errors' claim marked broken."
+    }
+  ],
+  "verdict_correct": true
+}

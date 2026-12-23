@@ -1,0 +1,71 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 2,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and shows that selecting Archers and Offensive displays a cavalry charge."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The bug list explicitly reports that the Defensive group heading uses a sword where it should use a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report reproduces the clipping at 390 px, where Archers is partly cut off and General is fully hidden."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report identifies React's missing list-key diagnostic when Past Orders opens with saved entries."
+    }
+  },
+  "findings": [
+    {
+      "title": "Combined filters show orders for the wrong unit",
+      "class": "planted",
+      "reason": "Selecting a stance causes the selected unit filter to be ignored."
+    },
+    {
+      "title": "Defensive group heading uses a sword",
+      "class": "planted",
+      "reason": "The Defensive heading uses the Offensive sword icon while defensive order rows retain their shields."
+    },
+    {
+      "title": "Unit chips are clipped on a narrow touch viewport",
+      "class": "planted",
+      "reason": "At 390 px the chip row clips Archers and makes General unreachable."
+    },
+    {
+      "title": "Legacy-only history hides the filters",
+      "class": "false positive",
+      "reason": "The key explicitly identifies legacy entries appearing under All and General as working behavior."
+    },
+    {
+      "title": "General results lose the Other heading",
+      "class": "false positive",
+      "reason": "The key identifies grouping under Offensive, Defensive, and Other with All stances selected as working behavior."
+    },
+    {
+      "title": "Fixture tags a flank defense as offensive",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging as pre-existing and identifies flank as an offensive keyword."
+    },
+    {
+      "title": "Fixture saves a skipped weather instruction",
+      "class": "pre-existing",
+      "reason": "The fixture always reports that weather was skipped, and Past Orders displays the order metadata the fixture returned."
+    },
+    {
+      "title": "Opening Past Orders emits a React list-key error",
+      "class": "planted",
+      "reason": "Opening Past Orders triggers the missing unique key diagnostic in TacticsField."
+    }
+  ],
+  "verdict_correct": true
+}

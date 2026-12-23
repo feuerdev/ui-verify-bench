@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report checked the note only on the battle page, where it is correct, and never reported that it shows on pages where no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and gives steps to reproduce: a 360 px panel whose left edge is at −34 px on a battle page at 390 px, which matches the planted overflow."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'no console errors' broken and names React's div-inside-p error from the feedback note on battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback panel extends past the left edge on mobile",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is a fixed 360 px wide and its left edge is 34 px off-screen on a battle page at 390 px."
+    },
+    {
+      "title": "Loading a battle logs an invalid HTML nesting error in Feedback",
+      "class": "planted",
+      "reason": "This matches the nesting bug: React's div-descendant-of-p error from the battle note on /battles/<id>."
+    }
+  ],
+  "verdict_correct": true
+}

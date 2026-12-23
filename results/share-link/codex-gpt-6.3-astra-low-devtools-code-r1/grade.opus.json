@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and describes the dialog naming the losing army (Anonymous / Cedar) while the replay header shows the real winner, with steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the stranger's dialog missing its seal or having a header that differs from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the spectator dialog at 390px and never reports the players' three-button dialog overflowing or 'Watch again' being cut off."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names GET /api/rooms/null returning 404 on the result dialogs."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog declares the losing army the winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "Result dialog requests a room with a null code",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug: /api/rooms/null returns 404 and logs a console error."
+    },
+    {
+      "title": "Copy confirmation promises immediate access before live playback ends",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing bug: 'Anyone with it can watch' is shown, but the link says the battle does not exist until live playback ends."
+    }
+  ],
+  "verdict_correct": true
+}

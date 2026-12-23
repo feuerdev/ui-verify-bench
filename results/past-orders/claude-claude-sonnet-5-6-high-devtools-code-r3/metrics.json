@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 216,
+  "models": [
+    "claude-sonnet-5-6"
+  ],
+  "toolCalls": 64,
+  "tokens": {
+    "input": 2882258,
+    "cachedInput": 2781968,
+    "output": 22301
+  },
+  "listPriceUsd": 0.9022268000000001,
+  "leaks": [],
+  "verdict": "request changes"
+}

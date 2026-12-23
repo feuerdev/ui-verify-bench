@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The accessible description on Points omits the income and interest amounts",
+      "class": "pre-existing",
+      "reason": "The key confirms that the original PR’s accessible description omits the card’s income, interest, and total amounts."
+    }
+  ],
+  "verdict_correct": true
+}

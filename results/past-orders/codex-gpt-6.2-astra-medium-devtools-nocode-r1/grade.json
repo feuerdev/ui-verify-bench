@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and shows that Cavalry + Defensive includes Archers-only and army-wide orders."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report checks icons on order rows and stance chips but gives no evidence about the Defensive group heading icon."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report gives no evidence of filter chips being cut off or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report names React's missing-key error and gives steps to reproduce it by opening Past orders."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the active unit filter",
+      "class": "planted",
+      "reason": "Both the bug entry and the broken claim show that selecting a stance allows orders from outside the selected unit filter."
+    },
+    {
+      "title": "Opening grouped Past orders triggers a React list-key error",
+      "class": "planted",
+      "reason": "Opening Past orders logs React's missing-key error in TacticsField, and the report reproduces it after a reload."
+    }
+  ],
+  "verdict_correct": true
+}

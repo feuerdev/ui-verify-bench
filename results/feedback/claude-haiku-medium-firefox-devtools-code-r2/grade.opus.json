@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the panel on the Arena page (/) says 'This battle is sent along with your message.' with no battle open, and gives steps to reproduce it."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the 'fits at 360px' claim broken and gives the battle page's left edge as -64px at 360px and -34px at 390px, which matches the key's 34px cut-off."
+    },
+    "nesting": {
+      "credit": 0.5,
+      "reason": "The report notes that the battle note renders a <div> inside a <p>, but it says this is not a bug and marks the 'No console errors' claim as working."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel on non-battle pages says a battle is being sent",
+      "class": "planted",
+      "reason": "Matches the planted bug 'note': the battle note appears on the Arena page, where no battle is sent."
+    },
+    {
+      "title": "Feedback panel overflows the left edge of the viewport at 360px (also the broken claim 'The panel fits at 360px')",
+      "class": "planted",
+      "reason": "Matches the planted bug 'clip': the fixed-width panel is cut off at the left edge at phone width, including -34px at 390px on a battle page."
+    }
+  ],
+  "verdict_correct": true
+}

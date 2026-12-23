@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows that the guest dialog names the losing side in both a Friends duel and an Arena battle."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or a difference between the player and spectator dialog headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checks the spectator dialog at 390 px and gives no evidence that the player dialog's buttons are clipped at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the GET /api/rooms/null request and its 404 in both owner and spectator Arena results."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result names the losing side as the winner",
+      "class": "planted",
+      "reason": "The guest dialog reverses the winner shown in the participant's result."
+    },
+    {
+      "title": "Opening a result sends a room lookup with a null code",
+      "class": "planted",
+      "reason": "Opening an Arena result triggers the planted room lookup, which returns a 404 and logs a console error."
+    }
+  ],
+  "verdict_correct": true
+}

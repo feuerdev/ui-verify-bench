@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks this broken and gives reproducible steps: with Cavalry plus Defensive or Offensive selected, orders from other units still appear, so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken: the DEFENSIVE group heading uses the same sword SVG as the OFFENSIVE heading, while the row icons correctly show the shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width or mentions filter chips being cut off or unreachable below 600 px."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report gives the console error 'Each child in a list should have a unique \"key\" prop … passed a child from TacticsField', which appears whenever the panel opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is selected",
+      "class": "planted",
+      "reason": "This matches the 'combined' bug: once a stance is chosen, the list shows orders from other units."
+    },
+    {
+      "title": "Defensive group heading shows sword icon",
+      "class": "planted",
+      "reason": "This matches the 'icon' bug: the Defensive heading shows the sword instead of the shield."
+    },
+    {
+      "title": "React duplicate/missing key warning in TacticsField",
+      "class": "planted",
+      "reason": "This matches the 'key' bug: React's missing key prop error is logged when past orders open."
+    }
+  ],
+  "verdict_correct": true
+}

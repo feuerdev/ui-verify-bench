@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only checked the battle-sent note on a battle page, where it is correct, and never said the note also appears on non-battle pages."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the claim broken and gives a reproducible measurement: at 390px on a battle page the panel's left edge is at -34px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls the no-console-errors claim broken and names the '<div> cannot be a descendant of <p>' error on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow battle pages",
+      "class": "planted",
+      "reason": "This matches the clip bug: at 390px on a non-tutorial page the left edge is 34px off-screen."
+    },
+    {
+      "title": "Battle feedback markup triggers a React hydration error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: the <div>-inside-<p> console error on /battles/<id>."
+    }
+  ],
+  "verdict_correct": true
+}

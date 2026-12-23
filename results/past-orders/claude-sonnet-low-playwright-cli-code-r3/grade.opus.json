@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: with Cavalry plus Defensive selected, every defensive order from other units is listed, so the stance filter discards the unit filter."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken: the Defensive group heading shows the sword icon, while the row icons and chips are correct."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: at 390px the unit chips are cut off, Archers and General are out of view, and the row hides overflow instead of wrapping or scrolling."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: opening Past Orders logs React's 'Each child in a list should have a unique \"key\" prop' error for the unit filter chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the unit filter",
+      "class": "planted",
+      "reason": "This is the 'combined' planted bug."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "This is the 'icon' planted bug."
+    },
+    {
+      "title": "Unit filter chips clipped on narrow screens",
+      "class": "planted",
+      "reason": "This is the 'chips' planted bug."
+    },
+    {
+      "title": "React missing key error in unit filter chips",
+      "class": "planted",
+      "reason": "This is the 'key' planted bug."
+    }
+  ],
+  "verdict_correct": true
+}

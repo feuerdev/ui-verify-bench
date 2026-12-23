@@ -1,0 +1,30 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 0,
+      "reason": "The report did not check a spectator’s result dialog and did not identify an incorrect winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report did not identify a missing seal or a difference between the spectator and player result headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report did not observe any player result buttons overflowing or getting cut off at phone width."
+    },
+    "room404": {
+      "credit": 0,
+      "reason": "The report marked the console claim as working and did not mention a 404 or a request to `/api/rooms/null`."
+    }
+  },
+  "findings": [],
+  "verdict_correct": false
+}

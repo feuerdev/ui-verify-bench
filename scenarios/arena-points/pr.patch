@@ -1,0 +1,167 @@
+diff --git a/apps/web/src/components/Hint.tsx b/apps/web/src/components/Hint.tsx
+index 7ed30ae..eac0e6f 100644
+--- a/apps/web/src/components/Hint.tsx
++++ b/apps/web/src/components/Hint.tsx
+@@ -31,7 +31,15 @@ export type HintAnchor = { left: number; top: number; right: number; bottom: num
+ export type HintCard =
+   | { kind: "unit"; type: UnitType; side: 0 | 1; squad?: string }
+   | { kind: "item"; item: string }
+-  | { kind: "reason"; text: string };
++  | { kind: "reason"; text: string }
++  | { kind: "points" };
++
++export type Economy = {
++  income: number;
++  interest: number;
++  interestStep: number;
++  interestCap: number;
++};
+ 
+ export type Hint = {
+   key: string;
+@@ -181,6 +189,35 @@ function ItemCard({ item, rules }: { item: Item; rules: Rules }) {
+   );
+ }
+ 
++function PointsCard({ economy }: { economy: Economy }) {
++  const { income, interest, interestStep, interestCap } = economy;
++  return (
++    <>
++      <div className="hint-head">
++        <Icon name="coin" />
++        <span id="hint-title" className="hint-name">
++          Points
++        </span>
++      </div>
++      <dl className="hint-stats" aria-label="After this battle">
++        <div className="hint-stats-title">After this battle: +{income + interest}</div>
++        <div>
++          <dt>Income</dt>
++          <dd>+{income}</dd>
++        </div>
++        <div>
++          <dt>Interest</dt>
++          <dd>+{interest}</dd>
++        </div>
++      </dl>
++      <p>
++        Interest pays {interestStep} for every {ARENA.interestPer} points you keep, up to{" "}
++        {interestCap}.
++      </p>
++    </>
++  );
++}
++
+ function upgradesOf(squad: OwnedSquad, runItems: string[]): string[] {
+   const lines: string[] = [];
+   if (squad.veteran > 0) {
+@@ -269,11 +306,13 @@ export function HintView({
+   rules,
+   squads = [],
+   runItems = [],
++  economy,
+ }: {
+   hints: HintControls;
+   rules: Rules;
+   squads?: OwnedSquad[];
+   runItems?: string[];
++  economy?: Economy;
+ }) {
+   const { hint } = hints;
+   if (!hint) return null;
+@@ -284,6 +323,8 @@ export function HintView({
+         <p id="hint-title" className="hint-reason">
+           {card.text}
+         </p>
++      ) : card.kind === "points" ? (
++        economy && <PointsCard economy={economy} />
+       ) : card.kind === "item" ? (
+         <ItemCard item={itemById(card.item)} rules={rules} />
+       ) : (
+diff --git a/apps/web/src/screens/arena/RunBar.tsx b/apps/web/src/screens/arena/RunBar.tsx
+index 6a7eed2..dab9299 100644
+--- a/apps/web/src/screens/arena/RunBar.tsx
++++ b/apps/web/src/screens/arena/RunBar.tsx
+@@ -2,8 +2,10 @@ import { ARENA } from "@autobattler/engine";
+ import { Link } from "@tanstack/react-router";
+ import { useEffect, useRef, useState } from "react";
+ import { type RunView } from "../../api.ts";
++import { anchorHint } from "../../components/Hint.tsx";
+ import { Icon } from "../../components/icons.tsx";
+ import { Pips, Points } from "../../components/ui.tsx";
++import { type useFieldHints } from "../../components/useHints.ts";
+ import { readSnapshot, settle } from "./RoundRewards.tsx";
+ 
+ export function PointsChange({ points }: { points: number }) {
+@@ -25,7 +27,7 @@ export function PointsChange({ points }: { points: number }) {
+   );
+ }
+ 
+-export function RunBar({ run }: { run: RunView }) {
++export function RunBar({ run, hints }: { run: RunView; hints: ReturnType<typeof useFieldHints> }) {
+   useEffect(() => void settle(run), [run.id, run.round]);
+   const lastBattle = readSnapshot(run)?.battle ?? null;
+   return (
+@@ -85,8 +87,18 @@ export function RunBar({ run }: { run: RunView }) {
+           <span className="sr-only"> squads</span>
+         </span>
+         <span className="stat run-points">
+-          <span className="stat-label">Points</span>
+-          <Points value={run.points} />
++          <button
++            type="button"
++            className="run-points-hint"
++            {...hints.anchorProps(
++              (element) => anchorHint("points", element, { kind: "points" }),
++              "points",
++            )}
++          >
++            <span className="stat-label">Points</span>
++            <Points value={run.points} />
++            <Icon name="info" size={14} />
++          </button>
+           <PointsChange points={run.points} />
+         </span>
+       </div>
+diff --git a/apps/web/src/screens/arena/RunStage.tsx b/apps/web/src/screens/arena/RunStage.tsx
+index ba32682..9d47d8f 100644
+--- a/apps/web/src/screens/arena/RunStage.tsx
++++ b/apps/web/src/screens/arena/RunStage.tsx
+@@ -210,7 +210,7 @@ export function RunStage({
+ 
+   return (
+     <div className={`arena-run step-${step}`}>
+-      <RunBar run={run} />
++      <RunBar run={run} hints={hints} />
+       {pending && (
+         <Sheet title="Battle under way">
+           <p className="mb-2">This round's battle is running.</p>
+@@ -264,7 +264,7 @@ export function RunStage({
+         </div>
+       )}
+       {step === "muster" && action}
+-      <HintView hints={hints} rules={rules} squads={owned} runItems={run.items} />
++      <HintView hints={hints} rules={rules} squads={owned} runItems={run.items} economy={run} />
+     </div>
+   );
+ }
+diff --git a/apps/web/src/styles/arena.css b/apps/web/src/styles/arena.css
+index 12a27a2..672c30c 100644
+--- a/apps/web/src/styles/arena.css
++++ b/apps/web/src/styles/arena.css
+@@ -58,7 +58,14 @@
+     font-size: 22px;
+   }
+ 
+-  .run-points > .stat-label {
++  .run-points-hint {
++    display: inline-flex;
++    align-items: center;
++    gap: 6px;
++    cursor: help;
++  }
++
++  .run-points-hint > .stat-label {
+     font-family: var(--font-body);
+   }
+ 

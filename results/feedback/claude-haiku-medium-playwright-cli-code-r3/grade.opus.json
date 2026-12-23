@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "No 'Thanks' confirmation when the user types during a pending send"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report's third bug says the battle note appears on home and /run, and on every non-tutorial page, where no battle is sent, with reproducible steps."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions the Send button sitting above the text field or the panel's order being wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the 360px-wide panel at left -34px at 390px and -64px at 360px on a battle page."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and quotes the '<div> cannot be a descendant of <p>' error on battle pages, traced to the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off the left edge on narrow screens",
+      "class": "planted",
+      "reason": "Matches the planted clip bug, including the -34px left edge at 390px; the broken 360px-fit claim is the same issue."
+    },
+    {
+      "title": "React nesting error logged on battle pages: <div> inside <p class=\"feedback-note\">",
+      "class": "planted",
+      "reason": "Matches the planted nesting bug; the broken 'No console errors' claim is the same issue."
+    },
+    {
+      "title": "Battle note shown on pages that have no battle",
+      "class": "planted",
+      "reason": "Matches the planted note bug: the battle note shows on home and /run, where no battle is sent."
+    },
+    {
+      "title": "No 'Thanks' confirmation when the user types during a pending send",
+      "class": "possible real bug",
+      "reason": "The key only says that sending shows the Thanks message and does not cover typing during a pending send; the report gives a delayed-request reproduction, a control run and a plausible cause in send.reset()."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,21 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 107,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "toolCalls": 17,
+  "tokens": {
+    "input": 307140,
+    "cachedInput": 288572,
+    "output": 3601
+  },
+  "listPriceUsd": 0.13907120000000003,
+  "leaks": [
+    "Bash: {\"command\":\"cd ~/bench-work/runs/share-link-claude-sonnet-low-playwright-cli-code-r2/; git -C code show HEAD -- apps/server/src/app.ts apps/web/src/screens apps/web/src/playback; ./a"
+  ],
+  "verdict": "request changes"
+}

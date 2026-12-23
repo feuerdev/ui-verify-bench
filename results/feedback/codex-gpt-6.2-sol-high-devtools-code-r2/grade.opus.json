@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicate submission"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it a bug that Arena and Friends both show \"This battle is sent along with your message.\" when no battle is attached."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report never says Send sits above the field, but it reports that forward Tab skips Send after the textbox and Send can only be reached by tabbing backward, which is a reproducible symptom of the wrong order."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken that the battle panel extends 34px past the left edge at 390px, and it also measured the overflow at 360px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls the 'No console errors' claim broken because the battle page logs React's error that a div cannot be a descendant of a p, coming from the battle notice in FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback clips off the left edge on mobile",
+      "class": "planted",
+      "reason": "Matches the clip bug: the 360px panel overflows the left edge by 34px at 390px."
+    },
+    {
+      "title": "Arena and Friends show a battle attachment notice without a battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the notice appears on pages where no battle is sent."
+    },
+    {
+      "title": "Opening a battle logs a React markup error",
+      "class": "planted",
+      "reason": "Matches the nesting bug: the div-inside-p console error on battle pages."
+    },
+    {
+      "title": "Tab skips Send after typing feedback",
+      "class": "planted",
+      "reason": "Send comes before the textbox in the DOM because of the order bug, so forward tabbing from the field skips it. The report describes this symptom without naming the misplaced button."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicate submission",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. Losing the pending state when the panel is reopened is plausible, and the report saw two identical submissions."
+    }
+  ],
+  "verdict_correct": true
+}

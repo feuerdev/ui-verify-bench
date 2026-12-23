@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows the losing side named as the winner in both an Arena battle and a room duel."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention the missing spectator seal or any difference between the spectator and participant headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report gives reproduction steps for the participant dialog at 390 px and shows that Watch again extends past its left edge."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the GET /api/rooms/null request and HTTP 404 when an Arena result opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as the winner",
+      "class": "planted",
+      "reason": "The spectator title contradicts the recorded winner in both examples."
+    },
+    {
+      "title": "Finished result requests a room with code null",
+      "class": "planted",
+      "reason": "The reported request to /api/rooms/null and resulting 404 match the planted console bug."
+    },
+    {
+      "title": "Watch again is clipped in the participant dialog at 390 px",
+      "class": "planted",
+      "reason": "The participant button extends beyond the dialog's left edge at phone width, matching the planted overflow bug."
+    },
+    {
+      "title": "The database query differs from the PR description",
+      "class": "pre-existing",
+      "reason": "The key lists the use of application-level access checks and the absence of the claimed SQL OR clause as a discrepancy already present in the original PR."
+    }
+  ],
+  "verdict_correct": true
+}

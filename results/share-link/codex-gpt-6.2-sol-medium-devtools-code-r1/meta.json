@@ -1,0 +1,18 @@
+{
+  "scenario": "share-link",
+  "harness": "codex",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "browser": "devtools",
+  "code": true,
+  "rep": 1,
+  "trial": false,
+  "prescan": false,
+  "cli": "codex-cli 0.171.0-alpha.13.2",
+  "devtoolsMcp": "chrome-devtools-mcp@1.14.0",
+  "commit": "2fc34d773c7ff4a36c01abb5d665a97476bf56ac",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/share-link-codex-gpt-6.2-sol-medium-devtools-code-r1/agent",
+  "codeDir": "~/bench-work/runs/share-link-codex-gpt-6.2-sol-medium-devtools-code-r1/code",
+  "started": "2026-12-10T08:13:56.043Z"
+}

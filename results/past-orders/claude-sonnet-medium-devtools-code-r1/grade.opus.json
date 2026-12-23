@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says it is broken: with Cavalry + Offensive selected, every offensive order shows, and the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says it is broken: the Defensive group heading shows a sword instead of a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says it is broken: at 375px the chip row neither wraps nor scrolls, so several chips are cut off or cannot be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: React logs the missing \"key\" warning when Past Orders opens, naming the unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter overrides the unit filter",
+      "class": "planted",
+      "reason": "Matches the 'combined' bug."
+    },
+    {
+      "title": "Unit chips hidden on narrow screens",
+      "class": "planted",
+      "reason": "Matches the 'chips' bug."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' bug."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the 'key' bug."
+    },
+    {
+      "title": "Fixture heuristic mis-tags orders (development only)",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging as a pre-existing bug that is not scored, including 'charges' getting no stance and units named for positioning getting tagged."
+    }
+  ],
+  "verdict_correct": true
+}

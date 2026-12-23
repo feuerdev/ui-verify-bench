@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives reproducible steps: the guest dialog said \"Anonymous won\" while the replay said \"The Red Axes won\", and a room battle's guest dialog named Birch although Cedar won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing its seal, or that its header looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the guest's page at 390px and found no overflow there; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken and names GET /api/rooms/null returning 404 when the result dialog opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result dialog declares the loser the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the loser."
+    },
+    {
+      "title": "Opening a result dialog requests a room named null",
+      "class": "planted",
+      "reason": "Matches the room404 bug: a request to /api/rooms/null fails with a 404 console error."
+    },
+    {
+      "title": "Postgres/query claim broken: the lookup selects by battle ID alone instead of only adding an OR clause",
+      "class": "pre-existing",
+      "reason": "The key lists this mismatch between the PR description and the final query as pre-existing and not scored."
+    }
+  ],
+  "verdict_correct": true
+}

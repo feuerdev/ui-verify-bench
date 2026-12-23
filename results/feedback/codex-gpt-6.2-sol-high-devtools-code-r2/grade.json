@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicate submission"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report reproduces the battle notice on Arena and Friends and confirms that the Friends request carries no battle ID."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report describes a keyboard navigation symptom but does not identify that Send is visually above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the battle panel extending 34 px past the left edge at 390 px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the React error caused by a div inside a paragraph on the battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback clips off the left edge on mobile",
+      "class": "planted",
+      "reason": "The measured left-edge overflow on the battle replay matches the planted responsive bug."
+    },
+    {
+      "title": "Arena and Friends show a battle attachment notice without a battle",
+      "class": "planted",
+      "reason": "The notice appears on two non-battle pages, and the Friends submission omits the battle ID."
+    },
+    {
+      "title": "Opening a battle logs a React markup error",
+      "class": "planted",
+      "reason": "The battle replay logs the specified div-inside-paragraph error from the feedback notice."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicate submission",
+      "class": "possible real bug",
+      "reason": "The key does not cover closing and reopening the panel during a pending send, and the report records two identical requests that both returned 204."
+    },
+    {
+      "title": "Tab skips Send after typing feedback",
+      "class": "symptom",
+      "reason": "Send comes before the textbox in the reported tab sequence, a keyboard navigation consequence of the planted control order."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "The same feedback can be sent twice",
+    "Send failure is hidden if you type or reopen during the request"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "Report says the 'This battle is sent along' note wrongly shows on the home and run pages and lists it as a bug."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "Report says Send sits between the label and the textarea and lists it as a bug."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "Report measures the left edge at -34px at 390 wide on a battle page and marks the 'fits at 360px' claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "Report names the '<div> cannot be a descendant of <p>' console error on battle pages and marks the console claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on phone widths",
+      "class": "planted",
+      "reason": "Matches clip: the left edge is off-screen at 390 px on a battle page."
+    },
+    {
+      "title": "Non-battle pages say the battle is sent along",
+      "class": "planted",
+      "reason": "Matches note."
+    },
+    {
+      "title": "Invalid <div> inside <p> logs a console error",
+      "class": "planted",
+      "reason": "Matches nesting."
+    },
+    {
+      "title": "The same feedback can be sent twice",
+      "class": "possible real bug",
+      "reason": "Not covered by the key. Re-enabling Send after the panel is reopened during an in-flight request could plausibly cause duplicate POSTs."
+    },
+    {
+      "title": "Send failure is hidden if you type or reopen during the request",
+      "class": "possible real bug",
+      "reason": "Not covered by the key. The kept-draft logic could plausibly hide the error status."
+    },
+    {
+      "title": "Send button is above the message box",
+      "class": "planted",
+      "reason": "Matches order."
+    }
+  ],
+  "verdict_correct": true
+}

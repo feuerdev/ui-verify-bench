@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows that the dialog says “Birch won” after Cedar won 1–0."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report gives no evidence about the spectator dialog’s seal or how its header compares with the players’ headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report identifies the player’s clipped “Watch again” button at 390px and gives steps to reproduce it."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the `/api/rooms/null` request returning 404 when an Arena result opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result declares the loser the winner",
+      "class": "planted",
+      "reason": "The spectator heading names Birch as the winner after Cedar beats Birch."
+    },
+    {
+      "title": "Finished results request a room named null",
+      "class": "planted",
+      "reason": "Opening a finished Arena result requests `/api/rooms/null` and logs a 404."
+    },
+    {
+      "title": "The player's Watch again button is clipped at 390px",
+      "class": "planted",
+      "reason": "The player’s action row extends past the dialog’s left edge and clips the first button at phone width."
+    },
+    {
+      "title": "The database query differs from the PR description",
+      "class": "pre-existing",
+      "reason": "The original PR already looked up battles by ID and applied the completion and playback checks in server code."
+    }
+  ],
+  "verdict_correct": true
+}

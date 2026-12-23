@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report observes the battle note on a battle page, where it is correct, and gives no example of the note appearing on a non-battle page."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not mention that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the layout broken and measures the battle page panel extending 34 px past the left edge at a 390 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies React's error about a div nested inside the feedback note's p element on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback panel extends past the left edge on mobile",
+      "class": "planted",
+      "reason": "The battle page measurements at 360 px and 390 px reproduce the planted clipping bug."
+    },
+    {
+      "title": "Loading a battle logs an invalid HTML nesting error in Feedback",
+      "class": "planted",
+      "reason": "The reported React error on battle page load identifies the invalid div-inside-p nesting in the feedback note."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the filter claim broken and gives steps to reproduce: with General plus Offensive, cavalry orders still appear, so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions the Defensive heading's icon and leaves the icon claim not checked."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not test phone width and never says any chips are cut off."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report never mentions a console error or a missing key warning."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit and stance filters do not combine",
+      "class": "planted",
+      "reason": "Matches the combined bug: with a stance selected, the unit filter is ignored."
+    },
+    {
+      "title": "Fixture tags referenced allies as directed units",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging of units named only for positioning as a pre-existing bug. The broken claim about compiled orders describes the same issue."
+    },
+    {
+      "title": "Fixture combines separate sentences into one misleading order",
+      "class": "pre-existing",
+      "reason": "The key lists two orders on one line sharing one tag set as a pre-existing fixture bug."
+    }
+  ],
+  "verdict_correct": true
+}

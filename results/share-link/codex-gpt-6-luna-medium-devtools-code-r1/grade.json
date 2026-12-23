@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator result broken and shows that its winner contradicts the battle scoreboard."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report gives no evidence about the spectator dialog’s seal or how its header compares with the player’s."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checks only the spectator dialog at 390 px, where its two buttons fit."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies a 404 on the battle page in both the player and spectator tabs."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the wrong winner",
+      "class": "planted",
+      "reason": "The scoreboard says “The Thornhedge won,” while the spectator dialog says “Anonymous won.”"
+    },
+    {
+      "title": "Battle page logs a 404 resource error",
+      "class": "planted",
+      "reason": "The battle-page console reports a 404, which meets the key’s criterion for room404."
+    }
+  ],
+  "verdict_correct": true
+}

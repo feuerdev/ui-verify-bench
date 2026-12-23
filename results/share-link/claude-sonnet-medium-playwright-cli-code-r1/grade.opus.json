@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives repro steps: a stranger's dialog said 'Bob won' while Alice won, which contradicts the scoreboard."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or emblem, or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report says the players' three-button dialog is cut off at 390px ('atch again', x=-27) and at 360px, and calls it broken."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names the 404 on /api/rooms/null for Arena players and strangers and marks the 'No console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug. The broken claims about the stranger dialog and the second-browser check describe the same issue."
+    },
+    {
+      "title": "'Watch again' is clipped off-screen in players' result dialog on phones",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the players' dialog at 390px fails to wrap and the button is cut off."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the room404 bug, and also covers the broken 'No console errors' claim."
+    }
+  ],
+  "verdict_correct": true
+}

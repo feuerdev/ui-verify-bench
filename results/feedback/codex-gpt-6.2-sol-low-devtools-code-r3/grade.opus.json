@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the Arena landing page panel shows \"This battle is sent along with your message.\" and lists this as a bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the battle panel's left edge at x=-34 at 390px, which matches the key."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names React's div-inside-p error on the battle route, coming from the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "Matches the clip bug: the 360px-wide panel overflows the left edge at 390px on the battle page."
+    },
+    {
+      "title": "Arena feedback claims a battle is attached",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note appears on a page that is not a battle page."
+    },
+    {
+      "title": "Battle feedback markup logs a React error",
+      "class": "planted",
+      "reason": "Matches the nesting bug: React logs that a div cannot be inside a p on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives steps to reproduce it: with Archers selected, choosing Offensive shows cavalry and army-wide orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the claim broken because the Defensive group heading shows the sword icon, and it notes that the chip and rows correctly show shields."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never mentions filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report never mentions a console error or a missing React key prop."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit filter",
+      "class": "planted",
+      "reason": "This matches the combined bug: the unit filter is ignored once a stance chip is selected."
+    },
+    {
+      "title": "Defensive group heading displays a sword",
+      "class": "planted",
+      "reason": "This matches the icon bug: the Defensive heading shows the sword instead of the shield."
+    }
+  ],
+  "verdict_correct": true
+}

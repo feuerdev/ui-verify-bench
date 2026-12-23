@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and shows that the spectator dialog named the loser in three battles while the replay header showed the real winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing its seal or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists a bug: at 390px the participant dialog's actions overflow the left edge, leaving only 'h again' visible, which matches the planted bug."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken, naming GET /api/rooms/null with a 404 and a console error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog announces the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "Result dialogs request a nonexistent room (/api/rooms/null 404)",
+      "class": "planted",
+      "reason": "Matches the room404 bug, and it is the same issue as the broken 'No console errors' claim."
+    },
+    {
+      "title": "Mobile participant results clip the Watch again button",
+      "class": "planted",
+      "reason": "Matches the overflow bug."
+    },
+    {
+      "title": "Skipping live playback offers a share link before guests can use it",
+      "class": "pre-existing",
+      "reason": "The key lists Skip to result, then Copy link during a live Friends battle, as a pre-existing bug that is not scored."
+    }
+  ],
+  "verdict_correct": true
+}

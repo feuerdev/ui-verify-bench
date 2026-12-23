@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the guest winner label broken and shows that it says “Anonymous won” even though the participant’s defeat identifies The Red Axes as the winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing guest seal or a difference between the guest and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The 390 px check covers only the guest dialog and gives no evidence that the player dialog’s buttons are clipped."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the Arena result dialog’s request to `/api/rooms/null` and its 404 response."
+    }
+  },
+  "findings": [
+    {
+      "title": "Arena battle links are public during live playback",
+      "class": "pre-existing",
+      "reason": "The key identifies guest access during the participant’s Arena playback as behavior already present in the original PR."
+    },
+    {
+      "title": "Guest result names the wrong winner",
+      "class": "planted",
+      "reason": "The guest dialog names Anonymous as the winner after the participant lost to The Red Axes."
+    },
+    {
+      "title": "Arena result requests a room named null",
+      "class": "planted",
+      "reason": "The Arena result dialog requests `/api/rooms/null`, receives a 404, and shows the error in the console."
+    }
+  ],
+  "verdict_correct": true
+}

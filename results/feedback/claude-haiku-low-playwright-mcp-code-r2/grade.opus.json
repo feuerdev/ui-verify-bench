@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it as a bug: on the home page (/) the panel says 'This battle is sent along with your message.' even though no battle is sent, and it gives repro steps."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field, or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the claim broken: on a battle page at 390px the panel's left edge is at -34px and gets cut off, which matches the key's 34px figure."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls the claim broken: a battle page logs the console error 'In HTML, <div> cannot be a descendant of <p>', traced to the feedback-note <p> in FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off the left edge on narrow screens",
+      "class": "planted",
+      "reason": "Same as the clip bug: the 360px-wide panel overflows to the left at phone widths, with a -34px left edge at 390px on a battle page."
+    },
+    {
+      "title": "Home page says a battle is sent with feedback when no battle is open",
+      "class": "planted",
+      "reason": "Same as the note bug: the battle note shows on pages that are not battle pages."
+    },
+    {
+      "title": "Invalid HTML nesting in feedback note causes a console error",
+      "class": "planted",
+      "reason": "Same as the nesting bug: the battle note puts a <div> inside a <p>, which logs a console error on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

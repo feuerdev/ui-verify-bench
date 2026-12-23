@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report tested only single filters (Archers, General) and never mentions combining a unit filter with a stance filter."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls the claim broken because the Defensive group header shows the sword instead of the shield, and gives steps to reproduce."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested phone width and never mentions chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists as a bug the React 'unique key prop' console error that appears when Past orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Defensive group header uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the planted icon bug exactly."
+    },
+    {
+      "title": "React missing-key warning when opening Past orders",
+      "class": "planted",
+      "reason": "Matches the planted key bug, which logs the missing-key error when past orders open."
+    }
+  ],
+  "verdict_correct": true
+}

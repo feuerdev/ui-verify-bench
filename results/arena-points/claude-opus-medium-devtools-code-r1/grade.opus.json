@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points card's screen-reader description leaves out income, interest and total",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing bug from the original PR: the Points button's accessible description has the heading and interest rule but not the amounts. It is not scored."
+    }
+  ],
+  "verdict_correct": true
+}

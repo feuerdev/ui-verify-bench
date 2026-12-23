@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows that both the room and Arena dialogs name the losing side."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing spectator seal or a difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists the participant layout as a bug and shows that the unwrapped action row clips Watch again at 390px."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the /api/rooms/null request returning 404 on both Arena result pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator dialog credits the losing side",
+      "class": "planted",
+      "reason": "The spectator title names the loser in both battle types, contradicting the participant result."
+    },
+    {
+      "title": "Result dialog requests a room with code null",
+      "class": "planted",
+      "reason": "Opening an Arena result triggers /api/rooms/null and logs a 404 for both participants and spectators."
+    },
+    {
+      "title": "Copy confirmation appears before the room link is watchable",
+      "class": "pre-existing",
+      "reason": "The original PR already promises guest access when copying the link during live Friends playback, while the link returns 404 until playback ends."
+    },
+    {
+      "title": "Participant result clips Watch again at 390px",
+      "class": "planted",
+      "reason": "The participant action row stays on one line and cuts off the leftmost button at phone width."
+    },
+    {
+      "title": "PostgreSQL query differs from the PR description",
+      "class": "pre-existing",
+      "reason": "The original PR already queries by battle ID and applies the access checks in application code."
+    }
+  ],
+  "verdict_correct": true
+}

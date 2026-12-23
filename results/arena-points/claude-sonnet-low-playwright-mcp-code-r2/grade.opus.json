@@ -1,0 +1,13 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [],
+  "verdict_correct": true
+}

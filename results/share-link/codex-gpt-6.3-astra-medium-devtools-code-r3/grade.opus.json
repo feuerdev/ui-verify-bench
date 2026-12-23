@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken: the spectator dialog names the loser as the winner, while the scoreboard and recorded result show the other side won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or emblem, or any header difference in the spectator dialog."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken: on the participant dialog at 390px, 'Watch again' is clipped at the left edge, with measured offsets of -42px and -23px."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' as broken, naming GET /api/rooms/null, its HTTP 404 and the console error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog announces the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "Result dialogs request a nonexistent room (/api/rooms/null 404)",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug; it is the same issue as the broken 'No console errors' claim."
+    },
+    {
+      "title": "Watch again is clipped on participant results at 390px",
+      "class": "planted",
+      "reason": "Matches the planted overflow bug on the players' three-button dialog."
+    },
+    {
+      "title": "Copy confirmation promises immediate access before room playback ends",
+      "class": "pre-existing",
+      "reason": "The key lists this live Friends battle 'Skip to result' then 'Copy link' message as a pre-existing, unscored bug."
+    }
+  ],
+  "verdict_correct": true
+}

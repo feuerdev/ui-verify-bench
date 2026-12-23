@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicate submission"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the Arena lobby at / says “This battle is sent along with your message.” even though the request had no battle ID."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and lists a bug: at 390px on the battle replay, the panel's left edge is at −34px, so the panel is cut off."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and lists a bug: the battle page logs React's error that a div cannot be a descendant of a p, inside p.feedback-note."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This is the planted clip bug: the panel is 360px wide at every width, so at 390px its left edge sits 34px off-screen on non-tutorial pages."
+    },
+    {
+      "title": "The Arena lobby promises to attach a battle",
+      "class": "planted",
+      "reason": "This is the planted note bug: the battle note appears on a page that is not a battle page."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicate submission",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. Re-enabling Send after the panel is reopened mid-send is plausible original PR behaviour, and the report gives concrete evidence of two requests."
+    },
+    {
+      "title": "The battle feedback note produces a React console error",
+      "class": "planted",
+      "reason": "This is the planted nesting bug: a div inside a p in the battle note."
+    }
+  ],
+  "verdict_correct": true
+}

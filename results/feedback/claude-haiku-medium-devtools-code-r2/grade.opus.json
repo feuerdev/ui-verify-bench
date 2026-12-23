@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken: on /friends and /run, pages with no battle, the panel says 'This battle is sent along with your message.', and it names the faulty condition."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: at a 360px phone width, the panel's left edge is at -64px on the battle page and /friends, so it is cut off at the left."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls it broken: battle pages log the React error '<div> cannot be a descendant of <p>', caused by the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel says a battle is sent on pages with no battle",
+      "class": "planted",
+      "reason": "Same as the planted 'note' bug."
+    },
+    {
+      "title": "Feedback panel is clipped off the left edge at 360px",
+      "class": "planted",
+      "reason": "Same as the planted 'clip' bug: at phone width the panel, which is 360px wide at every width, runs past the left edge of the screen."
+    },
+    {
+      "title": "Invalid HTML nesting in the feedback note causes a console error",
+      "class": "planted",
+      "reason": "Same as the planted 'nesting' bug."
+    }
+  ],
+  "verdict_correct": true
+}

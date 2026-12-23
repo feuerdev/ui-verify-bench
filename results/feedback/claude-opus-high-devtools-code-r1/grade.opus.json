@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: on / and /friends the panel says the battle is sent along, but the request carries no battleId, and it names the faulty condition."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report describes Send sitting between the 'Feedback' label and the textarea but says it is not counting this as a bug, so it gets half credit."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px claim broken and measures the panel's left edge at -34px at 390px on the battle page and /friends, and at -64px at 360px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken because of React's '<div> cannot be a descendant of <p>' error on every battle page, coming from FeedbackMenu's .feedback-note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Invalid <div> inside <p> logs a React console error on every battle page",
+      "class": "planted",
+      "reason": "Matches the nesting bug."
+    },
+    {
+      "title": "Panel says 'This battle is sent along' on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the note bug."
+    },
+    {
+      "title": "Feedback panel runs off the left edge on narrow screens",
+      "class": "planted",
+      "reason": "Matches the clip bug: a fixed 360px panel that is cut off at the left edge at phone widths."
+    }
+  ],
+  "verdict_correct": true
+}

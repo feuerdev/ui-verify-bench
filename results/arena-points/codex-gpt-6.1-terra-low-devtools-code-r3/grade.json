@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points button description omits the income and interest amounts",
+      "class": "pre-existing",
+      "reason": "The answer key confirms that the original PR’s accessible description includes the heading and interest rule but omits the displayed income, interest, and total."
+    }
+  ],
+  "verdict_correct": true
+}

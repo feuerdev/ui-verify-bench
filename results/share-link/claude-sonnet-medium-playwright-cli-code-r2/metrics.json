@@ -1,0 +1,23 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 387,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "toolCalls": 39,
+  "tokens": {
+    "input": 1816260,
+    "cachedInput": 1747071,
+    "output": 15811
+  },
+  "listPriceUsd": 0.6094371000000002,
+  "leaks": [
+    "Bash: {\"command\":\"cd ~/bench-work/runs/share-link-claude-sonnet-medium-playwright-cli-code-r2; ls agent; cat agent/playwright-cli-guide/SKILL.md; git -C code show HEAD --stat; git -C code ",
+    "Bash: {\"command\":\"cd ~/bench-work/runs/share-link-claude-sonnet-medium-playwright-cli-code-r2; git -C code show HEAD | head -c 15000\"}",
+    "Bash: {\"command\":\"cd ~/bench-work/runs/share-link-claude-sonnet-medium-playwright-cli-code-r2; git -C code show HEAD | tail -c +15000\"}"
+  ],
+  "verdict": "request changes"
+}

@@ -1,0 +1,18 @@
+{
+  "scenario": "feedback",
+  "harness": "claude",
+  "model": "opus",
+  "effort": "medium",
+  "browser": "devtools",
+  "code": true,
+  "rep": 3,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.341 (Claude Code)",
+  "devtoolsMcp": "chrome-devtools-mcp@1.14.0",
+  "commit": "2d00c435988f71bae74224fbfa28d371f61f9553",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/feedback-claude-opus-medium-devtools-code-r3/agent",
+  "codeDir": "~/bench-work/runs/feedback-claude-opus-medium-devtools-code-r3/code",
+  "started": "2026-12-11T00:20:14.346Z"
+}

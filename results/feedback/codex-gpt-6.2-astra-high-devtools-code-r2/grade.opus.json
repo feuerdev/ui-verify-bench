@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicate submission",
+    "Settings covers part of the open feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the Arena landing page panel showed \"This battle is sent along with your message.\" when the request had no battleId, and lists this as a bug."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The Tab-order bug says outright that Send comes before the textarea in the form, which is the planted layout bug, and the report reports it as a bug."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report says the claim that the panel fits is broken and measures the replay panel's left edge at −34px at 390px, so it was checked on a non-tutorial page at phone width."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report says the no-console-errors claim is broken and quotes the React div-inside-p error from the feedback note on the replay page."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback form extends off the left edge on phones",
+      "class": "planted",
+      "reason": "Matches the clip bug: the replay panel's left edge is −34px at 390px."
+    },
+    {
+      "title": "Arena feedback promises to attach a battle when there is none",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note appears on the Arena landing page, where no battle is sent."
+    },
+    {
+      "title": "Rendering a replay logs an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "Matches the nesting bug: the div-in-p console error comes from the feedback note on battle pages."
+    },
+    {
+      "title": "Tab skips Send after the player types feedback",
+      "class": "planted",
+      "reason": "Its cause is the order bug: Send comes before the textarea in the form."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicate submission",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. The working claims only cover the state after a successful send, so Send being re-enabled while a request is still pending could be a real bug."
+    },
+    {
+      "title": "Settings covers part of the open feedback form",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. It happens at desktop width, so it isn't caused by the planted clip bug, and two top-bar panels overlapping is plausible."
+    }
+  ],
+  "verdict_correct": true
+}

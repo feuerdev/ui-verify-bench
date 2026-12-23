@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report lists it as a bug with repro steps: Archers + Defensive and General + Offensive both drop the unit filter once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: the DEFENSIVE heading shows the sword icon instead of the shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report says the narrow (<600px) layout was not checked and never resized the viewport, so the cut-off chips went unfound."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: React's 'Each child in a list should have a unique key prop' error appears for the unit chips in TacticsField."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the unit filter",
+      "class": "planted",
+      "reason": "Matches the 'combined' bug: with a stance chosen, the unit filter is dropped."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' bug."
+    },
+    {
+      "title": "React missing-key warning on the unit filter chips",
+      "class": "planted",
+      "reason": "Matches the 'key' bug: the console error names the missing key."
+    }
+  ],
+  "verdict_correct": true
+}

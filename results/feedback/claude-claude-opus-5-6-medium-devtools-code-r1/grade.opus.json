@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report reproducibly shows the false 'This battle is sent along' note on /, /run and /friends, adds that the /friends request had no battleId, and calls it a bug."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report says Send sits between the 'Feedback' label and the text box and lists this as a bug."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measured the 360px-wide panel at -34px left edge on a battle page at 390px wide and marked the phone-width claims broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report names React's '<div> cannot be a descendant of <p>' console error on battle pages, traces it to the FeedbackMenu note, and marks 'No console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off at the left edge on phones",
+      "class": "planted",
+      "reason": "Matches the clip bug: a fixed 360px width puts the left edge off-screen at 390px on non-tutorial pages."
+    },
+    {
+      "title": "Panel says a battle is sent along on pages without a battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the note appears on pages where no battle is sent."
+    },
+    {
+      "title": "React console error on every battle page: <div> inside <p>",
+      "class": "planted",
+      "reason": "Matches the nesting bug: the console error on /battles/<id> comes from the battle note."
+    },
+    {
+      "title": "Send button sits above the message box and comes before it in tab order",
+      "class": "planted",
+      "reason": "Matches the order bug: Send sits above the text field. The tab-order effect follows from that layout."
+    }
+  ],
+  "verdict_correct": true
+}

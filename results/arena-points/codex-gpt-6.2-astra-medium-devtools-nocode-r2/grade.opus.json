@@ -1,0 +1,24 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The Points button's accessible description omits the payout",
+      "class": "pre-existing",
+      "reason": "The key lists this as pre-existing and unscored: the accessible description has the heading and interest rule but not the income, interest and total amounts."
+    },
+    {
+      "title": "The defeat message says no orders were given after fighting with saved orders",
+      "class": "pre-existing",
+      "reason": "This is the fixture compiler bug: it assigns plans only to archers and cavalry, so a Spearmen order still produces 'the troops just charged'. The key lists it as pre-existing."
+    }
+  ],
+  "verdict_correct": true
+}

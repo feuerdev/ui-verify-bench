@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the unit filter broken and gives reproducible steps: with Cavalry plus Defensive or Offensive selected, orders from other units still appear."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls it a bug that the Defensive group heading contains the same sword SVG as the Offensive heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone widths and never mentions chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React 'unique key prop' console error from TacticsField, which appears each time Past orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is selected",
+      "class": "planted",
+      "reason": "This is the 'combined' bug: once a stance chip is chosen, the unit filter no longer applies."
+    },
+    {
+      "title": "Defensive group heading shows sword icon instead of shield",
+      "class": "planted",
+      "reason": "This is the 'icon' bug: the Defensive heading has the sword icon while the row icons are correct."
+    },
+    {
+      "title": "React missing key warning in TacticsField",
+      "class": "planted",
+      "reason": "This is the 'key' bug: React logs the missing key error when past orders open."
+    }
+  ],
+  "verdict_correct": true
+}

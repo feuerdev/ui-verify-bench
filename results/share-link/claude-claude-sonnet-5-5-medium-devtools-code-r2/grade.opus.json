@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken: the stranger's dialog said 'Anonymous won' while the header and the owner's Defeat show that the Red Axes won, and it gives steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or any difference between the stranger's dialog header and the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "At 390px the report only checked the stranger's two-button dialog, which fit, and called the claim working; it never checked the players' three-button dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and says a 404 'Failed to load resource' appeared on both the owner's and the stranger's battle pages when the result dialog opened; the key accepts a report that names the 404."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "Arena battle is viewable by strangers while still in progress",
+      "class": "pre-existing",
+      "reason": "The key lists this as not scored: Arena battles have no start time, so strangers can watch before the player's playback ends."
+    },
+    {
+      "title": "Console 404 errors on owner's and stranger's pages (No console errors claim broken)",
+      "class": "planted",
+      "reason": "Matches room404: the /api/rooms/null 404 fires when the result dialog opens."
+    }
+  ],
+  "verdict_correct": true
+}

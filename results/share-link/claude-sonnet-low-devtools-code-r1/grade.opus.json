@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger dialog broken because it names the loser, for example 'Anonymous won' under the header 'The Grey Fletchers won', and gives repro steps."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal and says the stranger dialog's layout is fine."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks it broken: the player's three-button dialog at 390px clips 'Watch again' to 'h again', with its left edge at -42px."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report shows GET /api/rooms/null returning 404 with a console error and marks 'No console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "'Watch again' is clipped off-screen at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug, seen on the player's three-button dialog."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    }
+  ],
+  "verdict_correct": true
+}

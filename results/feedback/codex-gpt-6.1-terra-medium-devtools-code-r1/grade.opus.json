@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it as a bug: on the home page the panel says 'This battle is sent along with your message' even though no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px-fit claim broken and measures the panel's left edge at -34px on a battle page at 390px, so the panel overflows the left edge at phone width."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'no console errors' broken and cites React's error that a div cannot be a descendant of a p on the battle page, coming from FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This is the clip bug: the 360px-wide panel overflows the left edge at phone widths, including -34px at 390px on a battle page."
+    },
+    {
+      "title": "Feedback claims a battle is attached on the home page",
+      "class": "planted",
+      "reason": "This is the note bug: the battle note appears on a page that is not a battle page."
+    },
+    {
+      "title": "Battle page produces an invalid HTML nesting console error",
+      "class": "planted",
+      "reason": "This is the nesting bug: React reports a div inside a p from the feedback panel on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

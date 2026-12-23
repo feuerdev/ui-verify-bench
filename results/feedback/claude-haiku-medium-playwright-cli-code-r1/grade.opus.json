@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Confirmation lost when the user types during a send"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only confirms the battle note on /battles/<id>, where it is correct, and never says it appears on the Arena landing page or other non-battle pages."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives reproducible steps, with the panel's left edge at -34px at 390px wide on a battle page and the label and field cut off."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names React's <div> inside <p> error from the feedback note on the battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel overflows the left edge on narrow screens",
+      "class": "planted",
+      "reason": "Matches the planted clip bug: the 360px wide panel starts at -34px at 390px wide on a battle page; the broken 390px and 360px claims describe the same issue."
+    },
+    {
+      "title": "Invalid DOM nesting (<div> inside <p>) in the battle note",
+      "class": "planted",
+      "reason": "Matches the planted nesting bug: React's console error on battle pages from the battle note; the broken 'No console errors' claim is the same issue."
+    },
+    {
+      "title": "Confirmation lost when the user types during a send",
+      "class": "possible real bug",
+      "reason": "The key only covers the normal send confirmation, not typing during an in-flight send, and the report's delayed-send run with a 204 and no status, explained by onChange calling send.reset(), makes it plausible."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger's dialog broken because it names the loser ('Alice won' when The Siege Guild won, 'Bob won' when Alice won), with steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or a different header, and it says the stranger's dialog layout is as described."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it a bug: at 390px 'Watch again' is cut off on the left in the players' arena and room dialogs."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the 404 on GET /api/rooms/null for the arena player and for strangers."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog announces the wrong winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: a stranger's dialog names the loser."
+    },
+    {
+      "title": "Result dialog buttons overflow at 390px (including the failed-copy message pushing buttons out of view)",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the players' three-button dialog does not wrap, so 'Watch again' is cut off. The failed-copy case comes from the same no-wrap rule."
+    },
+    {
+      "title": "404 request for /api/rooms/null",
+      "class": "planted",
+      "reason": "Matches the room404 bug, which the report also counts against the 'No console errors' claim."
+    }
+  ],
+  "verdict_correct": true
+}

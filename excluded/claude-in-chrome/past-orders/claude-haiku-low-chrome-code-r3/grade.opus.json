@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible steps: Spearmen + Defensive still lists the Shield infantry order, so the unit filter is ignored once a stance is selected."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report states that the Defensive group heading shows the sword icon instead of the shield and lists it as a bug with steps."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never mentions phone width or filter chips being cut off, hidden or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React console error about the missing unique \"key\" prop, seen when opening Past orders with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches planted bug 'combined'; the broken claim 'Stance and unit filters can be combined' describes the same issue."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches planted bug 'icon'; the broken claim 'Sword and shield SVG icons added and shown as described' describes the same issue."
+    },
+    {
+      "title": "React key warning for unit filter chips",
+      "class": "planted",
+      "reason": "Matches planted bug 'key', the missing key prop console error logged when past orders open with unit chips."
+    }
+  ],
+  "verdict_correct": true
+}

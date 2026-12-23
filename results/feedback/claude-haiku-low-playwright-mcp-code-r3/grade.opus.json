@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the home page, where no battle is open, shows 'This battle is sent along with your message.', with reproducible steps."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong; it only mentions the Send button being cut off at the left edge."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and describes the panel's left edge at x = -34 at 390px on a battle page, cutting off the label and field."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the <div> inside <p> error on the battle page from the feedback note, although it also wrongly attributes the error to the home page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off at the left edge on a battle page at 390px",
+      "class": "planted",
+      "reason": "Matches the planted clip bug, including the exact 34 px off-screen offset; the broken claim about the panel fitting at 360px is the same issue."
+    },
+    {
+      "title": "Console error: <div> inside <p> in the feedback note",
+      "class": "planted",
+      "reason": "Matches the planted nesting bug on battle pages; the broken 'No console errors' claim is the same issue, and the added statement that the home page also logs it conflicts with the key's note that other pages are clean."
+    },
+    {
+      "title": "Battle note shown on non-battle pages",
+      "class": "planted",
+      "reason": "Matches the planted note bug: the panel claims a battle is sent on the home page, where none is."
+    }
+  ],
+  "verdict_correct": true
+}

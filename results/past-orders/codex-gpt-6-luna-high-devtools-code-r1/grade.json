@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combined filters broken and shows that selecting Defensive while Cavalry is selected displays a Shield Infantry order."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report identifies the sword on the Defensive group heading and specifies that the heading should use a shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe filter chips being cut off or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report gives steps for opening Past orders with a tagged unit order and records React's missing-key warning."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit and stance filters do not intersect",
+      "class": "planted",
+      "reason": "Selecting Defensive while Cavalry remains selected displays a Shield Infantry order."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "The broken grouping claim and the bug entry describe the same incorrect heading icon."
+    },
+    {
+      "title": "Past-order unit filter buttons lack React keys",
+      "class": "planted",
+      "reason": "Opening Past orders with unit chips triggers React's missing-key warning."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report files as a bug that the stranger's dialog names the loser as winner, contradicting the page header, in both a room and an Arena battle."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or a different dialog header, in the stranger's view."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report files as a bug that the player's result dialog buttons are cut off at 390px, with 'Watch again' clipped at the left edge."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report files as a bug that the result dialog requests /api/rooms/null and gets a 404 in the console, and marks the 'No console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as winner",
+      "class": "planted",
+      "reason": "Matches the planted bug 'winner'; the broken claim about the neutral dialog naming the winner is the same issue."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and gets 404",
+      "class": "planted",
+      "reason": "Matches the planted bug 'room404'; the broken 'No console errors' claim is the same issue."
+    },
+    {
+      "title": "Player's result dialog buttons clipped at 390px",
+      "class": "planted",
+      "reason": "Matches the planted bug 'overflow', seen in the player's three-button dialog at phone width."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "pnpm typecheck fails (plan.tsx groupByStance not assignable to OrderGroup[])",
+    "pnpm lint fails on hand-reformatted battles.test.ts"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: Archers + Defensive shows an army-wide order, and Spearmen + Offensive lists an archers-only order."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken: the Defensive heading shows the sword icon, while the rows below show the shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 375px with nowrap and overflow hidden, the Cavalry, Archers and General chips are cut off or hidden and cannot be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: the console logs React's missing unique key prop error from TacticsField whenever the panel opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the 'combined' planted bug."
+    },
+    {
+      "title": "Defensive group heading uses sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' planted bug."
+    },
+    {
+      "title": "Unit filter chips clipped and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the 'chips' planted bug."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the 'key' planted bug."
+    },
+    {
+      "title": "pnpm typecheck fails (plan.tsx groupByStance not assignable to OrderGroup[])",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover it, and a concrete TS2322 error makes it plausible, either from the PR or as a side effect of the patch."
+    },
+    {
+      "title": "pnpm lint fails on hand-reformatted battles.test.ts",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover it, and the report names a specific Prettier failure on a file the PR touched."
+    }
+  ],
+  "verdict_correct": true
+}

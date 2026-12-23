@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls the filter combination broken and gives reproducible steps showing that Cavalry plus Offensive lists archers' and army-wide orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report states that the Defensive group heading shows the sword icon instead of the shield, with steps to reproduce."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report says mobile layout was not checked and never mentions chips being cut off or unreachable at phone width."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report quotes React's missing unique key console error when past orders open and attributes it to the unit filter chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the planted bug 'combined'; the broken claim that unit and stance filters combine describes the same issue."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the planted bug 'icon'."
+    },
+    {
+      "title": "React missing-key warning on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted bug 'key'."
+    }
+  ],
+  "verdict_correct": true
+}

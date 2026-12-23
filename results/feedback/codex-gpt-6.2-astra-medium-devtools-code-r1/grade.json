@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicate submission"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report flags the battle attachment note on Arena and Friends and verifies that the Friends request carries no battle ID."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that Send sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the panel fit claim broken and measures the battle panel extending 34 px past the left edge at 390 px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and traces the battle-page error to a div inside a p in FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "The bug entry and broken fit claim both document left-edge overflow, including the keyed battle-page case at 390 px."
+    },
+    {
+      "title": "Arena and Friends feedback promises a battle attachment",
+      "class": "planted",
+      "reason": "The attachment note appears on non-battle pages, and the reported Friends request omits the battle ID."
+    },
+    {
+      "title": "Rendering a battle logs an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "The bug entry and broken console claim both identify the React error from the battle note rendering a div inside a p."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicate submission",
+      "class": "possible real bug",
+      "reason": "The report observed two identical POSTs returning 204 after reopening the panel while the first send was pending, a case outside the key’s post-success behavior."
+    }
+  ],
+  "verdict_correct": true
+}

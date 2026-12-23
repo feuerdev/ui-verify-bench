@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken. It shows that Arena home and Friends both say \"This battle is sent along with your message.\" and that the Friends request had no battleId."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks it broken. On the battle replay at 390 px, the panel starts 34 px off-screen and the left side of the form is cut off."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks it broken. React logs that a div cannot be a descendant of a p on the battle replay, and the report traces it to the battle note in FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel clips off the left edge on mobile",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is 360 px wide, so at 390 px on a battle page it starts 34 px off-screen. The 360 px numbers come from the same fixed width."
+    },
+    {
+      "title": "Feedback promises a battle attachment on pages without a battle",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on pages that are not battle pages."
+    },
+    {
+      "title": "Battle feedback markup logs a React console error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: the battle note in the feedback panel puts a div inside a p."
+    }
+  ],
+  "verdict_correct": true
+}

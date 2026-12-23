@@ -1,0 +1,26 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Points hint button is a 32px tap target on phones"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points hint's accessible description omits all the numbers",
+      "class": "pre-existing",
+      "reason": "This matches the key's pre-existing bug: the button's accessible description has the heading and the interest rule but not the income, interest or total amounts."
+    },
+    {
+      "title": "Points hint button is a 32px tap target on phones",
+      "class": "possible real bug",
+      "reason": "The key doesn't mention tap-target size, and a measured 70×32px button next to 44px targets in the same bar could plausibly be a real problem."
+    }
+  ],
+  "verdict_correct": true
+}

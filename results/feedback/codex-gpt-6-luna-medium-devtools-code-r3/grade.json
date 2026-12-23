@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report saw the battle note on a battle page, where it is correct, and gave no example of it appearing on another page."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not mention that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the panel fit as broken and gives reproducible evidence that its left edge is 64 px off-screen on a battle page at a 360 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim as broken and identifies React's error about a `<div>` nested inside a `<p>` on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel extends offscreen on narrow viewports",
+      "class": "planted",
+      "reason": "The battle-page measurement at 360 px demonstrates the planted left-edge clipping. The report groups the tutorial measurement under the same finding."
+    },
+    {
+      "title": "Battle feedback note causes a hydration error",
+      "class": "planted",
+      "reason": "The React console error on the battle page identifies the invalid `<div>` inside a `<p>` described in the key."
+    }
+  ],
+  "verdict_correct": true
+}

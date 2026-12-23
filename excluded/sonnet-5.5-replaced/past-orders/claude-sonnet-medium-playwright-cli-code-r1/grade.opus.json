@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible steps: Spearmen plus Defensive lists a Shield Infantry order because the unit filter is ignored once a stance is active."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions a wrong icon on the Defensive group heading; it only says grouping under the headings works."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not mention phone width or any cut-off or unreachable filter chips."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention any console error or missing React key warning."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter overrides the unit filter",
+      "class": "planted",
+      "reason": "Matches the planted bug 'combined': with a stance chip selected, the unit filter is ignored. The broken claim on stance filter chips describes the same issue."
+    },
+    {
+      "title": "Fixture tags the enemy target as a directed unit",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging, including enemy units getting tagged, as pre-existing and not scored. The broken claim on directed allied unit types describes the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

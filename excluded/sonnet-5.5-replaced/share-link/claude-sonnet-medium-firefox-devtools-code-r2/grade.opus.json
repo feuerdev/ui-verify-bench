@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives reproducible steps showing the stranger's dialog said 'Anonymous won' when The Siege Guild had won, contradicting the player's own 'Defeat' dialog."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any header difference between the stranger's and the players' dialogs."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report says the 390px layout works based only on the stranger's two-button dialog, and never reports the players' three-button dialog being cut off."
+    },
+    "room404": {
+      "credit": 0,
+      "reason": "The report calls the console clean and only notes from reading code that RoomScore gets the string \"null\" for a stranger, without naming a request to rooms/null, a 404 or any console or network error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "It matches the planted 'winner' bug: the stranger's dialog title names the loser as the winner. The broken claim about the '<winner> won' title is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

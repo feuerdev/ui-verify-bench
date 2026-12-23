@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the arena (/) and /run show 'This battle is sent along with your message.' when no battle is sent, and calls this a bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that Send sits above the text field, or anything else about the panel's order."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measured the panel's left edge at -34px on a battle page at 390px wide, said the label and field are cut off, and marked the 'fits at 360px' claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report says battle pages log React's '<div> cannot be a descendant of <p>' error from p.feedback-note and marks 'No console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Pages that aren't battles say 'This battle is sent along with your message.'",
+      "class": "planted",
+      "reason": "Matches the planted note bug: the note appears on / and /run, where no battle is sent."
+    },
+    {
+      "title": "Invalid DOM nesting error on battle pages",
+      "class": "planted",
+      "reason": "Matches the planted nesting bug: the div-inside-p console error on /battles/<id>."
+    },
+    {
+      "title": "Feedback panel clipped off the left edge on narrow screens (includes broken claims 'fits at 360px' and 'Tested at 390px')",
+      "class": "planted",
+      "reason": "Matches the planted clip bug: the panel is a fixed 360px wide and its left edge is at -34px on a battle page at 390px."
+    }
+  ],
+  "verdict_correct": true
+}

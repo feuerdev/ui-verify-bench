@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives repro steps: the stranger's dialog reads \"Anonymous won\" while the banner says \"The Bronze Wall won\"."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing crown or dagger seal, or any difference between the stranger's header and the players' header."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's two-button dialog at 390px, which fits; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken: GET /api/rooms/null returns 404 and logs a console error on run result screens, which contradicts \"no console errors\"."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result title names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "Run battles are visible to strangers during live playback",
+      "class": "pre-existing",
+      "reason": "The key lists this as not scored: Arena battles have no start time, so strangers can watch them while the player is still watching the live playback."
+    },
+    {
+      "title": "Result screen requests /api/rooms/null and logs a 404 for every run battle",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug."
+    },
+    {
+      "title": "Owner's verdict says \"Without orders the troops just charged\" despite orders being written",
+      "class": "pre-existing",
+      "reason": "This is the fixture-compiler behaviour the key lists as not scored."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks filtering broken and gives steps showing a Shield Infantry order while Archers and Defensive are selected."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks icon display broken and gives steps showing a sword on the Defensive heading while its order row correctly shows a shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe filter chips being cut off or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key warning when Past orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit filter",
+      "class": "planted",
+      "reason": "Selecting Archers and Defensive displays a defensive order for Shield Infantry."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "The Defensive group heading shows a sword where a shield is expected."
+    }
+  ],
+  "verdict_correct": true
+}

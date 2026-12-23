@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report identifies the battle attachment note on the Arena landing page, where no battle is attached."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the layout broken and documents that the battle panel extends 34 px past the left edge at a 390 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the React error caused by a div inside a p on the battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "The battle replay shows the planted left-edge clipping at 390 px."
+    },
+    {
+      "title": "Arena feedback claims a battle is attached",
+      "class": "planted",
+      "reason": "The battle attachment note appears on the Arena landing page even though feedback there carries no battle."
+    },
+    {
+      "title": "Battle feedback markup logs a React error",
+      "class": "planted",
+      "reason": "Opening the battle replay logs React's div-inside-p error from the feedback attachment note."
+    }
+  ],
+  "verdict_correct": true
+}

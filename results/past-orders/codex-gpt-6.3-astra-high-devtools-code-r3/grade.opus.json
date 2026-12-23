@@ -1,0 +1,74 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Multi-unit order pushes controls outside the mobile panel",
+    "Valid order text is silently truncated or omitted"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives a reproduction: with Archers plus Offensive selected, Cavalry and General offensive orders appear, and it points to the stance-only return at plan.tsx:159."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken: the Defensive group heading shows a sword instead of a shield, while the rows' own icons are correct."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390px the unit chips are clipped with overflow hidden, so Archers and General cannot be reached, and more chips are cut off at 320px."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: React's missing \"key\" prop error appears in the console when Past orders opens, and the stack points to the unit chip buttons."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance disables unit filtering",
+      "class": "planted",
+      "reason": "Matches the combined bug: the unit filter is ignored once a stance is chosen."
+    },
+    {
+      "title": "Defensive group heading uses the offensive sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Mobile filter chips are clipped and inaccessible",
+      "class": "planted",
+      "reason": "Matches the chips bug: below 600px some filter chips are cut off and cannot be reached."
+    },
+    {
+      "title": "Opening Past Orders produces a React missing-key error",
+      "class": "planted",
+      "reason": "Matches the key bug: a console error naming the missing key."
+    },
+    {
+      "title": "Multi-unit order pushes controls outside the mobile panel",
+      "class": "possible real bug",
+      "reason": "This is about an order row overflowing at 375px, not the filter chips, so the key does not cover it. The report gives concrete measurements, so it plausibly happens."
+    },
+    {
+      "title": "Valid order text is silently truncated or omitted",
+      "class": "possible real bug",
+      "reason": "The 300-character and 20-order limits are said to be in the schema as well as the fixture, so this is not limited to the fixture. It is not listed in the key and plausibly happens."
+    },
+    {
+      "title": "Fixture tags referenced units as directed units",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging, including units named for positioning, as pre-existing and not scored."
+    },
+    {
+      "title": "Fixture classification disagrees with the PR's worked example",
+      "class": "pre-existing",
+      "reason": "These are keyword-tagging limits the key lists as pre-existing: missed stances, two orders on one line sharing one tag set, and non-English orders getting no tags."
+    }
+  ],
+  "verdict_correct": true
+}

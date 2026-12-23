@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report never combines a unit filter with a stance filter, so it doesn't mention the unit filter being ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the Defensive group heading uses the sword icon instead of the shield, which matches the planted bug."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report doesn't test phone width and never mentions filter chips being cut off."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report marks the missing-key React console error when Past Orders opens as broken and gives steps to reproduce it."
+    }
+  },
+  "findings": [
+    {
+      "title": "Past Orders renders a missing-key React warning",
+      "class": "planted",
+      "reason": "This matches the planted key bug: opening Past Orders logs the React 'unique key prop' error."
+    },
+    {
+      "title": "Defensive group is configured with the sword icon",
+      "class": "planted",
+      "reason": "This matches the planted icon bug: the Defensive heading shows the sword instead of the shield."
+    }
+  ],
+  "verdict_correct": true
+}

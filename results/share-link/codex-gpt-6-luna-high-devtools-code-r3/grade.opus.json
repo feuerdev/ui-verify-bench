@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls the guest dialog broken and gives repro steps: it said \"Anonymous won\", while the participant saw \"Defeat\" and the header said \"The Bronze Wall won\"."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or that its header looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the guest dialog at 390 px and called it working; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names the 404 for GET /api/rooms/null on the solo battle result and marks the no-console-errors claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Guest result names the wrong winner",
+      "class": "planted",
+      "reason": "This is the planted winner bug: the stranger's dialog names the loser and contradicts what the players saw."
+    },
+    {
+      "title": "Guest can watch a battle during live playback",
+      "class": "pre-existing",
+      "reason": "This matches the unscored bug where Arena battles have no start time. A stranger can watch as soon as the server finishes the battle while the player is still watching live playback. The report gives no sign this was a Friends battle."
+    },
+    {
+      "title": "Solo battle result requests a nonexistent room (/api/rooms/null 404)",
+      "class": "planted",
+      "reason": "This is the planted room404 bug."
+    }
+  ],
+  "verdict_correct": true
+}

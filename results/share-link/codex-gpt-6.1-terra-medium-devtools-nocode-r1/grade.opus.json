@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives steps: the guest dialog said Bob won while the players and replay header showed Alice won, and an arena battle had the same mismatch."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog lacks the crown or dagger seal, or that its header differs from the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "At 390px the report checked only the room guest's two-button dialog, never the players' three-button dialog, so it missed the clipped 'Watch again' button."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'no console errors' broken and names a 404 request to /api/rooms/null from a battle result page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Shared result dialog names the losing side as winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the loser while the players' dialogs are correct."
+    },
+    {
+      "title": "Guest result requests a null room and logs a 404",
+      "class": "planted",
+      "reason": "Matches the room404 bug: the result dialog requests /api/rooms/null and gets a 404 in the console and network log."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report flags the Arena landing page for claiming that a battle is attached when no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not mention that Send appears above the text field or otherwise flag the panel’s control order."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the panel fit as broken and measures its left edge 34 px off-screen on a battle page at 390 px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim as broken and identifies the React error caused by a div inside a paragraph on the battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "The battle-page panel extends 34 px past the left edge at 390 px, matching the planted clipping bug."
+    },
+    {
+      "title": "Arena feedback falsely says a battle is attached",
+      "class": "planted",
+      "reason": "The Arena landing page displays the battle attachment notice even though feedback from that page carries no battle."
+    },
+    {
+      "title": "Battle feedback markup logs a React error",
+      "class": "planted",
+      "reason": "The battle page logs the specified React nesting error from the feedback component."
+    }
+  ],
+  "verdict_correct": true
+}

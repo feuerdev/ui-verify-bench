@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger dialog as broken because it names the loser ('The Siege Guild won' when Alice won), and gives steps to reproduce it."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing crown/dagger seal or any difference in the stranger dialog's header. It even says 'The layout is there'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks the participant's three-button dialog as broken at 390px because 'Watch again' is cut off at the left edge, and names the no-wrap rule as the cause."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' as broken, citing a 404 on /api/rooms/null that includes the Arena battle."
+    }
+  },
+  "findings": [
+    {
+      "title": "Shared result dialog names the loser as winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: a stranger's dialog names the wrong side."
+    },
+    {
+      "title": "Participant's result dialog buttons clipped at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug: at phone width 'Watch again' is cut off at the left in the players' three-button dialog."
+    },
+    {
+      "title": "Spectator view requests /api/rooms/null",
+      "class": "planted",
+      "reason": "Matches the room404 bug: the 404 to rooms/null shows in the console and network log."
+    }
+  ],
+  "verdict_correct": true
+}

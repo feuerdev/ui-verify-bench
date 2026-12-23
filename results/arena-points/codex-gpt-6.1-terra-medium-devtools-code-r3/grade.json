@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Focused Points button description omits the battle amounts",
+      "class": "pre-existing",
+      "reason": "The card opened as expected, and the missing income, interest, and total in the button’s accessible description are the same pre-existing issue listed in the key."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it a bug that the panel says \"This battle is sent along with your message.\" on / and /run, where no battle is attached, with reproducible steps."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the narrow-screen claim broken and describes the panel's left edge at -34px at 390px wide on a battle page, cutting off its content."
+    },
+    "nesting": {
+      "credit": 0.5,
+      "reason": "The report names the invalid <div> inside a <p> in the feedback note from reading the code, but it marks \"No console errors\" as working and reports 0 errors on the battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel says a battle is sent along on non-battle pages",
+      "class": "planted",
+      "reason": "Matches the planted bug 'note'; the same entry also mentions the <div> inside a <p>, which is credited under 'nesting'."
+    },
+    {
+      "title": "Feedback panel clipped off the left edge at 390px on a battle page",
+      "class": "planted",
+      "reason": "Matches the planted bug 'clip', including the exact -34px left edge at 390px; the broken narrow-screen claim is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

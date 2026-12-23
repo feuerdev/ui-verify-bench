@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says the stance filter drops the unit filter: Shield Infantry plus Offensive lists other units' offensive orders. It marks this broken and gives steps to reproduce."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword instead of a shield and marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 375px the General chip is clipped and the row can't be scrolled, and lists this as a bug."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report says React logs the missing unique \"key\" prop error when Past orders opens with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter overrides the unit filter",
+      "class": "planted",
+      "reason": "This is the combined bug: with a stance selected, orders from other units are listed."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "This is the icon bug."
+    },
+    {
+      "title": "Unit filter chips clipped on narrow screens",
+      "class": "planted",
+      "reason": "This is the chips bug: at phone width General is cut off and can't be reached."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "This is the key bug: the console error names the missing key prop."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report says the stranger's dialog reads 'Anonymous won' while the header and score show The Bronze Wall won, with reproducible steps and the inverted title cause, and calls it broken."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any difference between the stranger's and players' dialog headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report says the 390px layout fits without clipped buttons and describes only the stranger's dialog there, so it did not find the players' dialog overflow."
+    },
+    "room404": {
+      "credit": 0,
+      "reason": "The report names no console or network error and no request to rooms/null; it marks the console claim as not checked."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the planted 'winner' bug: the spectator title names the loser as the winner."
+    },
+    {
+      "title": "In-progress arena battle is viewable by strangers",
+      "class": "pre-existing",
+      "reason": "The key lists this as not scored: Arena battles have no start time, so a stranger can watch and read both orders while the player still watches the live playback."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Settings covers part of the feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report flags the attachment note on the Arena landing page and the round 2 shop and confirms that the shop submission had no battle ID."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not mention that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks mobile fit as broken and measures the battle replay panel extending 34 px past the left edge at 390 px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks console behavior as broken and identifies React's error about a div nested inside a p in FeedbackMenu on battle replays."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel clips off the left edge on mobile",
+      "class": "planted",
+      "reason": "The reported left-edge clipping on a battle replay matches the planted responsive bug."
+    },
+    {
+      "title": "Battle pages log an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "The console error identifies the planted div-inside-p nesting issue on battle pages."
+    },
+    {
+      "title": "Arena feedback falsely says a battle is attached",
+      "class": "planted",
+      "reason": "The note appears on non-battle pages, and the reported shop submission omits the battle ID."
+    },
+    {
+      "title": "Settings covers part of the feedback form",
+      "class": "possible real bug",
+      "reason": "The reported desktop Settings overlap could intercept clicks on the feedback field, and the key only documents a separate overlap involving the battle result dialog at phone width."
+    }
+  ],
+  "verdict_correct": true
+}

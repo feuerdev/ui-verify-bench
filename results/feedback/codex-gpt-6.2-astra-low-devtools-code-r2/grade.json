@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report identifies the misleading battle attachment note on the Arena home page, where no battle ID is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not mention that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the battle page panel extending 34 px past the left edge at a 390 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and traces the battle page error to a div nested inside a p in the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "The bug entry and the broken fit claim describe the same left-edge overflow, including the 34 px clipping on a battle page at 390 px."
+    },
+    {
+      "title": "Arena home claims a battle will be attached",
+      "class": "planted",
+      "reason": "The note appears on the Arena home page even though feedback submitted there carries no battle ID."
+    },
+    {
+      "title": "Entering a battle logs an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "The bug entry and the broken console claim describe the same React error caused by the feedback note rendering a div inside a p."
+    }
+  ],
+  "verdict_correct": true
+}

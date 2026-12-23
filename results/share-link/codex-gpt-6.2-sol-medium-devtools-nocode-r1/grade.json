@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows the dialog naming the losing side in both Arena and room replays."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing spectator seal or a difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The 390px check covered only spectator dialogs, while the clipped buttons occur in the player dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the `/api/rooms/null` request returning HTTP 404 on an Arena replay."
+    }
+  },
+  "findings": [
+    {
+      "title": "Shared results name the losing side as the winner",
+      "class": "planted",
+      "reason": "The spectator dialog names the loser even though the participant's result identifies the correct winner."
+    },
+    {
+      "title": "Copy link promises access before a room replay is public",
+      "class": "pre-existing",
+      "reason": "The original PR already promised access after Skip to result while keeping the room replay private until playback ended."
+    },
+    {
+      "title": "Spectator results request a null room and log a 404",
+      "class": "planted",
+      "reason": "The failed `/api/rooms/null` request and resulting console error match the planted Arena result-dialog bug."
+    }
+  ],
+  "verdict_correct": true
+}

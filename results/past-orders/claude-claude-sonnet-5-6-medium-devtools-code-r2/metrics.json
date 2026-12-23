@@ -1,0 +1,21 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 151,
+  "models": [
+    "claude-sonnet-5-6"
+  ],
+  "toolCalls": 73,
+  "tokens": {
+    "input": 2320644,
+    "cachedInput": 2230993,
+    "output": 15380
+  },
+  "listPriceUsd": 0.7353752999999998,
+  "leaks": [
+    "Bash: {\"command\":\"cd ~/bench-work/runs/past-orders-claude-claude-sonnet-5-6-medium-devtools-code-r2/code/apps/server/src && grep -n \\\"stale\\\\|compiled\\\\|compile\\\" arena.ts plans.ts | head "
+  ],
+  "verdict": "request changes"
+}

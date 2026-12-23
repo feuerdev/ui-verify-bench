@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken: the stranger's dialog names the loser ('Alice won' when Bob won, 'Anonymous won' when The Siege Guild won), and it gives steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal, or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390px the owner's three-button dialog cuts off 'Watch again' at x=-27, off the left edge."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks it broken and names the 404 on /api/rooms/null in the console for arena battles."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "'Watch again' clipped in the owner's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug in the players' three-button dialog."
+    },
+    {
+      "title": "Request to /api/rooms/null returns 404 in the result dialog",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "General filter chip missing when no unit-tagged orders exist (legacy-only history)"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives repro steps: with Cavalry plus Offensive selected, Archers, Spearmen and army-wide orders also show, so the unit filter is dropped once a stance is chosen."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report says the grouping and icons work and never mentions the Defensive heading showing a sword."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested phone or narrow widths and doesn't mention chips being cut off."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React 'unique \"key\" prop' console error when Past orders opens with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the 'combined' planted bug."
+    },
+    {
+      "title": "React key warning in unit filter chips",
+      "class": "planted",
+      "reason": "Matches the 'key' planted bug."
+    },
+    {
+      "title": "General filter chip missing when no unit-tagged orders exist (legacy-only history)",
+      "class": "possible real bug",
+      "reason": "The key says legacy entries show under All and General. But the report's edge case, where every saved order is untagged, plus its pointer to the presentUnits.length > 0 gate, makes it plausible that no filter controls render. The key doesn't cover this case."
+    }
+  ],
+  "verdict_correct": true
+}

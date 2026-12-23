@@ -1,0 +1,61 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken: Cavalry plus Defensive shows non-cavalry orders, and the stance predicate ignores the unit filter."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the stance icon claim broken because the Defensive group heading shows a sword while chips and rows show the right icons."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks narrow-screen use broken: at 500 px General is fully clipped and Archers partly clipped, because the CSS uses nowrap and overflow hidden."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists a bug for React's unique key prop error on the mapped unit chips when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit",
+      "class": "planted",
+      "reason": "Matches the combined bug."
+    },
+    {
+      "title": "Narrow screens hide unit filter chips",
+      "class": "planted",
+      "reason": "Matches the chips bug."
+    },
+    {
+      "title": "Defensive group heading displays a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit filter chips trigger a React missing-key error",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    },
+    {
+      "title": "Fixture tags targets and positioning references as directed units",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging of enemy and positioning units as pre-existing."
+    },
+    {
+      "title": "Fixture disagrees with the compiler prompt's stance examples",
+      "class": "pre-existing",
+      "reason": "This comes from the fixture's keyword-only stance tagging, which the key lists as pre-existing."
+    }
+  ],
+  "verdict_correct": true
+}

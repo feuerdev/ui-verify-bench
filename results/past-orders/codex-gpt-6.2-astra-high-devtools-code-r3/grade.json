@@ -1,0 +1,74 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reusing a long order drops its ending",
+    "Fixture silently drops history after the 20th order"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks filtering broken and reproduces an Archers order appearing with Cavalry and Defensive both selected."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the heading icons broken and shows that the Defensive heading uses a sword while its chip and rows use shields."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks filtering broken and identifies which unit chips are clipped or unreachable at a 390-pixel viewport width."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report identifies the missing React key diagnostic on opening Past orders with tagged history and traces it to the unit-chip list."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance overrides the unit filter",
+      "class": "planted",
+      "reason": "Selecting Defensive while Cavalry is active shows defensive orders tagged for other units."
+    },
+    {
+      "title": "Phone layout clips unit filters",
+      "class": "planted",
+      "reason": "At 390 pixels, the chip row overflows its container and several chips, including General, are unreachable."
+    },
+    {
+      "title": "Reusing a long order drops its ending",
+      "class": "possible real bug",
+      "reason": "The fixture-backed flow restored only 300 characters of an accepted 369-character order, a truncation the key does not address."
+    },
+    {
+      "title": "Defensive group heading uses the offensive sword",
+      "class": "planted",
+      "reason": "The Offensive and Defensive headings both render the sword."
+    },
+    {
+      "title": "Fixture tags targets and positioning references as directed units",
+      "class": "pre-existing",
+      "reason": "The key explicitly identifies keyword tagging of enemy units and positioning references as a fixture limitation."
+    },
+    {
+      "title": "Fixture merges separate orders on the same line",
+      "class": "pre-existing",
+      "reason": "The key explicitly says that two orders on one line share a single tag set in the fixture."
+    },
+    {
+      "title": "Fixture silently drops history after the 20th order",
+      "class": "possible real bug",
+      "reason": "The fixture-backed flow accepted a 21-line draft but saved only the first 20 lines to history, a limit the key does not address."
+    },
+    {
+      "title": "Rendering unit chips emits a React key error",
+      "class": "planted",
+      "reason": "Opening Past orders with unit chips emits React's missing unique key diagnostic."
+    }
+  ],
+  "verdict_correct": true
+}

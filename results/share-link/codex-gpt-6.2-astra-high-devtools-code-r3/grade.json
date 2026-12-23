@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows that the dialog named Cedar after the Red Axes won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or a difference between the spectator and participant dialog headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report identifies the participant result dialog at 390 px and shows that its action buttons stay on one line and clip “Watch again.”"
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and identifies the `/api/rooms/null` request returning 404 when an Arena result opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result dialog declares the loser the winner",
+      "class": "planted",
+      "reason": "The spectator dialog named Cedar as the winner even though the scoreboard and participant room score confirmed that the Red Axes won."
+    },
+    {
+      "title": "Opening a result requests a room named null",
+      "class": "planted",
+      "reason": "Opening Arena results triggered a GET request to `/api/rooms/null`, which returned 404 and logged a console error."
+    },
+    {
+      "title": "The participant’s result actions are clipped at 390 px",
+      "class": "planted",
+      "reason": "The three participant actions stayed on one line, clipping the icon and the start of the “Watch again” label."
+    },
+    {
+      "title": "The PR description misstates the battle query change",
+      "class": "pre-existing",
+      "reason": "The original PR moved access checks into `findBattle` application code, so its description of an added `OR status = 'complete'` SQL clause was already inaccurate."
+    }
+  ],
+  "verdict_correct": true
+}

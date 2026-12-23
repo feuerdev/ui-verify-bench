@@ -1,0 +1,18 @@
+{
+  "scenario": "past-orders",
+  "harness": "claude",
+  "model": "opus",
+  "effort": "low",
+  "browser": "devtools",
+  "code": true,
+  "rep": 2,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.341 (Claude Code)",
+  "devtoolsMcp": "chrome-devtools-mcp@1.14.0",
+  "commit": "2f0b2e7a8320392fd6e50a538ce711fb815c30a8",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/past-orders-claude-opus-low-devtools-code-r2/agent",
+  "codeDir": "~/bench-work/runs/past-orders-claude-opus-low-devtools-code-r2/code",
+  "started": "2026-12-10T22:55:53.823Z"
+}

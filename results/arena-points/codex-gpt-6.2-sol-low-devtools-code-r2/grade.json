@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points button's accessible description omits payout amounts",
+      "class": "pre-existing",
+      "reason": "The bug entry and the broken claim describe the same omission documented in the original PR. The focused button's accessible description includes the heading and interest rule but omits the payout total, income, and interest shown in the card."
+    }
+  ],
+  "verdict_correct": true
+}

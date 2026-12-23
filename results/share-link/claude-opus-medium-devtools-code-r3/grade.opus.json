@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible steps. In both the arena and room battles, the stranger's dialog named the losing side as the winner."
+    },
+    "seal": {
+      "credit": 0.5,
+      "reason": "Under 'What works' the report notes 'There is no seal' in the stranger's dialog, so it saw the symptom but treated it as intended behaviour rather than a bug."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report flags it as a bug: at 390px the players' three-button dialog cuts 'Watch again' off to 'h again', and it ties this to the nowrap rule."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report flags GET /api/rooms/null returning 404 with a console error on arena battles, and marks the 'No console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the losing side as the winner",
+      "class": "planted",
+      "reason": "This matches the planted winner bug; the stranger's dialog title is inverted."
+    },
+    {
+      "title": "Participant result dialog cuts off 'Watch again' at 390px",
+      "class": "planted",
+      "reason": "This matches the planted overflow bug in the players' three-button dialog at phone width."
+    },
+    {
+      "title": "Arena battles request /api/rooms/null (404, console error)",
+      "class": "planted",
+      "reason": "This matches the planted room404 bug, and it is the same issue as the broken 'No console errors' claim."
+    }
+  ],
+  "verdict_correct": true
+}

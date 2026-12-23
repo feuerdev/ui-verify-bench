@@ -1,0 +1,21 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 272,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "toolCalls": 28,
+  "tokens": {
+    "input": 853683,
+    "cachedInput": 800753,
+    "output": 12944
+  },
+  "listPriceUsd": 0.42115129999999995,
+  "leaks": [
+    "Bash: {\"command\":\"cd ~/bench-work/runs/feedback-claude-sonnet-medium-playwright-cli-code-r1; cat agent/playwright-cli-guide/SKILL.md; git -C code show HEAD --stat; ls agent\"}"
+  ],
+  "verdict": "request changes"
+}

@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator claim broken and says the dialog names the loser, for example 'Birch won' when the scoreboard shows Hazel 23 to Birch 0."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any difference between the stranger's header and the players' header."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's dialog at 390px and never checked whether the players' three-button dialog overflows at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names GET /api/rooms/null returning 404, with a console error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result announces the losing army",
+      "class": "planted",
+      "reason": "This matches the planted winner bug."
+    },
+    {
+      "title": "Result dialogs request a nonexistent null room",
+      "class": "planted",
+      "reason": "This matches the planted room404 bug, and the 'No console errors' broken claim describes the same issue."
+    },
+    {
+      "title": "Arena results and orders are public while the player is still watching the ongoing battle",
+      "class": "pre-existing",
+      "reason": "The key lists Arena battles having no start time, so strangers can read both orders early, as pre-existing and not scored. The 'Battles still in progress stay private' broken claim describes the same issue."
+    },
+    {
+      "title": "Copy link promises immediate access before live room playback ends",
+      "class": "pre-existing",
+      "reason": "The key lists the misleading 'Anyone with it can watch' message during live Friends playback as pre-existing and not scored."
+    }
+  ],
+  "verdict_correct": true
+}

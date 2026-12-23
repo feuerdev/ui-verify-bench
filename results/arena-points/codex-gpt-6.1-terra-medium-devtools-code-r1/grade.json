@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points button’s accessible description omits the income, interest, and total amounts",
+      "class": "pre-existing",
+      "reason": "The key lists this omission in the original PR, and the report’s broken claim cites the same omission while confirming that hover, focus, and tap opened the card."
+    }
+  ],
+  "verdict_correct": true
+}

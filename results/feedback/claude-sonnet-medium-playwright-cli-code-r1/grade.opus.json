@@ -1,0 +1,71 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Same message can be sent twice",
+    "Send failure is silently lost",
+    "Successfully sent message looks unsent",
+    "Name field squeezed on phones"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken: home, /run and friends show 'This battle is sent along with your message.' even though no battle is sent."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report notices that Send sits above the text box but says it did not count this as a bug, so it describes the symptom without calling it broken."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report gives the panel's left edge at -34px at 390px wide on non-tutorial pages, says the label is clipped, and marks the PR's 360px fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the 'no console errors' claim broken and cites the error 'In HTML, <div> cannot be a descendant of <p>' on battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on narrow screens",
+      "class": "planted",
+      "reason": "Matches the clip bug: the panel is 360px wide and its left edge is -34px at 390px."
+    },
+    {
+      "title": "'This battle is sent along' shows where there is no battle",
+      "class": "planted",
+      "reason": "Matches the note bug."
+    },
+    {
+      "title": "React invalid nesting error on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug."
+    },
+    {
+      "title": "Same message can be sent twice",
+      "class": "possible real bug",
+      "reason": "The key does not cover closing and reopening the panel during a pending send. Send re-enabling then is plausible and separate from the working claim about disabling after success."
+    },
+    {
+      "title": "Send failure is silently lost",
+      "class": "possible real bug",
+      "reason": "The key does not cover error handling for a failed send that happens while the user types or closes the panel. The behaviour is plausible."
+    },
+    {
+      "title": "Successfully sent message looks unsent",
+      "class": "possible real bug",
+      "reason": "This is an edge case where the user types and then undoes it during a slow send. The key does not cover it, and it plausibly follows from the logic that protects a newer draft."
+    },
+    {
+      "title": "Name field squeezed on phones",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. A new button in the top bar shrinking a neighbouring field at phone width is plausible."
+    }
+  ],
+  "verdict_correct": true
+}

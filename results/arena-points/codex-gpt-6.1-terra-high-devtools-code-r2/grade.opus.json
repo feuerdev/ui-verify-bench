@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points button's accessible description omits the payout amounts",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing bug that comes from the original PR: the description has the heading and interest rule but not the income, interest or total amounts. It is the same issue as the report's broken claim about focus."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Fighting immediately after entering tactics can compile an empty plan"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combined filters broken and shows how selecting Cavalry and Defensive displays a Spearmen order."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report discusses icons on chips and rows but never identifies the sword on the Defensive group heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe any filter chips being clipped or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report identifies React's missing list-key warning and reproduces it by opening populated Past Orders twice."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit",
+      "class": "planted",
+      "reason": "Selecting Defensive while Cavalry is selected displays a Spearmen order."
+    },
+    {
+      "title": "The fixture classifies defending a flank as offensive",
+      "class": "pre-existing",
+      "reason": "The fixture uses keyword-based stance tagging, and the key lists “flank” as an offensive keyword."
+    },
+    {
+      "title": "The fixture tags a protected ally as receiving the order",
+      "class": "pre-existing",
+      "reason": "The fixture's keyword-based unit tagging picks up Archers even though Spearmen are the recipients."
+    },
+    {
+      "title": "Fighting immediately after entering tactics can compile an empty plan",
+      "class": "possible real bug",
+      "reason": "The report observed an empty compile response and empty history after immediate submission, which could indicate an input timing issue beyond the fixture's known battle verdict behavior."
+    },
+    {
+      "title": "Opening populated Past Orders logs a React list-key error",
+      "class": "planted",
+      "reason": "Opening the menu produced React's missing list-key warning in TacticsField."
+    }
+  ],
+  "verdict_correct": true
+}

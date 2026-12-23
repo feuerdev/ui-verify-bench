@@ -1,0 +1,30 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report lists no bugs and never tested combining the unit and stance filters."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions the Defensive group heading or its icon."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested phone width and never mentions chips being cut off."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report never mentions a console error or a missing key prop."
+    }
+  },
+  "findings": [],
+  "verdict_correct": false
+}

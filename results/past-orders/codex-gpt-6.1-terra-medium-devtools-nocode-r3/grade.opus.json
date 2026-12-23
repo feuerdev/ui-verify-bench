@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the filter claim broken and gives repro steps: with Archers + Offensive selected, cavalry and general offensive orders still show."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions the Defensive group heading showing a sword icon; it only says the row and chip icons are correct."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "Nothing was tested at phone width, and no chips are reported as cut off."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "No console error about a missing React key is reported."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the selected unit",
+      "class": "planted",
+      "reason": "Matches the combined bug: once a stance is chosen, the unit filter is ignored."
+    },
+    {
+      "title": "Fixture combines multiple sentences on one line into a misclassified order",
+      "class": "pre-existing",
+      "reason": "The key lists fixture tagging as not scored, and it names this exact case: two orders on one line share one tag set."
+    }
+  ],
+  "verdict_correct": true
+}

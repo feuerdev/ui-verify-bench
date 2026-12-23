@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Typing during a slow send re-enables Send and loses the confirmation"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the battle note shows on /, /run and /friends, where no battle exists, and lists this as a bug."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists Send sitting between the 'Feedback' label and the textarea as a bug."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measured the panel's left edge at -34px at 390px on non-tutorial pages, says text is cut off, and marks the PR's 360px fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report gives the '<div> cannot be a descendant of <p>' console error on /battles/<id> and marks 'No console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel clipped off the left edge on phones",
+      "class": "planted",
+      "reason": "Matches the clip bug: -34px at 390px, with the 360px fit claim marked broken."
+    },
+    {
+      "title": "'This battle is sent along' shown where there is no battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the note appears on non-battle pages."
+    },
+    {
+      "title": "Console error from <div> inside <p>",
+      "class": "planted",
+      "reason": "Matches the nesting bug on battle pages."
+    },
+    {
+      "title": "Typing during a slow send re-enables Send and loses the confirmation",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover typing while a send is in flight. The cause the report names (send.reset() in onChange) plausibly re-enables Send and drops the thanks message. The working claim about Send staying disabled only covers the state after a successful send."
+    },
+    {
+      "title": "Send button sits above the message box",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    }
+  ],
+  "verdict_correct": true
+}

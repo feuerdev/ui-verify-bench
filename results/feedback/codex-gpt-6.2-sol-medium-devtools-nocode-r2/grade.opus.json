@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only checked the battle note on the battle page, where it is correct, and never says the note appears on the Arena or run pages."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions the Send button sitting above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the fit claim broken and gives reproducible numbers, including the battle panel starting 34px off-screen at 390px with the heading and field clipped."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls the console claim broken because of a React error on the battle page about a div inside a p in the battle feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped at mobile widths",
+      "class": "planted",
+      "reason": "This matches the clip bug: the 360px-wide panel overflows the left edge at phone width, 34px at 390px on the battle page."
+    },
+    {
+      "title": "Battle feedback note triggers a React DOM nesting error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: the battle page logs that a div cannot be a descendant of a p, from the battle note."
+    }
+  ],
+  "verdict_correct": true
+}

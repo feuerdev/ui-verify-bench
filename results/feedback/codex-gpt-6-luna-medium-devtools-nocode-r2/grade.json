@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report confirms the note on a battle page and gives no example of it appearing where no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report gives no information about the Send button’s position relative to the text field."
+    },
+    "clip": {
+      "credit": 0,
+      "reason": "The battle result dialog blocked the viewport check, so the report gives no observation of left-edge clipping."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and gives battle-page steps that reproduce the feedback panel’s <div> inside <p> error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel causes a hydration error",
+      "class": "planted",
+      "reason": "The battle-page console error identifies the invalid <div> inside <p> nesting in the feedback panel."
+    }
+  ],
+  "verdict_correct": true
+}

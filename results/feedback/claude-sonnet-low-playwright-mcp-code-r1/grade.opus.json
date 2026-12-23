@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Send failure is silent if you keep typing",
+    "Duplicate submission after reopening during a send"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken: the 'This battle is sent along' note shows on the home page, where no battle is sent."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists the Send button sitting between the label and the text box, above the field, as a bug."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report says that at 390px on a battle page the panel's left edge is at x=-34 and the label is cut off, and it marks both the 390px claim and the 360px claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report flags the React '<div> cannot be a descendant of <p>' console error on battle pages and marks 'No console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel off-screen on phones",
+      "class": "planted",
+      "reason": "Matches the clip bug: x=-34 at 390px on a non-tutorial page."
+    },
+    {
+      "title": "Non-battle pages claim a battle is attached",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note appears on the home page."
+    },
+    {
+      "title": "Invalid HTML console error on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug: React reports a <div> inside a <p> on battle pages."
+    },
+    {
+      "title": "Send failure is silent if you keep typing",
+      "class": "possible real bug",
+      "reason": "The key does not cover error handling for a failed send while the user keeps typing, and the behaviour is plausible."
+    },
+    {
+      "title": "Duplicate submission after reopening during a send",
+      "class": "possible real bug",
+      "reason": "The key does not cover Send being re-enabled after closing and reopening the panel during a pending request. The report saw two POSTs, both 204."
+    },
+    {
+      "title": "Send button placed above the message box",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    }
+  ],
+  "verdict_correct": true
+}

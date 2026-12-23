@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible steps showing that Cavalry plus Defensive lists archers' and spearmen's orders because the unit filter is dropped once a stance is active."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report states that the Defensive group heading shows the sword icon instead of the shield while the row icons are right, with steps to reproduce."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never mentions phone width or filter chips being cut off or unreachable, and marks the chips as working."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report describes the console error 'Each child in a list should have a unique \"key\" prop' when past orders open with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches planted bug 'combined'; the broken claim 'Unit and stance filters work together' is the same issue."
+    },
+    {
+      "title": "Defensive group heading shows the sword icon instead of the shield",
+      "class": "planted",
+      "reason": "Matches planted bug 'icon'; the broken claim about the Defensive group's stance icon is the same issue."
+    },
+    {
+      "title": "Missing React key on unit filter chips (console error)",
+      "class": "planted",
+      "reason": "Matches planted bug 'key', naming the same React console error from the unit chips."
+    }
+  ],
+  "verdict_correct": true
+}

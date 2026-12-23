@@ -1,0 +1,74 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Legacy-only history hides the filters",
+    "General results lose the Other heading"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the filter claim broken and gives steps: with Archers and Offensive both selected, the Cavalry charge still appears, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The bug list includes 'Defensive group heading uses a sword', with clear steps to reproduce it."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the unit chips claim broken. At 390 px, Archers is clipped and General is hidden because the chip row overflow is hidden."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React 'each child in a list should have a unique key' console error that appears when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Combined filters show orders for the wrong unit",
+      "class": "planted",
+      "reason": "Matches the combined bug: with a stance chip selected, the unit filter is ignored."
+    },
+    {
+      "title": "Defensive group heading uses a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit chips are clipped on a narrow touch viewport",
+      "class": "planted",
+      "reason": "Matches the chips bug: below 600 px, chips are cut off and cannot be reached."
+    },
+    {
+      "title": "Opening Past Orders emits a React list-key error",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    },
+    {
+      "title": "Legacy-only history hides the filters",
+      "class": "possible real bug",
+      "reason": "The key does not cover a history made only of legacy entries. Hiding the chips there plausibly happens and sits near the working claims about legacy entries and chips, so it should be flagged, not counted as a false positive."
+    },
+    {
+      "title": "General results lose the Other heading",
+      "class": "possible real bug",
+      "reason": "The key only says grouping works with All stances. Grouping when a specific unit such as General is selected is not covered, and it is not a symptom of the combined bug, which needs a stance chip selected."
+    },
+    {
+      "title": "Fixture tags a flank defense as offensive",
+      "class": "pre-existing",
+      "reason": "The fixture tags by keyword only, and 'flank' is an offensive keyword. The key lists this tagging as a pre-existing bug."
+    },
+    {
+      "title": "Fixture saves a skipped weather instruction",
+      "class": "pre-existing",
+      "reason": "The key lists the fixture compiler always reporting 'Skipped: Anything about weather' as a pre-existing bug."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,63 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Fixture silently truncates long orders in history"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the filter claim broken and gives repro steps: with Cavalry and Defensive selected, unrelated defensive orders appear, and Spearmen plus Offensive shows every offensive order."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the grouping claim broken because the Defensive heading shows a sword instead of a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the unit chips claim broken: at 500 px the chip strip overflows with hidden overflow, and several filters, including General, are clipped or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists as a bug that opening Past orders logs React's unique key prop error, and it names the mapped unit chips as the cause."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the active unit filter",
+      "class": "planted",
+      "reason": "This matches the 'combined' bug: once a stance is chosen, the unit filter is ignored."
+    },
+    {
+      "title": "Unit filters are clipped on narrow screens",
+      "class": "planted",
+      "reason": "This matches the 'chips' bug: below 600 px the chips are cut off and cannot be reached."
+    },
+    {
+      "title": "Defensive group heading uses the offensive sword",
+      "class": "planted",
+      "reason": "This matches the 'icon' bug."
+    },
+    {
+      "title": "Fixture tags targets and positional references as directed units",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging of enemy and positioning units as a pre-existing bug, so it is not scored."
+    },
+    {
+      "title": "Fixture silently truncates long orders in history",
+      "class": "possible real bug",
+      "reason": "The key does not mention truncating long orders. The report gives a specific repro (a 328-character order saved as 299 characters), so the behaviour plausibly happens."
+    },
+    {
+      "title": "Unit filter chips trigger a React missing-key error",
+      "class": "planted",
+      "reason": "This matches the 'key' bug: React's missing key console error when Past orders open."
+    }
+  ],
+  "verdict_correct": true
+}

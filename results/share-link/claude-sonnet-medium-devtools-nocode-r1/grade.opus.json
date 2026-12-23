@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report says the stranger's dialog names the loser ('Alice won' when Bob won, and 'Anonymous won' when The Bronze Wall won), marks the claim broken and gives steps to reproduce it."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or emblem, and it says the stranger dialog's layout is there and fits."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report says the duel participant's three-button dialog clips 'Watch again' at 390px, marks the claim broken and gives steps to reproduce it."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names GET /api/rooms/null returning 404 with a console error and marks 'No console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger dialog names the wrong winner",
+      "class": "planted",
+      "reason": "This matches the winner bug: a stranger's dialog names the loser."
+    },
+    {
+      "title": "Result dialog buttons overflow at 390px",
+      "class": "planted",
+      "reason": "This matches the overflow bug: at phone width the participant's dialog cuts off 'Watch again'."
+    },
+    {
+      "title": "Battle page requests /api/rooms/null and gets 404",
+      "class": "planted",
+      "reason": "This matches the room404 bug: a 404 on rooms/null shows in the console."
+    }
+  ],
+  "verdict_correct": true
+}

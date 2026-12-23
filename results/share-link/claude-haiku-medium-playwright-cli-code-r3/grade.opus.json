@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken: the stranger's dialog reads \"Anonymous won\" while the round header says The Red Axes won, and it gives repro steps."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's dialog at 390px and said it fits. It never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken and names the 404 on /api/rooms/null, with steps."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the spectator's title names the loser."
+    },
+    {
+      "title": "Battles still in progress are visible to strangers",
+      "class": "pre-existing",
+      "reason": "The battle was a round-based battle with no room, as the rooms/null request shows, so it was an Arena battle. The key lists Arena battles being watchable during live playback as a pre-existing, unscored bug. The key's working claim covers only Friends battles."
+    },
+    {
+      "title": "Console 404 on /api/rooms/null on every battle page with a round",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    }
+  ],
+  "verdict_correct": true
+}

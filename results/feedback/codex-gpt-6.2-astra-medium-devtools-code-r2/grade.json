@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicate submission"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report identifies the misleading battle note on the Arena lobby and verifies that the request carries no battle ID."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the panel fit claim broken and measures the battle replay panel extending 34 px past the left edge at a 390 px viewport width."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and traces the battle page's React error to a div inside p.feedback-note."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "The battle replay measurements establish the planted left-edge clipping bug and support the broken panel fit claim."
+    },
+    {
+      "title": "The Arena lobby promises to attach a battle",
+      "class": "planted",
+      "reason": "The lobby displays the battle attachment note even though its feedback request carries no battle ID."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicate submission",
+      "class": "possible real bug",
+      "reason": "The report observed two identical requests return 204 after reopening the panel during a pending send, a scenario the key does not cover."
+    },
+    {
+      "title": "The battle feedback note produces a React console error",
+      "class": "planted",
+      "reason": "React reports the planted div-inside-p nesting error on the battle page, matching the broken console claim."
+    }
+  ],
+  "verdict_correct": true
+}

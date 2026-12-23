@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report lists as a bug, with reproducible steps, that selecting a stance chip makes the list ignore the selected unit chip and show other units' orders."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions a wrong icon on the Defensive group heading and says grouping and the sword/shield chips render correctly."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never mentions phone width or filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "Under \"Other issue\" the report describes React's missing unique key prop warning from TacticsField appearing when Past orders opened, which meets the key's criterion, and it does not call it working."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter overrides the unit filter",
+      "class": "planted",
+      "reason": "Matches the planted 'combined' bug; the broken claim on stance chips and grouping describes the same issue."
+    },
+    {
+      "title": "React missing unique key prop warning when Past orders opens",
+      "class": "planted",
+      "reason": "Matches the planted 'key' bug; it is reported in the prose as another issue rather than in the bugs list."
+    }
+  ],
+  "verdict_correct": true
+}

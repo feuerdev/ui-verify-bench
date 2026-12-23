@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Squad card tells strangers a squad is \"Yours\""
+  ],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls the stranger's dialog broken because it names the loser (\"Bella won\" while the header says \"Alba won\") and gives steps to reproduce it."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report says the player's three-button Arena dialog at 390px overflows, with \"Watch again\" starting at x=-42 and only \"h again\" visible, and calls it broken."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names GET /api/rooms/null returning 404 with a console error and marks the \"No console errors\" claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger dialog names the losing side as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug. The broken claim about the stranger dialog at desktop and 390px describes the same wrong title, so it is counted here once."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    },
+    {
+      "title": "\"Watch again\" is cut off in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the player's three-button dialog at phone width."
+    },
+    {
+      "title": "Squad card tells strangers a squad is \"Yours\"",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. A stranger seeing a \"Yours\" badge in the squad inspector is plausible, since the inspector may still assume the viewer is the blue player."
+    }
+  ],
+  "verdict_correct": true
+}

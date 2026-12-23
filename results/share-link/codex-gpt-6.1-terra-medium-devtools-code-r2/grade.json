@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator result broken and identifies the losing side as the displayed winner in both Arena and room battles."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing spectator seal or a difference between the spectator and player result headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report identifies the player's Watch again button as clipped at 390 px and gives steps to reproduce it."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and identifies the 404 from /api/rooms/null when opening a result dialog."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as winner",
+      "class": "planted",
+      "reason": "The incorrect winner reported at both viewport widths is the same bug as the incorrect winner in the spectator result claim."
+    },
+    {
+      "title": "Result dialogs request a nonexistent null room",
+      "class": "planted",
+      "reason": "The network request and the console error both describe the same 404 from /api/rooms/null."
+    },
+    {
+      "title": "Player result action is clipped at 390px",
+      "class": "planted",
+      "reason": "The participant's Watch again button extends beyond the left edge at phone width, matching the planted overflow bug."
+    }
+  ],
+  "verdict_correct": true
+}

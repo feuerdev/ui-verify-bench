@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Spectator squad inspection claims ownership of another player's army"
+  ],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and shows that the spectator dialog named the loser in both the Arena battle (Hazel instead of The Red Axes) and the duel (Robin instead of Hazel)."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says that the stranger's dialog is missing the seal or emblem, or that its header differs from the players' header."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the participant's three-button dialog at 390×844 clips 'Watch again' to 'h again' at the left edge."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'no console errors' broken, naming GET /api/rooms/null with a 404, and lists it as a bug."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog announces the loser as the winner",
+      "class": "planted",
+      "reason": "This matches the winner bug. The broken claim that the spectator result works at 390px rests on the same wrong-winner evidence, so it is the same finding."
+    },
+    {
+      "title": "Result dialog requests a nonexistent room (/api/rooms/null 404)",
+      "class": "planted",
+      "reason": "This matches the room404 bug."
+    },
+    {
+      "title": "Player result actions are clipped on mobile",
+      "class": "planted",
+      "reason": "This matches the overflow bug: 'Watch again' is cut off at 390px in the players' dialog. The extra note about the spectator replay icon clipping at 320px is a consequence of the same non-wrapping button row."
+    },
+    {
+      "title": "Copy confirmation promises access before live playback ends",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing, unscored bug: the 'Anyone with it can watch' message appears while the link still 404s during live playback."
+    },
+    {
+      "title": "Spectator squad inspection claims ownership of another player's army",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. It is plausible that spectator replay squad cards keep the 'Yours'/'Enemy' labels from the player's point of view."
+    }
+  ],
+  "verdict_correct": true
+}

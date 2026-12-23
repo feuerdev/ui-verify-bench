@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken that the panel on the Arena page says 'This battle is sent along with your message.' with no battle attached, and gives reproducible steps."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report only lists 'a Feedback label, a Send button and a textarea' as a passed check and never says Send is above the field or that the order is wrong."
+    },
+    "clip": {
+      "credit": 0,
+      "reason": "The report says it only looked at about 500px, did not check the 390px or 360px layout, and describes no overflow or cut-off."
+    },
+    "nesting": {
+      "credit": 0,
+      "reason": "The report notes from the code that the note is a <div> inside a <p>, but it reports no console error or warning, does not tie it to battle pages, and lists console errors as not checked, so the key's condition is not met."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel says a battle is sent along on non-battle pages",
+      "class": "planted",
+      "reason": "It matches the planted 'note' bug: the battle note appears on the Arena page, where no battle is sent."
+    }
+  ],
+  "verdict_correct": true
+}

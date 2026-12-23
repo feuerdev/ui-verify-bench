@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "First fight reports no orders and leaves Past Orders empty"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combined filters broken and shows that selecting Shield Infantry and Offensive returns Spearmen, Cavalry, and General orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the Defensive heading broken and identifies its rendered icon as the sword."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe filter chips being cut off or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key warning when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance filter drops the unit filter",
+      "class": "planted",
+      "reason": "Selecting Offensive after Shield Infantry displays offensive orders from other units and the General category."
+    },
+    {
+      "title": "Defensive group heading shows a sword icon",
+      "class": "planted",
+      "reason": "The report identifies the sword on the Defensive group heading."
+    },
+    {
+      "title": "First fight reports no orders and leaves Past Orders empty",
+      "class": "possible real bug",
+      "reason": "The fixture's no-orders verdict is pre-existing. The empty store is a separate observation, and the report leaves open whether compilation completed before the first fight."
+    }
+  ],
+  "verdict_correct": true
+}

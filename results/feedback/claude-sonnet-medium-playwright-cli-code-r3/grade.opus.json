@@ -1,0 +1,59 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Typing during a send hides its result, including errors",
+    "Reopening the panel during a send allows a duplicate"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: home and Friends show 'This battle is sent along with your message.', and it names the faulty condition that is true on every page except the tutorial."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report describes Send sitting above the text box clearly enough to reproduce, but puts it under 'smaller observations, not counted as bugs' instead of calling it broken."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report lists it as a bug and marks the 'fits at 360px' claim broken: at 390px the left edge is at -34px on non-tutorial pages, with the label and text cut off."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report lists it as a bug and marks 'No console errors' broken: battle pages log React's '<div> cannot be a descendant of <p>' error, traced to the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on phone widths (and 'fits at 360px' claim broken)",
+      "class": "planted",
+      "reason": "Matches the clip bug: the panel is 360px wide, so at 390px its left edge is 34px off-screen. The tutorial overflow at 360px follows from the same fixed width."
+    },
+    {
+      "title": "Panel says a battle is sent on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the note bug."
+    },
+    {
+      "title": "React invalid-nesting error on battle pages (and 'No console errors' claim broken)",
+      "class": "planted",
+      "reason": "Matches the nesting bug."
+    },
+    {
+      "title": "Typing during a send hides its result, including errors",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover what happens when you type during a pending send. The report backs it with a mocked delayed 500 response, so it plausibly happens."
+    },
+    {
+      "title": "Reopening the panel during a send allows a duplicate",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. The report saw two identical requests posted after closing and reopening the panel, so it plausibly happens."
+    }
+  ],
+  "verdict_correct": true
+}

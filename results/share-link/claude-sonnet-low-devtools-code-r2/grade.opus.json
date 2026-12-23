@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives repro steps: a stranger's dialog said 'Alice won' when Bob won, and 'Anonymous won' when The Thornhedge won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or emblem, and it says the stranger dialog's layout is as described."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report says 'Watch again' is cut off at the left edge of the participant's three-button dialog at 390px and calls that broken."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls the 'No console errors' claim broken and names the 404 from GET /api/rooms/null on result dialogs."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "'Watch again' is clipped in the result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug, and the report saw it in the participant's dialog."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    }
+  ],
+  "verdict_correct": true
+}

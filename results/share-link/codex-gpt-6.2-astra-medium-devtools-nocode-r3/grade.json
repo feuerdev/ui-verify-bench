@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows that the dialog names Ash as the winner after Rowan won 1–0."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report gives no evidence about the spectator seal or differences between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checks the spectator dialog at 390 px and gives no evidence about whether the player dialog’s buttons fit at that width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and documents an HTTP 404 from GET /api/rooms/null when opening Arena results."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result announces the losing army as the winner",
+      "class": "planted",
+      "reason": "The spectator dialog says “Ash won” even though Rowan’s result shows a 1–0 victory."
+    },
+    {
+      "title": "Opening a result with no room code requests /api/rooms/null",
+      "class": "planted",
+      "reason": "Opening an Arena result triggers the planted request, which returns HTTP 404 and logs a console error."
+    }
+  ],
+  "verdict_correct": true
+}

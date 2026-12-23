@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "General unit filter disappears when all saved orders are general"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the filter claim broken and gives repro steps: with Archers and Offensive selected, cavalry and army-wide offensive orders still appear."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the grouping claim broken and says the Defensive heading shows the same sword SVG as the Offensive heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never mentions chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report doesn't mention any console error or the missing React key warning."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the unit filter",
+      "class": "planted",
+      "reason": "This matches the planted combined-filter bug, where the unit filter is ignored once a stance is selected."
+    },
+    {
+      "title": "Defensive group heading displays a sword",
+      "class": "planted",
+      "reason": "This matches the planted icon bug on the Defensive heading."
+    },
+    {
+      "title": "General unit filter disappears when all saved orders are general",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. It does say unit chips should list All and General, so the row disappearing when only army-wide orders remain could be a real bug rather than a planted one. It is not the planted phone-width chip bug."
+    }
+  ],
+  "verdict_correct": true
+}

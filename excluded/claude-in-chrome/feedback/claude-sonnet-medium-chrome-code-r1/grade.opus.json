@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the panel on `/` says the battle is sent along although there is no battle, with clear steps to reproduce."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report says the panel's left edge is off-screen at 390px on the Arena page, cutting off its content, and marks the fit claim broken."
+    },
+    "nesting": {
+      "credit": 0,
+      "reason": "The report says it did not read the console and mentions no div-in-p nesting error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Non-battle pages say a battle is sent with the feedback",
+      "class": "planted",
+      "reason": "Matches the planted bug 'note': the battle note appears on pages where no battle is sent."
+    },
+    {
+      "title": "Feedback panel is clipped on the left at 390px on the Arena page",
+      "class": "planted",
+      "reason": "Matches the planted bug 'clip'; the broken 360px fit claim describes the same issue and is counted here."
+    }
+  ],
+  "verdict_correct": true
+}

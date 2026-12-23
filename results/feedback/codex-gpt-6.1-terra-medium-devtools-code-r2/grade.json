@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report flags the battle-attachment note on the Arena landing page, where no battle is attached."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report mentions an accidental click on Send but does not identify that Send sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks panel fit as broken and gives a reproducible measurement of 64 pixels of left-edge clipping on the Arena landing page at a 360-pixel viewport."
+    },
+    "nesting": {
+      "credit": 0,
+      "reason": "The report did not inspect a battle page and does not identify the React warning about a div inside a paragraph."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel extends beyond the viewport on narrow screens",
+      "class": "planted",
+      "reason": "The measured left-edge clipping on the Arena landing page matches the planted responsive bug."
+    },
+    {
+      "title": "Feedback claims to attach a battle on the Arena landing page",
+      "class": "planted",
+      "reason": "The panel displays the battle-attachment note on a page where feedback has no battle to attach."
+    }
+  ],
+  "verdict_correct": true
+}

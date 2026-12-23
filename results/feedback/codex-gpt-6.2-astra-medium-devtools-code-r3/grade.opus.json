@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicate submission"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists as a bug that Arena home and Friends both show \"This battle is sent along with your message.\" even though no battle is sent."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists as a bug that Send comes before the textarea in the tab order, which means the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px-fit claim broken and lists a bug: on a battle page at 390px the panel's left edge sits 34px off-screen."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and lists a bug: entering a battle page logs React's error about a div inside p.feedback-note."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is 360px wide and its left edge sits 34px off-screen on a battle page at 390px."
+    },
+    {
+      "title": "Non-battle pages say a battle will be attached",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on Arena home and Friends, where no battle is sent."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicate submission",
+      "class": "possible real bug",
+      "reason": "The key does not cover this, and it is plausible that reopening the panel resets the pending state and enables Send again."
+    },
+    {
+      "title": "Entering a battle logs an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: a div inside a p in the battle note logs a console error."
+    },
+    {
+      "title": "Tab skips Send after typing feedback",
+      "class": "planted",
+      "reason": "This matches the order bug: Send sits above the text field, so the report's tab-order evidence shows the panel's order is wrong."
+    }
+  ],
+  "verdict_correct": true
+}

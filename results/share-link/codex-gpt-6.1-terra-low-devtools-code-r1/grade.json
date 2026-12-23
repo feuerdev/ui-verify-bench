@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator result broken and shows that its winner contradicts both the battlefield result and the participant’s defeat."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing spectator seal or a difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report could not verify the dialog at 390 px and gives no evidence that the players’ buttons were clipped."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the `/api/rooms/null` request returning 404 in both Arena result views."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as winner",
+      "class": "planted",
+      "reason": "The spectator dialog said Anonymous won while the battlefield showed The Thornhedge won."
+    },
+    {
+      "title": "Arena results request a room with code null",
+      "class": "planted",
+      "reason": "Opening the Arena result triggered a request to `/api/rooms/null` that returned 404 and logged a console error."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows a duplicate submission",
+    "Settings covers part of the open feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report flags the battle attachment note on Arena and Friends and confirms that the Arena submission has no battle ID."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report identifies that Send precedes the text field and explains how to reproduce the resulting focus order on a replay."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the responsive layout broken and measures the replay panel extending 34 px off the left edge at 390 px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the React error for a div nested inside the feedback note's paragraph on a battle replay."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "The 390 px replay measurement matches the planted left-edge clipping."
+    },
+    {
+      "title": "Arena and Friends promise to attach a battle when none is selected",
+      "class": "planted",
+      "reason": "The panel displays the battle attachment note on non-battle pages, and the Arena request contains no battle ID."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows a duplicate submission",
+      "class": "possible real bug",
+      "reason": "The report observed two identical requests returning 204 after reopening the panel during a pending send, a scenario the key does not cover."
+    },
+    {
+      "title": "Rendering a battle replay logs a React markup error",
+      "class": "planted",
+      "reason": "The reported div-inside-p console error matches the planted nesting issue in the battle feedback note."
+    },
+    {
+      "title": "Settings covers part of the open feedback form",
+      "class": "possible real bug",
+      "reason": "The hit test supports an overlap between the desktop Settings and Feedback menus, a scenario the key does not cover."
+    },
+    {
+      "title": "Tab skips Send after the player types feedback",
+      "class": "planted",
+      "reason": "The report directly identifies the planted control order by stating that Send precedes the field, which explains the Tab behavior."
+    }
+  ],
+  "verdict_correct": true
+}

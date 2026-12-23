@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: the guest dialog said 'Anonymous won', while the battlefield said The Thornhedge won and the participant saw Defeat."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or emblem, or that its header looks different."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report marks the 390px check 'not checked' because Chrome would not use that viewport, so it never saw the players' buttons overflow."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and names the /api/rooms/null request returning 404 on the arena result."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as winner",
+      "class": "planted",
+      "reason": "This matches the 'winner' bug: a stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "Arena results request a room with code null",
+      "class": "planted",
+      "reason": "This matches the 'room404' bug: Arena result dialogs request /api/rooms/null, which returns 404 and logs a console error."
+    }
+  ],
+  "verdict_correct": true
+}

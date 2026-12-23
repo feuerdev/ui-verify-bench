@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives repro steps: the stranger's dialog says 'Anonymous won' (the loser), while the header and score show The Thornhedge won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or any difference in the stranger's dialog header."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report marks 390px as not checked and never tested the players' dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken, names GET /api/rooms/null returning 404 with a console error, and contradicts the PR's 'no console errors' claim."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "Spectator page requests /api/rooms/null and gets a 404",
+      "class": "planted",
+      "reason": "Matches the room404 bug: a console and network 404 for rooms/null on a battle page."
+    }
+  ],
+  "verdict_correct": true
+}

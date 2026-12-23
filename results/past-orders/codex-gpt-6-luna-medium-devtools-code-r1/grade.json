@@ -1,0 +1,43 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Compiled shield unit tags are discarded by Past Orders"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report never describes a selected stance filter causing the unit filter to be ignored."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report confirms that the Defensive heading appears but gives no evidence about its icon."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report attributes missing chips to discarded unit tags and never describes chips being clipped at phone width."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report reproduces the exact missing React key warning when Past Orders opens, even though its title attributes the warning to order rows."
+    }
+  },
+  "findings": [
+    {
+      "title": "Compiled shield unit tags are discarded by Past Orders",
+      "class": "possible real bug",
+      "reason": "The saved shield tags plausibly fail the UI's unit validation, which would explain both the missing unit chip and the “All units” label, and the key does not cover this specific mismatch."
+    },
+    {
+      "title": "Past Orders rows trigger a missing React key warning",
+      "class": "planted",
+      "reason": "Opening Past Orders produced the exact missing-key warning specified in the key."
+    }
+  ],
+  "verdict_correct": true
+}

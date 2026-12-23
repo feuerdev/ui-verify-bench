@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the panel says 'This battle is sent along with your message.' on / and /run, where no battle is attached, with steps and the faulty condition."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the 360px claim broken and gives the panel's left edge at -64px on a battle page, with label and field text cut off at phone width."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report names the React console error about a <div> inside <p className=\"feedback-note\"> on battle pages and marks the no-console-errors claim broken, despite wrongly saying elsewhere that it appears on every page with the panel."
+    }
+  },
+  "findings": [
+    {
+      "title": "Home page feedback panel says a battle is attached",
+      "class": "planted",
+      "reason": "Matches the planted note bug: the battle note appears on / and /run, where no battle is sent."
+    },
+    {
+      "title": "Feedback panel overflows the left edge at 360px",
+      "class": "planted",
+      "reason": "Matches the planted clip bug: the fixed-width panel is cut off at the left edge at phone width; the broken 360px claim is the same issue."
+    },
+    {
+      "title": "Hydration error from <div> inside <p> in the feedback note",
+      "class": "planted",
+      "reason": "Matches the planted nesting bug: the battle note logs the div-in-p console error on battle pages; the broken 'No console errors' claim is the same issue, though its 'every page' scope is overstated."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and shows how selecting Archers and Defensive still displays a shield-infantry-only order."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the heading icon broken and identifies the sword on the Defensive heading when All stances is selected."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe any filter chips being cut off or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the missing React key as a bug and explains how to reproduce the console warning by opening Past Orders with unit-tagged history."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance drops the active unit filter",
+      "class": "planted",
+      "reason": "Orders for other units appear while both the unit and stance filters are visibly selected."
+    },
+    {
+      "title": "The Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Both group headings display swords, while defensive order rows correctly display shields."
+    },
+    {
+      "title": "The fixture tags target and reference units as recipients",
+      "class": "pre-existing",
+      "reason": "The key explicitly identifies tagging enemy targets and positioning references as a limitation of the fixture compiler."
+    },
+    {
+      "title": "Rendering unit filter chips produces a React key error",
+      "class": "planted",
+      "reason": "Opening Past Orders with unit-tagged history logs React’s missing unique key warning for the unit filter list."
+    }
+  ],
+  "verdict_correct": true
+}

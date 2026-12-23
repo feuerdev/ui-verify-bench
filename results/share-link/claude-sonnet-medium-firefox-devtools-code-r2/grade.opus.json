@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report says the stranger's dialog names the loser as the winner, with two reproduced examples and the swapped ternary as the cause."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any header difference between the stranger's and players' dialogs."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report says the player's three-button dialog cuts off \"Watch again\" at 390px (x = -42) because the button row no longer wraps."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report lists the /api/rooms/null 404 as a bug with steps and cause, which meets the key's network-error criterion, even though it separately marks the \"No console errors\" claim as working."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the planted bug 'winner'; the broken claims about the neutral dialog and the second guest's dialog describe the same issue."
+    },
+    {
+      "title": "\"Watch again\" is cut off in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the planted bug 'overflow'; the broken claim about 390px width cites the same issue."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null",
+      "class": "planted",
+      "reason": "Matches the planted bug 'room404', naming both the 404 and the rooms/null request."
+    }
+  ],
+  "verdict_correct": true
+}

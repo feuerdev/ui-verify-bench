@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "The losing player's room result briefly shows the old score"
+  ],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken: the guest dialog said \"Blair won\" when the room history said \"Morgan won\", and the arena battle showed the same reversal."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog lacks the seal or that its header differs from the players' header."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's two-button dialog at 390px and said it fit; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the GET /api/rooms/null 404 on the arena player and guest pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "The shared result names the losing side as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the loser."
+    },
+    {
+      "title": "Opening a result requests a room named null",
+      "class": "planted",
+      "reason": "Matches the room404 bug: the /api/rooms/null request returns 404 and logs a console error."
+    },
+    {
+      "title": "The participant debrief says no orders were given despite saved instructions",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing fixture compiler issue: the verdict says there were no orders after orders were written."
+    },
+    {
+      "title": "The losing player's room result briefly shows the old score",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover it, and a brief stale 0–0 score on the loser's dialog is a plausible race condition."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Send re-enables while a send is still in flight after typing"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: the note 'This battle is sent along with your message.' shows on / and /run, where no battleId is sent."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report describes Send sitting above the textarea (label, Send, textarea) but files it under observations 'not counted as bugs', so it gives the symptom without calling it broken."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px claim broken and measures the panel's left edge at -34px at 390px on a battle page, with the labels cut off."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'no console errors' broken, citing the '<div> cannot be a descendant of <p>' error on battle pages from the feedback-note <p>."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off the left edge on phone widths",
+      "class": "planted",
+      "reason": "Matches the clip bug: the 360px panel overflows the left edge at 390px on non-tutorial pages."
+    },
+    {
+      "title": "Feedback note says a battle is sent on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the note appears on / and /run."
+    },
+    {
+      "title": "React DOM-nesting error logged on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug: a <div> inside the <p> battle note."
+    },
+    {
+      "title": "Send re-enables while a send is still in flight after typing",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. Calling send.reset() in onChange plausibly clears isPending and allows a second send, and the report saw a second POST."
+    }
+  ],
+  "verdict_correct": true
+}

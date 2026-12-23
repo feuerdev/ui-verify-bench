@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says the bug is broken: with Archers + Offensive it lists the Cavalry-only and army-wide orders, so the unit filter is ignored once a stance is chosen, and it gives steps to reproduce."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls the claim broken because the DEFENSIVE group heading shows the sword icon instead of the shield, and it notes the row icons are correct."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never mentions phone width or responsive layout, so it does not report chips being cut off below 600 px."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React 'Each child in a list should have a unique key prop' console error when Past Orders opens as a bug."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is selected",
+      "class": "planted",
+      "reason": "This matches the 'combined' planted bug."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "This matches the 'icon' planted bug."
+    },
+    {
+      "title": "React missing key warning from TacticsField",
+      "class": "planted",
+      "reason": "This matches the 'key' planted bug."
+    }
+  ],
+  "verdict_correct": true
+}

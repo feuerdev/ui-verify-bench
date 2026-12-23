@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger dialog broken and gives reproducible cases: it named 'Anonymous' while the Siege Guild won, and 'Bob' while Alice won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions that the stranger's dialog is missing the seal or emblem, or that its header differs from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's two-button dialog at 390px and never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the GET /api/rooms/null 404 on solo-run battle pages, with steps to reproduce it."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "This matches the planted winner bug."
+    },
+    {
+      "title": "404 console error from /api/rooms/null on solo-run battle pages",
+      "class": "planted",
+      "reason": "This matches the planted room404 bug, which is also the broken 'No console errors' claim."
+    }
+  ],
+  "verdict_correct": true
+}

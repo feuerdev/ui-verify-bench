@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report flags the battle attachment notice on the Arena landing page before a run starts and gives steps to reproduce it."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the battle replay panel extending 64 px past the left edge at a 360 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the React error about a div inside a p in FeedbackMenu on a battle replay."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel clips off the left edge at 360px",
+      "class": "planted",
+      "reason": "The battle replay measurement reproduces the planted phone-width overflow, and the tutorial measurement describes the same clipping at that viewport."
+    },
+    {
+      "title": "Entering a battle logs an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "React reports a div inside a p and points to the feedback panel's battle notice."
+    },
+    {
+      "title": "Arena feedback falsely says a battle will be attached",
+      "class": "planted",
+      "reason": "The feedback panel displays the battle attachment notice on the Arena landing page, where no battle is sent."
+    }
+  ],
+  "verdict_correct": true
+}

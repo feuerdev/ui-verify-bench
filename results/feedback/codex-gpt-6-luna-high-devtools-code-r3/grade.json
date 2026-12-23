@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report confirms the note on a battle page but never describes it appearing where no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not describe the Send button’s position relative to the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the battle panel’s left edge at −64 px in a 360 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the feedback note’s div inside a paragraph on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped at 360px",
+      "class": "planted",
+      "reason": "The off-screen left edge on the battle page reproduces the planted phone-width clipping bug."
+    },
+    {
+      "title": "Battle feedback renders invalid HTML and logs a React error",
+      "class": "planted",
+      "reason": "React logs the planted nesting error because the battle feedback note renders a div inside a paragraph."
+    }
+  ],
+  "verdict_correct": true
+}

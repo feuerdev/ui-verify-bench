@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report only checked each filter alone and never tried a unit filter together with a stance filter, so it does not describe the unit filter being ignored."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report mentions the OFFENSIVE and DEFENSIVE group headings but never says the Defensive heading shows a sword instead of a shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested phone width, so it does not mention filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report flags the React \"unique key\" console error when past orders open with unit chips, names the unkeyed unit chip map, and gives steps to reproduce it."
+    }
+  },
+  "findings": [
+    {
+      "title": "Past Orders unit filter chips lack React keys",
+      "class": "planted",
+      "reason": "This is the planted key bug: the report names the same console error, says it appears when past orders open with unit chips, and points to the cause."
+    }
+  ],
+  "verdict_correct": true
+}

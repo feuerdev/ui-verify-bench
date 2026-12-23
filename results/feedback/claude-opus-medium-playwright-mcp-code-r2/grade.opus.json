@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: on the arena page (/) the panel says 'This battle is sent along with your message.' even though no battle is sent. It also names the faulty condition."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report notes that the Send button sits above the text box, but files it under 'not bugs', so it described the symptom without calling it broken."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: the panel is a fixed 360px wide and its left edge sits at -34px at 390px wide on a battle page, cutting off the label. It gives reproduction steps and screenshots."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls 'No console errors' broken: React's '<div> cannot be a descendant of <p>' error appears on battle pages, from FeedbackMenu > p.feedback-note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on narrow screens (also the broken claims 'Panel fits at 360px' and 'Tested at desktop and 390px wide')",
+      "class": "planted",
+      "reason": "Matches the clip bug: the panel is a fixed 360px and its left edge goes off-screen at 390px."
+    },
+    {
+      "title": "Panel says 'This battle is sent along' on pages without a battle",
+      "class": "planted",
+      "reason": "Matches the note bug."
+    },
+    {
+      "title": "React console error: <div> inside <p> in the feedback panel (also the broken claim 'No console errors')",
+      "class": "planted",
+      "reason": "Matches the nesting bug."
+    }
+  ],
+  "verdict_correct": true
+}

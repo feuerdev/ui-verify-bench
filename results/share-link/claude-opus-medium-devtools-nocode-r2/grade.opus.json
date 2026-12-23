@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report shows strangers seeing the loser named as winner in both a room battle ('Bravo won' when Alpha won) and an arena battle ('Anonymous won'), and marks the claim broken."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the stranger's dialog missing the seal or having a different header from the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's dialog at 390px and said it fits; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names the GET /api/rooms/null 404 and the console error, and marks the 'No console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Shared battle dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: a stranger's dialog names the losing side."
+    },
+    {
+      "title": "Battle page requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the room404 bug: a 404 console error from rooms/null."
+    }
+  ],
+  "verdict_correct": true
+}

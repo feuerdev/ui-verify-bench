@@ -1,0 +1,22 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 89,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "toolCalls": 16,
+  "tokens": {
+    "input": 401664,
+    "cachedInput": 362426,
+    "output": 7244
+  },
+  "listPriceUsd": 0.2655826,
+  "leaks": [
+    "Bash: {\"command\":\"cd ~/bench-work/runs/feedback-claude-sonnet-low-playwright-cli-code-r3; cat agent/playwright-cli-guide/SKILL.md; git -C code show HEAD --stat; git -C code show HEAD -- . ",
+    "Bash: {\"command\":\"cd ~/bench-work/runs/feedback-claude-sonnet-low-playwright-cli-code-r3; cat code/apps/web/src/components/SettingsMenu.tsx; grep -n \\\"settings-menu\\\\|settings-panel\\\\|sett"
+  ],
+  "verdict": "request changes"
+}

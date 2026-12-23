@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report observes the battle note only on a battle page, where it is correct."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not mention that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the battle panel’s left edge at −34 px in a 390 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the warning about a div inside a p in the battle page’s feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "The fixed-width panel extends past the left edge on the battle page at 360 px and 390 px, and the reported tutorial clipping at 360 px is another instance of the same overflow."
+    },
+    {
+      "title": "Invalid feedback note markup triggers a hydration warning",
+      "class": "planted",
+      "reason": "The battle page’s feedback note renders a div inside a p and triggers the reported console warning."
+    }
+  ],
+  "verdict_correct": true
+}

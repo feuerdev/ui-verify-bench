@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report's bug 2 says the note \"This battle is sent along with your message.\" appears on / and /run, where no battle is sent, with reproducible steps."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the fit claim broken and measures the panel's left edge at -34px on a battle page at 390px, and at -64px at 360px, matching the key."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken and names the <div> inside <p> error from the feedback note, listing battle pages among the places to reproduce it, although it also wrongly extends it to other non-tutorial pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off the left edge on narrow screens",
+      "class": "planted",
+      "reason": "Matches the planted clip bug, including the -34px left edge at 390px on a battle page; the broken 360px fit claim is the same issue."
+    },
+    {
+      "title": "Note says 'This battle is sent along with your message.' on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the planted note bug: the battle note shows on / and /run, where no battle is sent."
+    },
+    {
+      "title": "React DOM-nesting error from the feedback note",
+      "class": "planted",
+      "reason": "Matches the planted nesting bug: the <div> inside <p> console error from the feedback note; the broken \"No console errors\" claim is the same issue, and only the stated page scope is too wide."
+    }
+  ],
+  "verdict_correct": true
+}

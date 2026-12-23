@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and reproduces it by selecting Cavalry and Defensive and seeing defensive orders that do not direct cavalry."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the heading icon broken and shows that both stance headings use the sword while defensive rows correctly use the shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the chip menu broken at 390 pixels and identifies General and several unit chips that are clipped or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React missing-key diagnostic as a bug and reproduces it by opening Past orders with mixed tagged history."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance drops the active unit filter",
+      "class": "planted",
+      "reason": "Selecting Cavalry and Defensive shows defensive orders outside the selected unit."
+    },
+    {
+      "title": "Mobile layout clips unit filters",
+      "class": "planted",
+      "reason": "The chip row clips General and several unit chips at a 390-pixel viewport, which also accounts for the broken menu claim."
+    },
+    {
+      "title": "The Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "The Defensive heading uses the Offensive sword icon while its chip and rows use the shield."
+    },
+    {
+      "title": "Opening grouped history emits a React list-key error",
+      "class": "planted",
+      "reason": "Opening Past orders with tagged history triggers React's missing-key diagnostic in TacticsField."
+    }
+  ],
+  "verdict_correct": true
+}

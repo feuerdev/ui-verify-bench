@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it a bug and gives steps: on the home page with no battle open, the panel still says 'This battle is sent along with your message.' It also names the faulty condition."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field, or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: on a battle page at 390px the panel's left edge is at -34px, and the label is cut off."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls it broken: battle pages log 'In HTML, <div> cannot be a descendant of <p>', coming from p.feedback-note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off the left edge at 360px and 390px",
+      "class": "planted",
+      "reason": "This matches the clip bug: on a battle page at 390px the left edge is at -34px."
+    },
+    {
+      "title": "Console hydration error from <div> inside <p> in the feedback note",
+      "class": "planted",
+      "reason": "This matches the nesting bug: the console error appears on battle pages only."
+    },
+    {
+      "title": "Feedback note says a battle is sent when no battle is open",
+      "class": "planted",
+      "reason": "This matches the note bug: the note shows on non-battle pages such as the home page."
+    }
+  ],
+  "verdict_correct": true
+}

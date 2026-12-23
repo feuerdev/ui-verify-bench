@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening feedback during a slow send allows duplicate submissions"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken: on the Arena home page the panel says 'This battle is sent along with your message.' even though the request has path '/' and no battleId."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px fit claim broken and gives reproducible steps: at 390px on a battle page the panel extends 34px off-screen and the textarea starts at -19px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken, citing React's div-inside-p error on the battle page and tracing it to FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "Matches the clip bug: on a battle page at 390px the panel's left edge is 34px off-screen."
+    },
+    {
+      "title": "Arena feedback incorrectly promises to attach a battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle notice shows on the Arena landing page, where no battle is sent."
+    },
+    {
+      "title": "Battle feedback renders invalid HTML and triggers a console error",
+      "class": "planted",
+      "reason": "Matches the nesting bug: a div inside a p on battle pages, coming from the feedback panel's battle note."
+    },
+    {
+      "title": "Reopening feedback during a slow send allows duplicate submissions",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. The report gives concrete evidence: two identical requests both returned 204 after the menu was reopened while a send was pending."
+    }
+  ],
+  "verdict_correct": true
+}

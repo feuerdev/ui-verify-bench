@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report flags it as broken, with steps to reproduce: Cavalry + Defensive lists the Shield infantry order, so the unit filter is ignored once a stance is picked."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report lists it as a bug, and the grouping claim is marked broken: the Defensive heading shows the same sword as Offensive."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report checked rows at 390px but never says any filter chips are cut off or unreachable at phone width."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: React's missing \"key\" prop error, logged from TacticsField when Past orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter discards the unit filter",
+      "class": "planted",
+      "reason": "Matches the 'combined' bug: with a stance chip selected, other units' orders show up."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the 'icon' bug."
+    },
+    {
+      "title": "Missing React key error in TacticsField",
+      "class": "planted",
+      "reason": "Matches the 'key' console bug."
+    }
+  ],
+  "verdict_correct": true
+}

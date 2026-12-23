@@ -1,0 +1,26 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "The Points tooltip disappears while the button still has keyboard focus"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The Points tooltip disappears while the button still has keyboard focus",
+      "class": "possible real bug",
+      "reason": "The key confirms that focus opens the card but leaves open whether it stays visible after the pointer leaves, and the report observed both the card and aria-describedby disappear while focus remained."
+    },
+    {
+      "title": "The focused Points button's accessible description omits the payout",
+      "class": "pre-existing",
+      "reason": "The key lists the omission of the income, interest, and total amounts from the accessible description as a bug in the original PR."
+    }
+  ],
+  "verdict_correct": true
+}

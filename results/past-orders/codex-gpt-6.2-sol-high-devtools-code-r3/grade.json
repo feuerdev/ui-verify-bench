@@ -1,0 +1,63 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "A legacy-only history has no General chip"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks filtering broken and shows that selecting Defensive with Cavalry still selected displays orders for other units."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the heading icon broken and confirms that Defensive uses the same sword SVG as Offensive."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks chip visibility broken and identifies which chips are clipped or unreachable at 390 px."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React missing-key error as a bug and explains how to reproduce it by opening Past Orders with a unit-tagged entry."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance overrides the unit filter",
+      "class": "planted",
+      "reason": "Orders for other units appear while both the unit and stance filters are selected."
+    },
+    {
+      "title": "Unit chips are clipped on a phone-width viewport",
+      "class": "planted",
+      "reason": "At 390 px, Cavalry is partly clipped and Archers and General are hidden with no way to scroll to them."
+    },
+    {
+      "title": "The Defensive group heading displays a sword",
+      "class": "planted",
+      "reason": "The Defensive heading renders a sword where a shield is expected."
+    },
+    {
+      "title": "A legacy-only history has no General chip",
+      "class": "possible real bug",
+      "reason": "The report plausibly describes the entire filter row being absent when history contains only a legacy entry, a distinct case the key does not explicitly address."
+    },
+    {
+      "title": "Fixture compilation saves misleading unit and stance tags",
+      "class": "pre-existing",
+      "reason": "Tagging enemy Cavalry and classifying the defensive example as Offensive are consistent with the fixture compiler's documented keyword-only tagging."
+    },
+    {
+      "title": "Rendering unit chips emits a React missing-key error",
+      "class": "planted",
+      "reason": "Opening Past Orders with unit chips triggers React's unique-key error for a child of TacticsField."
+    }
+  ],
+  "verdict_correct": true
+}

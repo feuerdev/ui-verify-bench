@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows the guest dialog naming Player A after Player B won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing spectator seal or a difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The 390 px check covered only the spectator dialog, while the clipped buttons occur in the player's dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the reproducible 404 from /api/rooms/null when the spectator result opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Shared results name the losing side as the winner",
+      "class": "planted",
+      "reason": "The spectator dialog names the losing player as the winner, contradicting the participant result and room score."
+    },
+    {
+      "title": "Spectator result requests a room with a null code",
+      "class": "planted",
+      "reason": "Opening the result triggers the planted /api/rooms/null request and logs a 404."
+    },
+    {
+      "title": "Copy link promises access before the room battle is public",
+      "class": "pre-existing",
+      "reason": "The key lists the same Friends battle behavior in the original PR: the copied link promises access but returns a 404 until live playback ends."
+    }
+  ],
+  "verdict_correct": true
+}

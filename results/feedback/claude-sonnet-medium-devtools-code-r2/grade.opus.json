@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it as a bug: the battle note appears on / and /run, and the /run request carried no battleId."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report marks it as a bug: Send sits between the label and the text box."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 'fits at 360px' claim broken and gives a left edge of -34px at 390px on a battle page, which matches the key."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'no console errors' broken and quotes React's '<div> cannot be a descendant of <p>' error on battle pages, coming from FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on the left on narrow screens",
+      "class": "planted",
+      "reason": "Matches the clip bug: the 360px fixed-width panel has its left edge at -34px at 390px wide."
+    },
+    {
+      "title": "'This battle is sent along' shows on pages without a battle",
+      "class": "planted",
+      "reason": "Matches the note bug."
+    },
+    {
+      "title": "React console error on battle pages: div inside p",
+      "class": "planted",
+      "reason": "Matches the nesting bug."
+    },
+    {
+      "title": "Send button is above the message box",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    }
+  ],
+  "verdict_correct": true
+}

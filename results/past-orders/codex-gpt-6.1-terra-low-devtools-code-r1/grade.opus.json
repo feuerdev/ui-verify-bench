@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the unit-plus-stance filtering broken, with reproducible steps: selecting General then Offensive still shows Archers' offensive orders."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report says the group headings and sword/shield icons work and never mentions the Defensive heading showing a sword."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not test phone widths or mention chips being cut off."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention a console error about a missing key prop."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit filter",
+      "class": "planted",
+      "reason": "This matches the 'combined' planted bug: once a stance is chosen, the unit filter is ignored."
+    },
+    {
+      "title": "Fixture tags the protected unit as an order recipient",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging, which also tags units that are only referenced in an order, as a pre-existing issue that is not scored."
+    }
+  ],
+  "verdict_correct": true
+}

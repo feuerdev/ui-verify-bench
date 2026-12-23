@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the /run panel shows 'This battle is sent along with your message.' when no battle is attached, and marks this as a bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measured the panel's left edge at -34px on /run and on the battle page at 390px, and says the label and Send are cut off. It marks the fit claims broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report found the 'In HTML, <div> cannot be a descendant of <p>' console error on the battle page, traced it to the battle note, and marked 'No console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off the left edge at 390px on non-tutorial pages",
+      "class": "planted",
+      "reason": "Matches the clip bug: the 360px panel's left edge sits at -34px at 390px on non-tutorial pages."
+    },
+    {
+      "title": "Battle note shown on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle sentence shows on every non-tutorial page."
+    },
+    {
+      "title": "Hydration console error from <div> inside <p> in the feedback note",
+      "class": "planted",
+      "reason": "Matches the nesting bug, which was seen on the battle page. The '(or /run)' in the steps is an extra that the evidence does not back."
+    }
+  ],
+  "verdict_correct": true
+}

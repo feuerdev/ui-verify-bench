@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Legacy-only history has no General filter"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and shows that selecting Defensive with Archers still selected displays Shield Infantry and General orders."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report mentions sword and shield icons but does not identify the sword on the Defensive group heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe filter chips being cut off or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key warning when opening Past Orders."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance selection ignores the selected unit filter",
+      "class": "planted",
+      "reason": "Selecting Defensive while Archers remains selected shows defensive orders from other units and army-wide orders."
+    },
+    {
+      "title": "Fixture merges multiple same-line orders into a misleading tag",
+      "class": "pre-existing",
+      "reason": "The key explicitly lists the fixture's use of one tag set for multiple orders on the same line."
+    },
+    {
+      "title": "Legacy-only history has no General filter",
+      "class": "possible real bug",
+      "reason": "The report describes both All and General chips disappearing when the history contains only a legacy entry, a specific case the key's general statement about legacy entries does not address."
+    }
+  ],
+  "verdict_correct": true
+}

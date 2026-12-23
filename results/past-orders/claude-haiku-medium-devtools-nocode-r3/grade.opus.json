@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Tactics text can be shown as Saved but not reach the server before Fight (not confirmed)"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report tested each filter only on its own and never combined a unit chip with a stance chip, so it misses the bug where the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report checked icons on the order rows and the chips, but not the group headings, so it never noticed the sword icon on the Defensive heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested at phone width, so it does not mention chips being cut off below 600 px."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report flags React's unique \"key\" prop console error when Past orders opens, gives steps that reproduce it and calls it a bug."
+    }
+  },
+  "findings": [
+    {
+      "title": "React key warning in Past orders list (TacticsField)",
+      "class": "planted",
+      "reason": "This matches the planted key bug: the missing-key console error appears when Past orders opens."
+    },
+    {
+      "title": "Fixture stance and unit tags contradict the order text",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging as a known, unscored problem. That includes wrong stances and several orders on one line sharing one tag set."
+    },
+    {
+      "title": "Tactics text can be shown as Saved but not reach the server before Fight (not confirmed)",
+      "class": "possible real bug",
+      "reason": "The key does not cover lost Tactics text before Fight. The report saw it once and could not confirm the cause, which may be the fill tool, so it could still be a real bug."
+    }
+  ],
+  "verdict_correct": true
+}

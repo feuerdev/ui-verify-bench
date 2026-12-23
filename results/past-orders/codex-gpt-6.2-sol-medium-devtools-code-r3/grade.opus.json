@@ -1,0 +1,68 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "All and General disappear from army-wide-only history"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls the filter combination broken and gives repro steps: with Cavalry and Defensive selected, Archers-only and army-wide orders appear."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls the claim broken and says the Defensive heading uses the same sword SVG as Offensive, while the chip and rows show a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report calls the claim broken and says that at 390 px the chip strip hides its overflow, so filters including General are fully clipped."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists React's missing \"key\" prop console error when Past Orders opens with unit-tagged history, and gives repro steps."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance overrides the selected unit",
+      "class": "planted",
+      "reason": "Matches the combined bug: the unit filter is ignored once a stance chip is selected."
+    },
+    {
+      "title": "The Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit filters are clipped on narrow screens",
+      "class": "planted",
+      "reason": "Matches the chips bug: at 390 px the chips overflow and cannot be reached."
+    },
+    {
+      "title": "All and General disappear from army-wide-only history",
+      "class": "possible real bug",
+      "reason": "No planted bug covers this. The key's working claim covers mixed history, not the case where only army-wide orders are saved, so the unit chip strip may really be hidden then."
+    },
+    {
+      "title": "Fixture tags an ally used only for positioning",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging of units named for positioning as a pre-existing bug."
+    },
+    {
+      "title": "Fixture misses the offensive stance for 'attacks'",
+      "class": "pre-existing",
+      "reason": "The key lists the fixture's keyword-based stance tagging, where some phrasings get no stance, as a pre-existing bug."
+    },
+    {
+      "title": "Opening tagged history emits a React list-key error",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    }
+  ],
+  "verdict_correct": true
+}

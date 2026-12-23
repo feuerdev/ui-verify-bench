@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives repro steps: the stranger's dialog said 'Alpha won' while the header said 'The Red Axes won', and it said 'Bravo won' after Alpha won the room battle."
+    },
+    "seal": {
+      "credit": 0.5,
+      "reason": "The report notes the stranger's dialog has 'no seal' but treats that as part of the intended neutral layout and calls the claim working, so it described the symptom without calling it broken."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's two-button dialog at 390px and never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls 'No console errors' broken and names the GET /api/rooms/null 404 on both the stranger's dialog and the player's arena result dialog."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the losing side as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the loser."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null, logging a 404 console error",
+      "class": "planted",
+      "reason": "Matches the room404 bug: the 404 on /api/rooms/null contradicts the PR's 'No console errors' claim."
+    }
+  ],
+  "verdict_correct": true
+}

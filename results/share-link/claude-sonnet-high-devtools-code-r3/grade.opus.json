@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Spectator's squad card says 'Yours' and 'enemy'"
+  ],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible steps: the stranger's title read 'Anonymous won' and 'Bob won', which named the losers."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions that the stranger's dialog is missing its seal or that its header looks different."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px, 'Watch again' in the players' dialog is cut off on the left (x=-42)."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken: GET /api/rooms/null returns 404 and logs a console error, which contradicts the PR's 'No console errors' claim."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the loser as the winner (also the broken 'stranger sees a correct, usable dialog' claim)",
+      "class": "planted",
+      "reason": "This matches the winner bug."
+    },
+    {
+      "title": "Result dialog buttons are clipped off screen at 390px",
+      "class": "planted",
+      "reason": "This matches the overflow bug in the players' three-button dialog."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null (also the broken 'No console errors' claim)",
+      "class": "planted",
+      "reason": "This matches the room404 bug."
+    },
+    {
+      "title": "Spectator's squad card says 'Yours' and 'enemy'",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. A stranger's view using participant labels is plausible and does not contradict any working claim."
+    },
+    {
+      "title": "Copy link is offered while the link still returns 404 to others",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing bug: after 'Skip to result' during a live Friends battle, the dialog says anyone can watch, but the link shows 'does not exist'."
+    }
+  ],
+  "verdict_correct": true
+}

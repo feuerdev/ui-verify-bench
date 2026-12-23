@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "Report says Spearmen + Offensive lists all offensive orders of other units and marks stance filter claim broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "Report lists the Defensive heading showing a sword instead of a shield as a bug."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "Report says at 375px chips are clipped with overflow hidden and Archers/General unreachable, listed as a bug."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "Report lists React's missing unique key error when opening Past orders, from the unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance is selected (incl. 'Stance filter chips' broken claim)",
+      "class": "planted",
+      "reason": "Matches the combined bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Filter chips clipped and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the chips bug."
+    },
+    {
+      "title": "React missing key error in unit chips",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    }
+  ],
+  "verdict_correct": true
+}

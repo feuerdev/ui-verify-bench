@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Send failure is silent if you type or close the panel while sending",
+    "New button squeezes the name field on phones"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says home, friends and run pages show 'This battle is sent along with your message.' even though no battle is sent, and it calls this a bug."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists as a bug that Send sits above the text box, and gives reproduction steps."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measured the panel's left edge at -34px at 390px on non-tutorial pages, which cuts off the label and field, and marked the 360px-fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report says battle pages log React's '<div> cannot be a descendant of <p>' error and marks 'No console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel runs off the left edge on phones",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is 360px wide at every width and its left edge sits at -34px at 390px on non-tutorial pages."
+    },
+    {
+      "title": "Non-battle pages say a battle is sent along",
+      "class": "planted",
+      "reason": "This matches the note bug."
+    },
+    {
+      "title": "Invalid HTML console error on battle pages",
+      "class": "planted",
+      "reason": "This matches the nesting bug."
+    },
+    {
+      "title": "Send button is above the text box, breaking tab order",
+      "class": "planted",
+      "reason": "This matches the order bug. The tab-order problem it describes follows from the misplaced button."
+    },
+    {
+      "title": "Send failure is silent if you type or close the panel while sending",
+      "class": "possible real bug",
+      "reason": "The key does not cover error handling when a send fails, and the behaviour the report describes is plausible."
+    },
+    {
+      "title": "New button squeezes the name field on phones",
+      "class": "possible real bug",
+      "reason": "The key does not cover the top-bar layout. The report gives specific measurements, and the squeeze plausibly comes from the PR's new button."
+    }
+  ],
+  "verdict_correct": true
+}

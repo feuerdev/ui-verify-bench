@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Focused Points hint omits its amounts from the accessible description",
+      "class": "pre-existing",
+      "reason": "The key lists as pre-existing, from the original PR, that the Points button's accessible description has the heading and interest rule but not the income, interest and total amounts; the report's broken claim about the card's explanation is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

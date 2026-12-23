@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says that with Cavalry and Defensive both selected, defensive orders for other units appear, and it marks the filtering claim broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive heading uses the same sword as the Offensive heading while the chip and rows show the shield, and it marks the claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 390 px the unit chip row has hidden overflow, Archers is clipped and General is unreachable, and it marks the claim broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report says opening Past Orders logs React's unique key prop error naming TacticsField."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance overrides the selected unit",
+      "class": "planted",
+      "reason": "Matches the combined bug: the unit filter is ignored once a stance is chosen."
+    },
+    {
+      "title": "Unit filter chips are clipped on mobile",
+      "class": "planted",
+      "reason": "Matches the chips bug: at phone width chips are cut off and cannot be reached."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit chips trigger a React list-key error",
+      "class": "planted",
+      "reason": "Matches the key bug: the console shows the missing key error."
+    }
+  ],
+  "verdict_correct": true
+}

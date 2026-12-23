@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicate submission",
+    "Settings covers part of the open feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report flags the battle attachment note on the Arena landing page and confirms that the request contains no battleId."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The keyboard finding explicitly identifies that Send precedes the textarea and explains how that order disrupts forward tab navigation."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the replay panel's left edge at −34 px on a 390 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the React error caused by a div nested inside the feedback note's paragraph on a battle replay."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback form extends off the left edge on phones",
+      "class": "planted",
+      "reason": "The measured clipping on the battle replay matches the planted responsive bug."
+    },
+    {
+      "title": "Arena feedback promises to attach a battle when there is none",
+      "class": "planted",
+      "reason": "The Arena panel displays the attachment note even though the submission has no battle ID."
+    },
+    {
+      "title": "Rendering a replay logs an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "The replay logs the specified React error from the feedback note."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicate submission",
+      "class": "possible real bug",
+      "reason": "The report observed two identical requests return 204 after reopening the panel during a pending send, a case outside the key's post-success behavior."
+    },
+    {
+      "title": "Settings covers part of the open feedback form",
+      "class": "possible real bug",
+      "reason": "The report observed Settings intercept pointer input over part of Send on desktop, a separate interaction from the phone-width battle result dialog in the key."
+    },
+    {
+      "title": "Tab skips Send after the player types feedback",
+      "class": "planted",
+      "reason": "The report explicitly identifies the planted order problem and demonstrates its effect on keyboard navigation."
+    }
+  ],
+  "verdict_correct": true
+}

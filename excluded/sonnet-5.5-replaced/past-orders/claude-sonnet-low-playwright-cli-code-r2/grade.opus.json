@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls the combined unit and stance filters broken, with reproducible steps (General + Offensive lists Archers and Cavalry orders) and the responsible code line."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions a wrong icon on the Defensive group heading; it only confirms the headings appeared and admits the screenshot was not viewed."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not mention phone width or any filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention any console error or missing React key warning."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter overrides the unit filter",
+      "class": "planted",
+      "reason": "It matches the planted 'combined' bug: the unit filter is ignored once a stance chip is selected; the broken claim 'Unit and stance filters work together' is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

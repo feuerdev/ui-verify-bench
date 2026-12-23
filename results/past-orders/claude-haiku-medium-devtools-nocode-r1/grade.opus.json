@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Saved order text is cut at 300 characters, mid-word"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report tests each filter alone but never combines a unit filter with a stance filter, so it does not describe the unit filter being ignored."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report only says the defensive rows show a shield and never mentions the Defensive group heading showing a sword icon."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report did no phone-width testing and does not mention filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists as a bug the React 'Each child in a list should have a unique key prop' console error that appears when Past orders opens, and gives steps to reproduce it."
+    }
+  },
+  "findings": [
+    {
+      "title": "Fixture compiler merges a multi-instruction text into one order with one stance",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging, including several orders on one line sharing one tag set, as a pre-existing bug that is not scored."
+    },
+    {
+      "title": "Saved order text is cut at 300 characters, mid-word",
+      "class": "possible real bug",
+      "reason": "The key does not cover this, and it plausibly happens: the report gives a concrete truncated string even though the input field allows 400 characters."
+    },
+    {
+      "title": "React key warning in TacticsField when Past orders is opened",
+      "class": "planted",
+      "reason": "This matches the planted 'key' bug, a missing-key console error when past orders open."
+    }
+  ],
+  "verdict_correct": true
+}

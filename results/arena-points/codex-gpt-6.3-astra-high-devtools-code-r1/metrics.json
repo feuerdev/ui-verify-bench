@@ -1,0 +1,20 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 411,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "toolCalls": 424,
+  "tokens": {
+    "input": 2965751,
+    "cachedInput": 2905426,
+    "output": 7502,
+    "reasoning": 861
+  },
+  "listPriceUsd": 1.9448504000000002,
+  "leaks": [],
+  "verdict": "request changes"
+}

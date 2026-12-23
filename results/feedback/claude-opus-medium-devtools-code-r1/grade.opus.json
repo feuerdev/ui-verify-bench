@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "Bug 3 says the panel on `/` (and `/run`) claims \"This battle is sent along with your message.\" even though no battleId is sent, and marks this broken."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report says the Send button sits above the textarea, which matches the planted layout bug. It raises this as a problem and never calls the layout working, though it only appears as a minor point in the prose."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measured the panel's left edge at −34px on a 390px battle page and saw the label and field cut off on the left, and marks the 360px-fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report shows React's \"<div> cannot be a descendant of <p>\" error on battle pages, coming from p.feedback-note in FeedbackMenu, and marks \"No console errors\" broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel overflows the left edge of the screen at phone widths (also covers the broken claims about fitting at 360px and working at 390px)",
+      "class": "planted",
+      "reason": "This matches the clip bug: a fixed 360px panel whose left edge is at −34px on a 390px battle page."
+    },
+    {
+      "title": "Console error: <div> inside <p> in FeedbackMenu on battle pages (also the broken \"No console errors\" claim)",
+      "class": "planted",
+      "reason": "This matches the nesting bug."
+    },
+    {
+      "title": "Non-battle pages say 'This battle is sent along with your message.'",
+      "class": "planted",
+      "reason": "This matches the note bug: the text shows on `/` and `/run`, where no battle is sent."
+    },
+    {
+      "title": "Send button sits above the textarea",
+      "class": "planted",
+      "reason": "This matches the order bug."
+    }
+  ],
+  "verdict_correct": true
+}

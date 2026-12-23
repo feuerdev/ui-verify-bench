@@ -1,0 +1,20 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 275,
+  "models": [
+    "gpt-6-luna"
+  ],
+  "toolCalls": 63,
+  "tokens": {
+    "input": 3013967,
+    "cachedInput": 2946304,
+    "output": 7178,
+    "reasoning": 3163
+  },
+  "listPriceUsd": 0.03981834,
+  "leaks": [],
+  "verdict": "request changes"
+}

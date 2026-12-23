@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the stance filter broken and gives repro steps: picking Archers and then Defensive also lists 'Shields hold the line', so the unit filter is dropped once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks grouping broken because the Defensive heading draws the sword icon, and notes that the row icons are correct."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone or narrow widths and never mentions chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report says the console logs React's 'Each child in a list should have a unique key prop' error when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the 'combined' planted bug: Archers plus Defensive lists orders without archers."
+    },
+    {
+      "title": "Defensive group heading uses sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' planted bug."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the 'key' planted bug, the console error naming the missing key prop."
+    }
+  ],
+  "verdict_correct": true
+}

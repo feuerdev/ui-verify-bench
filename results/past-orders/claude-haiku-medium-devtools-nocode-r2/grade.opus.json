@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls the combined filter broken: Shield Infantry plus Defensive shows a Spearmen-only order. That is the unit filter being ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions the Defensive heading showing a sword. It says the sword and shield icons display correctly."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report did not test phone width and does not mention chips being cut off."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report names React's missing unique key error, logged from TacticsField each time Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit plus stance filter returns another unit's order (Shield Infantry + Defensive shows the Spearmen order)",
+      "class": "planted",
+      "reason": "This matches the combined bug: with a stance selected, the unit filter is ignored."
+    },
+    {
+      "title": "React missing key warning when Past Orders expands",
+      "class": "planted",
+      "reason": "This matches the key bug."
+    },
+    {
+      "title": "Round 1 orders appear to be dropped (battle report says there were no orders; Past Orders empty after round 1)",
+      "class": "pre-existing",
+      "reason": "The key lists the fixture compiler's 'no orders' verdicts as a pre-existing, unscored bug. Saving orders after compiling is one of the key's working claims."
+    },
+    {
+      "title": "Fixture tags a two-unit order with spearmen only and drops archers",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging, including orders that share one line, as a pre-existing, unscored bug."
+    }
+  ],
+  "verdict_correct": true
+}

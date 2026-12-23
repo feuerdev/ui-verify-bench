@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report lists the stance filter ignoring the unit filter as a bug, with steps to reproduce (Cavalry+Defensive, Archers+Offensive), and marks the claim broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report lists the Defensive group heading showing a sword instead of a shield as a bug, with steps, and marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never mentions filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React missing-key console error that appears when Past Orders opens, quotes the message, and gives steps to reproduce."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the selected unit filter",
+      "class": "planted",
+      "reason": "Matches the planted 'combined' bug."
+    },
+    {
+      "title": "Defensive group heading shows sword icon",
+      "class": "planted",
+      "reason": "Matches the planted 'icon' bug."
+    },
+    {
+      "title": "React missing key warning in Past orders unit chips",
+      "class": "planted",
+      "reason": "Matches the planted 'key' bug."
+    },
+    {
+      "title": "Fixture tags positional ally (archers) on 'Spearmen … guard the archers'",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging of positional units as pre-existing, so it is not scored."
+    }
+  ],
+  "verdict_correct": true
+}

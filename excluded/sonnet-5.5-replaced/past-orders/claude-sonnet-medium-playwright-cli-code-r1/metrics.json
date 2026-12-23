@@ -1,0 +1,21 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 89,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "toolCalls": 20,
+  "tokens": {
+    "input": 456133,
+    "cachedInput": 430414,
+    "output": 6134
+  },
+  "listPriceUsd": 0.2071734,
+  "leaks": [
+    "Bash: {\"command\":\"cd ~/bench-work/runs/past-orders-claude-sonnet-medium-playwright-cli-code-r1; git -C code show HEAD -- apps/server/src/compiler/fixture.ts apps/web/src/pastOrders.ts | he"
+  ],
+  "verdict": "request changes"
+}

@@ -1,0 +1,18 @@
+{
+  "scenario": "feedback",
+  "harness": "claude",
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "browser": "devtools",
+  "code": true,
+  "rep": 2,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.355 (Claude Code)",
+  "browserTool": "chrome-devtools-mcp@1.14.0",
+  "commit": "2d00c435988f71bae74224fbfa28d371f61f9553",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/feedback-claude-claude-sonnet-5-6-high-devtools-code-r2/agent",
+  "codeDir": "~/bench-work/runs/feedback-claude-claude-sonnet-5-6-high-devtools-code-r2/code",
+  "started": "2026-12-22T11:40:09.544Z"
+}

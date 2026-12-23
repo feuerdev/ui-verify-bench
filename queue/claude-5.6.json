@@ -1,0 +1,758 @@
+[
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-sonnet-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "feedback",
+    "harness": "claude",
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "share-link",
+    "harness": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  }
+]

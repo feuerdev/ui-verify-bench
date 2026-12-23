@@ -1,0 +1,18 @@
+{
+  "scenario": "past-orders",
+  "harness": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "browser": "devtools",
+  "code": true,
+  "rep": 1,
+  "trial": false,
+  "prescan": false,
+  "cli": "codex-cli 0.171.0-alpha.13.2",
+  "devtoolsMcp": "chrome-devtools-mcp@1.14.0",
+  "commit": "2f0b2e7a8320392fd6e50a538ce711fb815c30a8",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/past-orders-codex-gpt-6-luna-high-devtools-code-r1/agent",
+  "codeDir": "~/bench-work/runs/past-orders-codex-gpt-6-luna-high-devtools-code-r1/code",
+  "started": "2026-12-04T22:38:18.569Z"
+}

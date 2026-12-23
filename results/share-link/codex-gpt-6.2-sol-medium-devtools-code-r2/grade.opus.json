@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator-dialog claim broken and gives reproducible cases: the guest dialog named the loser in both an Arena battle and a Friends duel."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or emblem, or that its header looks different from the players' header."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists as a bug that \"Watch again\" is clipped at the left edge of the three-button player dialog at 390px, and only the end of its label shows."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the GET to /api/rooms/null, which returns a 404 and logs a console error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side",
+      "class": "planted",
+      "reason": "Matches the winner bug: a stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "Result dialogs request a nonexistent room",
+      "class": "planted",
+      "reason": "Matches the room404 bug: a request to /api/rooms/null returns a 404 and logs a console error."
+    },
+    {
+      "title": "Watch again is clipped in the 390px Arena player dialog",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the players' three-button dialog is cut off at phone width."
+    }
+  ],
+  "verdict_correct": true
+}

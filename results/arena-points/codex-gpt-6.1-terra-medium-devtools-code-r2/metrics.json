@@ -1,0 +1,20 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 97,
+  "models": [
+    "gpt-6.1-terra"
+  ],
+  "toolCalls": 32,
+  "tokens": {
+    "input": 1071492,
+    "cachedInput": 989056,
+    "output": 2444,
+    "reasoning": 271
+  },
+  "listPriceUsd": 0.14410879999999998,
+  "leaks": [],
+  "verdict": "request changes"
+}

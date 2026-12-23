@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks filtering as broken and shows that selecting Shield Infantry and Offensive leaves a Cavalry order visible."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the grouped display as broken and identifies the sword SVG in the Defensive heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report gives no evidence that filter chips are clipped or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key warning when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit and stance filters do not combine",
+      "class": "planted",
+      "reason": "A Cavalry order remains visible with Shield Infantry and Offensive selected, showing that the stance selection overrides the unit filter."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "With All stances selected, the Defensive heading renders a sword where the key specifies a shield."
+    }
+  ],
+  "verdict_correct": true
+}

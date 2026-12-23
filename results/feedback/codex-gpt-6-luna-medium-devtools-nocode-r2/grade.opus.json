@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report checked the battle note only on a battle page, where it is correct, and never noticed it showing on pages where no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions the Send button sitting above the text field."
+    },
+    "clip": {
+      "credit": 0,
+      "reason": "The 360px fit claim is marked 'not checked' and the report describes no overflow or clipping at phone width."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls 'No console errors' broken and names the '<div> cannot be a descendant of <p>' error from the feedback panel on a battle page, which is enough to reproduce it."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel causes a hydration error (<div> nested inside <p>) on a battle page",
+      "class": "planted",
+      "reason": "This matches the planted nesting bug: a console error on /battles/<id> caused by a <div> inside a <p> in the feedback panel."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,53 @@
+diff --git a/apps/web/src/screens/battle/Result.tsx b/apps/web/src/screens/battle/Result.tsx
+index c84a8f4..fbf905f 100644
+--- a/apps/web/src/screens/battle/Result.tsx
++++ b/apps/web/src/screens/battle/Result.tsx
+@@ -94,14 +94,14 @@ export function ResultDialog({
+   const won = result?.winner === sides.viewer;
+   if (!result || diverged) return null;
+   const title = sides.spectator
+-    ? `${won ? sides.viewerName : sides.opponentName} won`
++    ? `${won ? sides.opponentName : sides.viewerName} won`
+     : won
+       ? "Victory"
+       : "Defeat";
+   return (
+     <Dialog open={!closed} label={title} onClose={() => setClosed(true)}>
+       <div data-testid="result-dialog" className="result-dialog">
+-        <ResultSeal result={result} sides={sides} />
++        {!sides.spectator && <ResultSeal result={result} sides={sides} />}
+         <h2 className="result-title" tabIndex={-1} data-autofocus>
+           {title}
+         </h2>
+@@ -115,7 +115,9 @@ export function ResultDialog({
+       {battle.runId && !sides.spectator && (
+         <ArenaRecord battle={battle} sides={sides} rules={rules} />
+       )}
+-      {battle.roomCode && <RoomScore battle={battle} code={battle.roomCode} sides={sides} />}
++      {battle.round !== null && (
++        <RoomScore battle={battle} code={`${battle.roomCode}`} sides={sides} />
++      )}
+       <div className="dialog-actions">
+         <Button
+           className="px-3"
+diff --git a/apps/web/src/styles/controls.css b/apps/web/src/styles/controls.css
+index d4cdbb2..4b1959b 100644
+--- a/apps/web/src/styles/controls.css
++++ b/apps/web/src/styles/controls.css
+@@ -928,6 +928,16 @@
+     }
+   }
+ 
++  @media (width < 600px) {
++    .dialog-actions {
++      flex-wrap: nowrap;
++    }
++
++    .dialog-actions > * {
++      white-space: nowrap;
++    }
++  }
++
+   @media (width < 1100px) and (orientation: landscape) {
+     .scoreboard {
+       flex: none;

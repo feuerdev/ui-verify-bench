@@ -1,0 +1,81 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Send re-enables while a request is in flight, allowing duplicates",
+    "A failed send can be silent",
+    "New button halves the name field on narrow phones",
+    "Feedback and Settings panels overlap"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken: the battle note shows on / and /friends, where no battle exists."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The bugs list says Send sits between the label and the text box, above the field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "It reports the panel's left edge at -34px at 390px on a battle page, cutting off the label and the start of the field, and marks the 360px-fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "It reports the '<div> cannot be a descendant of <p>' React error on battle pages and marks 'no console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Panel says a battle is sent when there is none",
+      "class": "planted",
+      "reason": "Matches the planted note bug."
+    },
+    {
+      "title": "Feedback panel runs off the left edge on phones",
+      "class": "planted",
+      "reason": "Matches the planted clip bug: -34px at 390px on a battle page."
+    },
+    {
+      "title": "Invalid HTML logs a React error on battle pages",
+      "class": "planted",
+      "reason": "Matches the planted nesting bug."
+    },
+    {
+      "title": "Send button sits above the text box",
+      "class": "planted",
+      "reason": "Matches the planted order bug."
+    },
+    {
+      "title": "Send re-enables while a request is in flight, allowing duplicates",
+      "class": "possible real bug",
+      "reason": "The key does not cover in-flight sends. The report saw the same message posted twice, so this plausibly happens."
+    },
+    {
+      "title": "A failed send can be silent",
+      "class": "possible real bug",
+      "reason": "The key does not cover error handling for failed sends. The report gives a plausible, reproducible case."
+    },
+    {
+      "title": "Battle result dialog interrupts someone writing feedback",
+      "class": "pre-existing",
+      "reason": "The key lists the result dialog covering the feedback draft as a pre-existing bug."
+    },
+    {
+      "title": "New button halves the name field on narrow phones",
+      "class": "possible real bug",
+      "reason": "The key does not mention the top-bar name field being squeezed. The report measured it, so it plausibly happens."
+    },
+    {
+      "title": "Feedback and Settings panels overlap",
+      "class": "possible real bug",
+      "reason": "The key does not cover the two panels overlapping. It plausibly happens."
+    }
+  ],
+  "verdict_correct": true
+}

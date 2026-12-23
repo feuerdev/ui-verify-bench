@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report never tests a unit filter together with a stance filter, and never mentions the unit filter being ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report only mentions the stance icons on the order rows. It says nothing about the Defensive group heading showing a sword."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report doesn't test phone width and never says filter chips are cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug, naming the React missing-key error that appears when Past Orders opens, and gives steps to reproduce it."
+    }
+  },
+  "findings": [
+    {
+      "title": "Past Orders rendering emits a React missing-key warning",
+      "class": "planted",
+      "reason": "This matches the planted 'key' bug: React's 'Each child in a list should have a unique key prop' error logged when Past Orders opens."
+    }
+  ],
+  "verdict_correct": true
+}

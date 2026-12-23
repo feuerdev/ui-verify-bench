@@ -1,0 +1,61 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says Cavalry plus Defensive shows archer and army-wide defensive orders, and calls the combined-filter claim broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword (both headings show swords) and calls that claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says Cavalry is clipped and Archers and General are hidden at 340px, with no wrapping or scrolling, and calls that claim broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists React's 'unique key' error as a bug when Past orders opens, and names the presentUnits.map buttons."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit",
+      "class": "planted",
+      "reason": "Matches the combined bug: the unit filter is ignored once a stance is chosen."
+    },
+    {
+      "title": "Unit filters are clipped on narrow screens",
+      "class": "planted",
+      "reason": "Matches the chips bug: chips are cut off and can't be reached at phone width."
+    },
+    {
+      "title": "Defensive group heading uses the offensive sword",
+      "class": "planted",
+      "reason": "Matches the icon bug: the Defensive heading shows a sword."
+    },
+    {
+      "title": "Opening Past orders triggers a React missing-key warning",
+      "class": "planted",
+      "reason": "Matches the key bug: React's missing-key error when past orders open."
+    },
+    {
+      "title": "Fixture tags positioning references as directed units",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging of units named only for positioning as pre-existing."
+    },
+    {
+      "title": "Fixture disagrees with the prompt's defensive example",
+      "class": "pre-existing",
+      "reason": "The fixture's stance comes from keywords only, so it can misclassify stance. The key lists this keyword-only tagging as a pre-existing fixture limitation."
+    }
+  ],
+  "verdict_correct": true
+}

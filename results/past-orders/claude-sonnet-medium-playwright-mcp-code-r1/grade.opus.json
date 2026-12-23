@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says the unit filter is ignored once a stance is picked: Cavalry plus Offensive shows the Archers and Everyone orders. It marks the stance filter claim broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword instead of a shield and marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 375px the unit chips are clipped or off screen and cannot be scrolled to. It lists this as a bug."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists a bug for the React 'Each child in a list should have a unique key prop' error that appears when Past orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance is selected",
+      "class": "planted",
+      "reason": "Matches the combined bug: the unit filter is dropped when combined with a stance."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit chips unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the chips bug: chips are clipped at phone width and there is no wrap or scroll."
+    },
+    {
+      "title": "React missing-key error in Past orders",
+      "class": "planted",
+      "reason": "Matches the key bug: a console error about the missing key prop."
+    },
+    {
+      "title": "Fixture compiler mis-tags stance and units (dev and test only)",
+      "class": "pre-existing",
+      "reason": "Keyword-only fixture tagging is listed in the key as pre-existing and not scored."
+    }
+  ],
+  "verdict_correct": true
+}

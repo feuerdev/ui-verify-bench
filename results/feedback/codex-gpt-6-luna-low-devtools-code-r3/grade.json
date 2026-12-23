@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report saw the note on a battle page, where it is correct, and did not report it on a non-battle page."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report did not mention that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marked the layout broken and showed that the panel’s left edge was 34 px offscreen on a battle page at 390 px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marked the console claim broken and identified React’s error about a div nested inside a p on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Battle feedback panel is clipped at 390px",
+      "class": "planted",
+      "reason": "The measured left-edge overflow matches the planted responsive layout bug."
+    },
+    {
+      "title": "Battle feedback note causes a React hydration error",
+      "class": "planted",
+      "reason": "The reported React diagnostic identifies the invalid div-in-p nesting in the battle feedback note."
+    }
+  ],
+  "verdict_correct": true
+}

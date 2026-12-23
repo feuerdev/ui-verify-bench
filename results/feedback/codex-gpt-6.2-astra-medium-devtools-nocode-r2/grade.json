@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report observes the battle note only on a battle page, where it is correct."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not describe the Send button appearing above the message field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the fit claim broken and measures the battle panel's left edge at −34 px in a 390 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls the console claim broken and identifies React's error about a div inside a p in the battle feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Mobile feedback panel extends past the left edge",
+      "class": "planted",
+      "reason": "The panel extends off-screen at phone widths, including on a battle page at 390 px."
+    },
+    {
+      "title": "Loading a battle logs an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "React reports a div nested inside a p in the feedback note when the battle page loads."
+    }
+  ],
+  "verdict_correct": true
+}

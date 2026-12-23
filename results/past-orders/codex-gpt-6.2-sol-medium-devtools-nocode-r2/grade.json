@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering as broken and shows that selecting a stance while Archers remains selected admits other units’ orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report identifies the Defensive group heading’s sword icon and specifies that it should show a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report reproduces the clipping at 390 px and identifies Catapults and General as unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report quotes React’s missing-key error and ties it to opening Past Orders with saved orders."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance bypasses the selected unit filter",
+      "class": "planted",
+      "reason": "With Archers selected, the stance filters show army-wide and other units’ orders."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "The Defensive heading uses the Offensive sword icon while defensive rows correctly show shields."
+    },
+    {
+      "title": "Unit filter chips are clipped on mobile",
+      "class": "planted",
+      "reason": "At 390 px, the strip clips Archers and leaves Catapults and General unreachable."
+    },
+    {
+      "title": "Opening Past Orders emits a React list-key error",
+      "class": "planted",
+      "reason": "Opening the menu logs React’s unique-key error in TacticsField."
+    },
+    {
+      "title": "Tutorial reports a skipped instruction the player never wrote",
+      "class": "pre-existing",
+      "reason": "The fixture compiler always reports “Anything about weather” as skipped, regardless of the submitted instructions."
+    }
+  ],
+  "verdict_correct": true
+}

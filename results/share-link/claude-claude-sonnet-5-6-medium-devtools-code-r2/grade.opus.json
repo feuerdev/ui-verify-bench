@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Stranger's squad cards call one player's army 'Yours'"
+  ],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives steps: the stranger's dialog said 'Alice won' when Bob won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing its seal or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the owner's three-button dialog clips 'Watch again' to 'h again'."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken: GET /api/rooms/null returns 404 with a console error on arena result dialogs."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the planted bug 'winner'."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the planted bug 'room404'."
+    },
+    {
+      "title": "'Watch again' is clipped in the owner's result dialog on phones",
+      "class": "planted",
+      "reason": "Matches the planted bug 'overflow': the players' dialog at 390px shows 'h again'."
+    },
+    {
+      "title": "Stranger's squad cards call one player's army 'Yours'",
+      "class": "possible real bug",
+      "reason": "The key does not cover it, and the report gives specific, plausible evidence from Inspector labels in a spectator replay."
+    }
+  ],
+  "verdict_correct": true
+}

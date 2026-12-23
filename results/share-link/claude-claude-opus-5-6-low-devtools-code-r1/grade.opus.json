@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives repro steps: the stranger's dialog says \"Ada won\" and \"Cleo won\" while the scoreboard names the other side."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or a different header on the stranger's dialog, and it says the stranger's layout fits."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the players' three-button dialog does not wrap, and \"Watch again\" is cut off so only \"h again\" shows."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken: GET /api/rooms/null returns a 404 and logs a console error when the result dialog opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "The stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "\"Watch again\" is cut off in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug, and the report checked the players' three-button dialog."
+    },
+    {
+      "title": "The result dialog requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    }
+  ],
+  "verdict_correct": true
+}

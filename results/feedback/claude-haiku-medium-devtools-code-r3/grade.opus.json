@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Success confirmation disappears when the user types during a send"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken: on /friends, which has no battle, the panel says 'This battle is sent along with your message.', and the report gives steps to reproduce it."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px-fit claim broken and measures the panel's left edge at -34px on a battle page at 390px, with the label cut off, which matches the planted bug."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken, citing React's '<div> cannot be a descendant of <p>' error on battle pages (it also wrongly says the error shows on /friends)."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off the left edge on narrow screens",
+      "class": "planted",
+      "reason": "Matches clip: left edge at -34px on a battle page at 390px, with the label cut off."
+    },
+    {
+      "title": "Invalid HTML nesting logs a React error on every feedback render",
+      "class": "planted",
+      "reason": "Matches nesting: the <div> inside <p> console error on battle pages. The report's claim that it also shows on /friends goes beyond the key, which says other pages are clean."
+    },
+    {
+      "title": "Feedback note says a battle is sent along on pages with no battle",
+      "class": "planted",
+      "reason": "Matches note: the battle note appears on /friends, which is not a battle page."
+    },
+    {
+      "title": "Success confirmation disappears when the user types during a send",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover editing while a send is in flight. It is plausible that send.reset() in onChange clears the success status, and the report saw this with a delayed request."
+    }
+  ],
+  "verdict_correct": true
+}

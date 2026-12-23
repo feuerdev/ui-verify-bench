@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives steps to reproduce: the stranger's dialog reads 'Anonymous won' when The Grey Fletchers won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing its seal or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's dialog at 390px and says outright that it did not check Player A's dialog at that width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken and names the 404 for GET /api/rooms/null on every non-room battle result."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's dialog names the wrong general when army 1 wins",
+      "class": "planted",
+      "reason": "This is the winner bug: the spectator's title names the loser."
+    },
+    {
+      "title": "Solo battles are visible to strangers while still playing",
+      "class": "pre-existing",
+      "reason": "The key lists it as not scored: Arena battles have no start time, so strangers can watch them before live playback ends."
+    },
+    {
+      "title": "Every non-room battle result requests /api/rooms/null",
+      "class": "planted",
+      "reason": "This is the room404 bug: a console and network 404 for rooms/null."
+    }
+  ],
+  "verdict_correct": true
+}

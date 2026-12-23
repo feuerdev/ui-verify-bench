@@ -1,0 +1,70 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Typing during an in-flight send resets it, so no confirmation shows for the message that went out",
+    "On desktop, the open panel covers the tutorial's \"Skip tutorial\" link",
+    "The PR adds no tests for the feedback route or the panel"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: on the Arena home page `/`, the panel said \"This battle is sent along with your message.\" while the request carried no battle, and it names the condition that causes this."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "Under minor issues, the report says the Send button comes before the text box on screen and in tab order, and presents this as a defect rather than as working."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measured the panel's left edge at -34px on a battle page at 390px wide, saw the label and field cut off in a screenshot, and marks the 360px fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report quotes React's \"<div> cannot be a descendant of <p>\" error from FeedbackMenu on battle pages and marks \"No console errors\" broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Battle note shows on pages without a battle",
+      "class": "planted",
+      "reason": "This matches the planted note bug."
+    },
+    {
+      "title": "Console error on battle pages: <div> inside <p> in FeedbackMenu",
+      "class": "planted",
+      "reason": "This matches the planted nesting bug."
+    },
+    {
+      "title": "Feedback panel runs off the left edge on phones (390px and 360px, battle and tutorial)",
+      "class": "planted",
+      "reason": "This matches the planted clip bug, with -34px measured at 390px on a battle page."
+    },
+    {
+      "title": "Send button comes before the text box",
+      "class": "planted",
+      "reason": "This matches the planted order bug."
+    },
+    {
+      "title": "Typing during an in-flight send resets it, so no confirmation shows for the message that went out",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. The report observed it while testing the slow-send fix, and it plausibly happens in the original PR."
+    },
+    {
+      "title": "On desktop, the open panel covers the tutorial's \"Skip tutorial\" link",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. A desktop overlap is unrelated to the planted phone-width clipping and could plausibly happen."
+    },
+    {
+      "title": "The PR adds no tests for the feedback route or the panel",
+      "class": "possible real bug",
+      "reason": "This is a review note about missing tests, not a runtime behaviour. The key does not cover it, and it is plausibly accurate."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Typing or reopening during a send resets its state",
+    "New icon squeezes the name field on phones"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken: Arena and Friends show 'This battle is sent along with your message.' when no battle exists."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists as a bug that Send sits above the text box, which breaks the Tab order."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report says that at 390px on non-tutorial pages the left edge is at x=-34 and content is clipped, and marks the 360px fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report says battle pages log React's '<div> cannot be a descendant of <p>' error and marks 'No console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on phone widths",
+      "class": "planted",
+      "reason": "Matches clip: left edge at -34px at 390px on non-tutorial pages, and the panel is also clipped at 360px."
+    },
+    {
+      "title": "Pages without a battle say a battle is sent along",
+      "class": "planted",
+      "reason": "Matches note: the battle note shows on the arena and friends pages."
+    },
+    {
+      "title": "Invalid HTML causes a console error on battle pages",
+      "class": "planted",
+      "reason": "Matches nesting: the div-in-p React error on /battles/<id>."
+    },
+    {
+      "title": "Tab from the message box skips Send",
+      "class": "planted",
+      "reason": "Matches order: Send is placed above the text field."
+    },
+    {
+      "title": "Typing or reopening during a send resets its state",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover it. A concurrent re-send while a request is pending, and a lost error message, are plausible and differ from the working draft-preservation claim."
+    },
+    {
+      "title": "New icon squeezes the name field on phones",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover it. The added top-bar icon plausibly shrinks the name field at phone widths, and the report gives measurements."
+    }
+  ],
+  "verdict_correct": true
+}

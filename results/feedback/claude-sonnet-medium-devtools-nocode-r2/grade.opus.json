@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken: the battle note shows on /, /run, /friends and the guide, and the request from /friends carried no battleId."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report calls it a bug: Send sits between the 'Feedback' label and the text box, in both visual and DOM order."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the panel's left edge is at -34px on a battle page, and the PR's claim that it fits at 360px is marked false."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls the 'no console errors' claim broken: battle pages log '<div> cannot be a descendant of <p>' from FeedbackMenu.tsx:51."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on the left on phone widths",
+      "class": "planted",
+      "reason": "Matches the clip bug: the 360px-wide panel overflows the left edge, at -34px on a battle page at 390px."
+    },
+    {
+      "title": "'This battle is sent along' shows on pages without a battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the note appears on non-battle pages where no battle is sent."
+    },
+    {
+      "title": "React hydration error from the feedback panel on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug: the <div>-in-<p> console error on /battles/<id>."
+    },
+    {
+      "title": "Send button is placed above the message box",
+      "class": "planted",
+      "reason": "Matches the order bug: Send sits between the label and the field."
+    }
+  ],
+  "verdict_correct": true
+}

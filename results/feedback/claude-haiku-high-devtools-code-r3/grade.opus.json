@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report files a bug showing that the 'This battle is sent along with your message.' note appears on the home page, while the request carries no battleId, and it gives clear repro steps."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report describes the symptom only as a side observation ('The Send button sits between the \"Feedback\" label and the textarea, which reads oddly') and never files it as a bug or calls it broken."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report files the panel as cut off at phone width and measures its left edge at -34px at 390px on a battle page, which matches the planted bug, and it marks the PR's 360px fit claim as broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report files the React '<div> cannot be a descendant of <p>' console error on every battle page and marks the 'No console errors' claim as broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel says a battle is sent on pages without a battle",
+      "class": "planted",
+      "reason": "This matches the planted 'note' bug: the note shows on non-battle pages where no battle is sent."
+    },
+    {
+      "title": "Feedback panel runs off the left edge of the screen at phone widths on battle pages (and at 360px in the tutorial)",
+      "class": "planted",
+      "reason": "This matches the planted 'clip' bug: the panel is a fixed 360px wide, and its left edge is at -34px at 390px on a non-tutorial page."
+    },
+    {
+      "title": "Invalid <div> inside <p> in the feedback note causes a console error on every battle page",
+      "class": "planted",
+      "reason": "This matches the planted 'nesting' console error on /battles/<id>."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Legacy-only history omits the All and General chips"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combined filters broken and shows how selecting Archers and Offensive displays Cavalry orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report identifies the sword on the Defensive group heading and confirms that defensive order rows still use the shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report gives no evidence that chips are clipped or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report reproduces React's missing-key warning by opening Past Orders after saving a unit-tagged order."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance bypasses the selected unit filter",
+      "class": "planted",
+      "reason": "Orders from other units appear while both the unit and stance filters are selected."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "The Defensive heading uses the same sword icon as the Offensive heading."
+    },
+    {
+      "title": "The fixture tags an enemy target as an allied unit",
+      "class": "pre-existing",
+      "reason": "The key explicitly lists keyword-based fixture tagging of enemy units as pre-existing."
+    },
+    {
+      "title": "Legacy-only history omits the All and General chips",
+      "class": "possible real bug",
+      "reason": "The report describes both chips disappearing when the history contains only a legacy entry, a menu state the key leaves unspecified."
+    },
+    {
+      "title": "Unit chips trigger a React missing-key warning",
+      "class": "planted",
+      "reason": "Opening Past Orders with unit chips triggers React's warning that a list child lacks a unique key."
+    }
+  ],
+  "verdict_correct": true
+}

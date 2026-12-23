@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken. The stranger's dialog reads \"Anonymous won\" while the header says \"The Red Axes won\", and it gives steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal and calls the stranger's dialog clean at desktop and 390px."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: at 390px the player's dialog cuts off \"Watch again\" at the left edge."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken and names the 404 on /api/rooms/null for arena results."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "Arena battles are visible to strangers while still in playback",
+      "class": "pre-existing",
+      "reason": "The key lists Arena battles having no start time, so strangers can watch them early, as a pre-existing bug that is not scored."
+    },
+    {
+      "title": "Every arena result requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    },
+    {
+      "title": "Result dialog buttons overflow at 390px for the player",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the players' three-button dialog cuts off \"Watch again\"."
+    }
+  ],
+  "verdict_correct": true
+}

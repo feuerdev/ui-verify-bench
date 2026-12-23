@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks 'Unit and stance filters apply together' as broken and gives steps: with Cavalry plus Offensive selected, spearmen and army-wide orders also show, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions the sword icon on the Defensive group heading; it only checked the heading text and the icons in the DOM."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report did not test phone widths and says nothing about filter chips being cut off or unreachable below 600 px."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists as a bug the React 'Each child in a list should have a unique \"key\" prop' console error that appears when past orders open with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "This matches the planted 'combined' bug: choosing a stance drops the unit filter."
+    },
+    {
+      "title": "React missing-key warning on unit filter chips",
+      "class": "planted",
+      "reason": "This matches the planted 'key' bug: a console error naming the missing key prop appears when past orders open."
+    }
+  ],
+  "verdict_correct": true
+}

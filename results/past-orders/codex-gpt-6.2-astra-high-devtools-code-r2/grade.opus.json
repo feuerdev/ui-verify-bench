@@ -1,0 +1,68 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Accepted tactics can silently lose text or entire orders in history"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken: with Cavalry and Defensive both selected, defensive orders for other units still appear, so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls it broken: the Defensive group heading shows a sword like the Offensive one, while the rows and chip show a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390 px the chip row is clipped and does not scroll, so later unit chips and General cannot be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React unique-key console error when past orders open and traces it to the unit-filter buttons."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance drops the active unit filter",
+      "class": "planted",
+      "reason": "Matches the combined-filter bug."
+    },
+    {
+      "title": "Mobile players cannot reach the trailing unit filters",
+      "class": "planted",
+      "reason": "Matches the chips bug: chips are clipped at phone width with no scrolling."
+    },
+    {
+      "title": "The Defensive group heading uses the offensive sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Opening tagged history emits a React list-key error",
+      "class": "planted",
+      "reason": "Matches the key console bug."
+    },
+    {
+      "title": "The fixture tags targets and positioning references as directed units",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging of enemy and positioning units as pre-existing and unscored."
+    },
+    {
+      "title": "The fixture merges distinct orders on the same line",
+      "class": "pre-existing",
+      "reason": "The key lists two orders on one line sharing one tag set as a pre-existing fixture limitation."
+    },
+    {
+      "title": "Accepted tactics can silently lose text or entire orders in history",
+      "class": "possible real bug",
+      "reason": "The key does not cover truncation at 300 characters or the cap at 20 orders, and the report gives concrete reproduction steps, so this plausibly happens."
+    }
+  ],
+  "verdict_correct": true
+}

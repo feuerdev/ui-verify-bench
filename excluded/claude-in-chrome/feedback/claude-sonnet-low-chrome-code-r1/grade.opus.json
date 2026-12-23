@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible steps showing the battle note on the arena page, where no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions the Send button's position or the panel's order."
+    },
+    "clip": {
+      "credit": 0,
+      "reason": "The report describes no overflow or cut-off, and says the panel fit in the default narrow window."
+    },
+    "nesting": {
+      "credit": 0,
+      "reason": "The report notes from the code that the note puts a <div> inside a <p>, but it reports no console error or warning and does not tie it to battle pages, which the key requires; it never opened a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel claims a battle is sent on non-battle pages",
+      "class": "planted",
+      "reason": "It matches the planted 'note' bug: the battle sentence appears on the arena page, where no battle is sent."
+    }
+  ],
+  "verdict_correct": true
+}

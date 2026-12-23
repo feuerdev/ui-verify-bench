@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Minor: screen reader description of the Points hint omits total, income and interest",
+      "class": "pre-existing",
+      "reason": "The key lists this as pre-existing and not scored: the Points button's accessible description has the heading and interest rule but not the amounts, and the issue is in the original PR."
+    }
+  ],
+  "verdict_correct": true
+}

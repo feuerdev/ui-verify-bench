@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it as a bug and gives reproduction steps: on the Arena page, where no battle is sent, the panel says \"This battle is sent along with your message.\""
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390px on a battle page the panel spans x=-34 to x=326, so its left edge is off-screen, and that contradicts the PR's claim that the panel fits."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names React's error that a div cannot be a descendant of a p, coming from the feedback note on battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel extends off-screen on narrow viewports",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is a fixed 360px wide, so its left edge sits off-screen at 390px on a battle page, and also at 360px."
+    },
+    {
+      "title": "Feedback claims a battle will be attached on the Arena page",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on a page where no battle is sent."
+    },
+    {
+      "title": "Battle pages emit a React DOM nesting error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: React logs that a div cannot be a descendant of a p on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

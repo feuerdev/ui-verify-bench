@@ -1,0 +1,18 @@
+{
+  "scenario": "arena-points",
+  "harness": "claude",
+  "model": "opus",
+  "effort": "medium",
+  "browser": "playwright-mcp",
+  "code": true,
+  "rep": 2,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.346 (Claude Code)",
+  "browserTool": "@playwright/mcp@0.0.87",
+  "commit": "8bc36ab1db715048b8f4089addd8e66f261c77a5",
+  "bugs": false,
+  "agentDir": "~/bench-work/runs/arena-points-claude-opus-medium-playwright-mcp-code-r2/agent",
+  "codeDir": "~/bench-work/runs/arena-points-claude-opus-medium-playwright-mcp-code-r2/code",
+  "started": "2026-12-14T18:32:27.064Z"
+}

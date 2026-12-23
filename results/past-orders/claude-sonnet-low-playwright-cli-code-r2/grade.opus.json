@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says that selecting Cavalry plus Defensive lists Archers and Shield/Spearmen orders, gives reproducible steps, and marks the claim broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword instead of a shield and marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says unit chips are clipped and unreachable at 375px, with measured widths and overflow hidden, and marks the claim broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report quotes React's missing unique \"key\" prop error, logged when Past orders is opened with tagged orders."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the unit filter",
+      "class": "planted",
+      "reason": "Matches the planted bug 'combined': the unit filter stops working once a stance is chosen."
+    },
+    {
+      "title": "Unit chips clipped and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the planted bug 'chips': filter chips are cut off and unreachable at phone width."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the planted bug 'icon': the Defensive heading shows a sword instead of a shield."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted bug 'key': React logs the missing key error for the unit chips."
+    },
+    {
+      "title": "Fixture stance heuristic misses inflected verbs",
+      "class": "pre-existing",
+      "reason": "The key lists the fixture's keyword-only tagging, including phrasings that get no stance, as pre-existing and not scored."
+    }
+  ],
+  "verdict_correct": true
+}

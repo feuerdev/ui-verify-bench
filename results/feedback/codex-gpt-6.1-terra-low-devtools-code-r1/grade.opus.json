@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken: on the Arena page at /, which is not a battle page, the panel says 'This battle is sent along with your message.'"
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field, or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px fit claim broken and measured the panel's left edge off-screen at phone width on the Arena page (-64px), which reproduces the fixed 360px width overflowing on a non-tutorial page."
+    },
+    "nesting": {
+      "credit": 0,
+      "reason": "The report never reached a battle page and saw no console errors, so it did not find the <div>-inside-<p> error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped at 360px",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is 360px wide at every width, so at phone width on non-tutorial pages its left edge goes off-screen. The report measured -64px on Arena. The tutorial overflow at 360px comes from the same fixed width."
+    },
+    {
+      "title": "Arena feedback falsely says a battle is attached",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on a page that is not a battle page."
+    }
+  ],
+  "verdict_correct": true
+}

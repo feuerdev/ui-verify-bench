@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says choosing Offensive with Cavalry pressed also shows archer and army-wide orders, gives steps to reproduce it, and marks the claim broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows the sword icon instead of the shield, and marks it broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says the unit chips are clipped and off screen at 375px with overflow hidden and no wrapping, and marks the unit-chip claim broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report names React's missing-key console error and says where it comes from: the unit chip buttons in presentUnits.map."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the selected unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug: once a stance is chosen, the unit filter stops applying."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit filter chips are cut off and unreachable on phones",
+      "class": "planted",
+      "reason": "Matches the chips bug: at phone width the chips are clipped and can't be reached."
+    },
+    {
+      "title": "React missing-key error from unit chips",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    }
+  ],
+  "verdict_correct": true
+}

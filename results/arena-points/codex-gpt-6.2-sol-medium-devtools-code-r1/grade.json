@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The focused Points button's accessible description omits the payout amounts",
+      "class": "pre-existing",
+      "reason": "The key confirms that the original PR’s accessible description omits the income, interest, and total shown in the card."
+    }
+  ],
+  "verdict_correct": true
+}

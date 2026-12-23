@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Focused Points hint omits amounts from its accessible description",
+      "class": "pre-existing",
+      "reason": "The key confirms that the original PR’s Points button description includes the heading and interest rule but omits the income, interest, and total amounts, which is the same issue cited in the broken claim."
+    }
+  ],
+  "verdict_correct": true
+}

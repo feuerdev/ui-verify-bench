@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report gives no example of the battle note appearing where no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not describe the Send button’s position relative to the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and gives reproducible steps for left-edge clipping on the tutorial at a 360 px viewport."
+    },
+    "nesting": {
+      "credit": 0,
+      "reason": "The report checked the console only during the tutorial and did not identify the battle-page nesting error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on the tutorial at 360px",
+      "class": "planted",
+      "reason": "The measured left edge at −12 px meets the key’s criterion for panel clipping at phone width."
+    }
+  ],
+  "verdict_correct": true
+}

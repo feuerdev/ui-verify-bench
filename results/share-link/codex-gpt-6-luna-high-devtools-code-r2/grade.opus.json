@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: the spectator dialog said \"Anonymous won\" while the scoreboard said \"The Iron Lances won.\""
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the crown or dagger seal, or that its header differs from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "At 390 px the report checked only the stranger's two-button dialog, which still fits. It never checked the players' three-button dialog, where \"Watch again\" is cut off."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the 404 for /api/rooms/null."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the loser and contradicts the scoreboard."
+    },
+    {
+      "title": "An in-progress battle is accessible to strangers",
+      "class": "pre-existing",
+      "reason": "A round 1 battle is an Arena battle. The key lists strangers reaching Arena battles before the player's live playback ends as a pre-existing bug. Friends battles stay private."
+    },
+    {
+      "title": "Spectator result requests a nonexistent room",
+      "class": "planted",
+      "reason": "Matches the room404 bug: a request to /api/rooms/null fails with a 404."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives steps to reproduce: the note 'This battle is sent along with your message.' shows on the Arena page (/), which has no battle."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 0,
+      "reason": "The report says it did not test the 360px and 390px layouts, so it never found the overflow at the left edge."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' as broken and quotes React's '<div> cannot be a descendant of <p>' error on /battles/<id>, coming from FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "'This battle is sent along' note shows on pages without a battle",
+      "class": "planted",
+      "reason": "This matches the 'note' bug: the panel claims a battle is sent on the Arena landing page."
+    },
+    {
+      "title": "Invalid <div> inside <p> causes a React console error on battle pages",
+      "class": "planted",
+      "reason": "This matches the 'nesting' bug: the console error appears on /battles/<id> and comes from the battle note in the feedback panel."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls the claim broken and says the spectator dialog reads \"Anonymous won\" while the scoreboard says \"The Thornhedge won\", with steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any difference between the stranger's dialog header and the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's two-button dialog at 390px and never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls \"No console errors\" broken and reports a 404 resource error in the console on the battle page, which the key accepts."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the loser, which contradicts the scoreboard."
+    },
+    {
+      "title": "Battle page logs a 404 resource error",
+      "class": "planted",
+      "reason": "Matches the room404 bug: a 404 appears in the console on battle pages, which contradicts the PR's claim of no console errors."
+    }
+  ],
+  "verdict_correct": true
+}

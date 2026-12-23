@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Legacy-only history has no General filter"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives steps: with Archers selected, choosing Defensive shows Shield Infantry and General orders, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report says the sword and shield icons are correct and never mentions the Defensive group heading showing a sword."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width or mentions chips being cut off."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report never mentions a console error about a missing key prop."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance selection ignores the selected unit filter",
+      "class": "planted",
+      "reason": "This matches the combined bug: Archers plus Defensive shows other units' orders."
+    },
+    {
+      "title": "Fixture merges multiple same-line orders into a misleading tag",
+      "class": "pre-existing",
+      "reason": "The key lists 'two orders on one line share one tag set' as a pre-existing fixture tagging issue that is not scored."
+    },
+    {
+      "title": "Legacy-only history has no General filter",
+      "class": "possible real bug",
+      "reason": "The key's working claims say legacy entries show under All and General, but they don't cover the case where history has only a legacy entry. Hiding the chip row when no unit types exist could plausibly happen, and the report gives specific steps."
+    }
+  ],
+  "verdict_correct": true
+}

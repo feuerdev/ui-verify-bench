@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: the stranger's dialog says \"Alda won\" or \"Anonymous won\" while the banner and server name the other side, and it points to the inverted ternary in Result.tsx."
+    },
+    "seal": {
+      "credit": 0.5,
+      "reason": "The report notes the stranger sees \"no Pip, seal...\" but lists this under what works, so it describes the symptom while calling the claim working."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390px the players' three-button dialog clips \"Watch again\" off the left edge (left = -27px) because of the nowrap rule, while the stranger's dialog fits."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks it broken: every result dialog, including player A's arena battle, requests GET /api/rooms/null, which returns 404 and logs a console error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result title names the loser as winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "\"Watch again\" cut off in the player result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the planted overflow bug: the players' three-button dialog at phone width."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404 console error",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator claim broken and gives reproducible steps showing the stranger's dialog names the losing side while the replay header names the real winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions that the stranger's dialog is missing the seal, or that its header looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the spectator's dialog at 390px and found no overflow; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the GET /api/rooms/null 404 and the console error when result dialogs open."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog announces the loser as the winner (incl. broken 'Spectators see a neutral dialog' and '390px' claims)",
+      "class": "planted",
+      "reason": "Matches the planted winner bug: a stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "Result dialogs request a nonexistent room called null",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug: a GET /api/rooms/null request fails with a 404 and logs a console error."
+    }
+  ],
+  "verdict_correct": true
+}

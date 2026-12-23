@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 1,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Pinned Points card closes when buying Recruiting Post",
+      "class": "false positive",
+      "reason": "The key lists as working that the card's numbers follow the points while it is open, such as after a purchase. That is the PR claim the report marks broken, and the clean control has no planted bug here."
+    }
+  ],
+  "verdict_correct": false
+}

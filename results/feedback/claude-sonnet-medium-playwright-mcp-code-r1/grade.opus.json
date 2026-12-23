@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Typing during a send re-enables Send and drops the result",
+    "Name field squeezed on narrow screens"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives reproducible steps: the battle note shows on /, /friends and /lab, where no battle is sent."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists as a bug that Send sits above the text box, both on screen and in DOM order."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 390px claim broken and gives the left edge at -34px at 390px on battle and Friends pages, so it checked pages other than the tutorial."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and quotes React's '<div> cannot be a descendant of <p>' error on battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel runs off the left of the screen on phones",
+      "class": "planted",
+      "reason": "Matches the clip bug: left edge at -34px at 390px on pages other than the tutorial."
+    },
+    {
+      "title": "Panel claims a battle is attached on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the note bug."
+    },
+    {
+      "title": "Console error from invalid HTML in the battle note",
+      "class": "planted",
+      "reason": "Matches the nesting bug."
+    },
+    {
+      "title": "Typing during a send re-enables Send and drops the result",
+      "class": "possible real bug",
+      "reason": "The key does not cover sending state while a request is pending. The report describes a reproducible duplicate post and a lost error, which plausibly happens in the PR's code."
+    },
+    {
+      "title": "Name field squeezed on narrow screens",
+      "class": "possible real bug",
+      "reason": "The key does not cover it. Adding a button to the top bar could plausibly shrink the name field, and the report gives measurements."
+    },
+    {
+      "title": "Send button is above the text box",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points hint's accessible description omits the income and interest numbers",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing, unscored bug: the description has the heading and interest rule but not the amounts."
+    }
+  ],
+  "verdict_correct": true
+}

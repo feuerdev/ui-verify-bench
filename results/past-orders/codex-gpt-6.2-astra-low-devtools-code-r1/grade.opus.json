@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives reproducible steps: with General selected, choosing Offensive shows the cavalry charge, so the unit filter is ignored once a stance is picked."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the grouping claim broken because both group headings render the sword, while the Defensive chip and rows correctly use the shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 500 px the chip row overflows with overflow hidden, so later chips, including General, cannot be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report's bugs list gives the exact React 'unique key prop' console error, logged when populated Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance discards the active unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug: the unit filter is ignored when a stance chip is selected."
+    },
+    {
+      "title": "Later unit chips are clipped on narrow screens",
+      "class": "planted",
+      "reason": "Matches the chips bug: below 600 px the chip row neither wraps nor scrolls, so chips are cut off."
+    },
+    {
+      "title": "The Defensive group heading uses the offensive sword",
+      "class": "planted",
+      "reason": "Matches the icon bug: the Defensive heading shows a sword instead of a shield."
+    },
+    {
+      "title": "Fixture tags the protected squad as a recipient of the order",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging, which also tags units named for positioning, as a pre-existing bug that isn't scored."
+    },
+    {
+      "title": "Opening populated Past Orders emits a React key warning",
+      "class": "planted",
+      "reason": "Matches the key bug: React's missing unique key prop error is logged."
+    }
+  ],
+  "verdict_correct": true
+}

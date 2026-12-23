@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report lists as its top bug that the stranger's dialog names the loser as winner ('Ada won' when Boris won), with reproduction steps, and marks the neutral dialog claim broken."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or a different header layout, in the stranger's dialog."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists as a bug that 'Watch again' is clipped off the participants' three-button dialog at 390px (x = -42) because the row no longer wraps."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report lists the failing GET /api/rooms/null (404) as a bug with steps, expected and actual results; although it marks the 'No console errors' claim as works, that entry also points to the bug, so the defect itself is called broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result title names the loser as winner",
+      "class": "planted",
+      "reason": "Matches the planted 'winner' bug; the broken neutral dialog claim describes the same issue."
+    },
+    {
+      "title": "'Watch again' clipped off the result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the planted 'overflow' bug in the players' three-button dialog at phone width."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null",
+      "class": "planted",
+      "reason": "Matches the planted 'room404' bug, naming both the URL and the 404."
+    }
+  ],
+  "verdict_correct": true
+}

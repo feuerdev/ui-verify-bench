@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: with Cavalry and Offensive selected, Shields, Everyone and Archers orders still show."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken: the Defensive group heading shows a sword instead of a shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never says filter chips are cut off at phone width; its only 390px observation is that the order rows look fine."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report gives the missing-key console error and its trigger, opening Past orders with unit chips, and blames presentUnits.map."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the planted 'combined' bug."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the planted 'icon' bug."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted 'key' bug."
+    }
+  ],
+  "verdict_correct": true
+}

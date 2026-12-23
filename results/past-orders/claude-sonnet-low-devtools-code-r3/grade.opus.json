@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken: with a stance selected, the unit filter is ignored (Shield Infantry plus Offensive listed other units' orders). It gives steps to reproduce."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls it broken: the Defensive group heading shows a sword instead of a shield. It gives steps to reproduce."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 375px the chip row overflows with overflow hidden, so Archers is clipped and General cannot be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report says React logs a missing \"key\" prop error when Past orders opens, and it names the unit chips as the cause."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance is selected (also the broken 'Stance filter chips' claim)",
+      "class": "planted",
+      "reason": "Matches the combined bug."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon (also the broken 'All stances grouping' claim)",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit chips are clipped and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the chips responsive bug."
+    },
+    {
+      "title": "React missing key error in TacticsField",
+      "class": "planted",
+      "reason": "Matches the key console bug."
+    }
+  ],
+  "verdict_correct": true
+}

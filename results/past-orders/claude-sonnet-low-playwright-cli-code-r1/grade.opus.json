@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "Report says that with a stance selected, every unit chip shows the same list of all offensive orders. It marks the unit and stance filter claims broken and gives steps to reproduce."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "Report says the Defensive group heading shows a sword instead of a shield, while the chips and order rows are right."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "Report says the chips are cut off at 390px, with nowrap, overflow hidden and no scrolling, so several chips including General can't be reached. It marks this broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "Report says opening Past orders logs React's missing unique \"key\" prop error, caused by the unit chip map."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit filter chips clipped on narrow screens",
+      "class": "planted",
+      "reason": "Matches the chips bug."
+    },
+    {
+      "title": "React missing key error in Past orders",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    }
+  ],
+  "verdict_correct": true
+}

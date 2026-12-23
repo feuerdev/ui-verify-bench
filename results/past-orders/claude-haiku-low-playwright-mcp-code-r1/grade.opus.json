@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "General chip hidden when only untagged (legacy) orders exist"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives repro steps: with Cavalry plus Defensive selected, the Archers order still shows, so the unit filter is dropped once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls it broken: the Defensive group heading uses the same sword SVG as Offensive instead of the shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested phone width and says nothing about chips being cut off or unreachable below 600 px."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React 'Each child in a list should have a unique key prop' console error from the unit chips as a bug, with repro steps."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter discards the unit filter",
+      "class": "planted",
+      "reason": "Matches the planted combined bug."
+    },
+    {
+      "title": "Defensive group header uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the planted icon bug."
+    },
+    {
+      "title": "React key warning on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted key bug."
+    },
+    {
+      "title": "General chip hidden when only untagged (legacy) orders exist",
+      "class": "possible real bug",
+      "reason": "The key says legacy entries show under All and General, but it doesn't cover the case where only legacy entries exist. The report's evidence shows the filter bar is hidden then, so this plausibly happens."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows the dialog naming the losing side in both Arena and Friends battles."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing seal or a difference between the spectator and player dialog headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report identifies that the participant's Watch again button is clipped at 390 px and gives steps to reproduce it."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the 404 from /api/rooms/null when opening an Arena spectator result."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as winner",
+      "class": "planted",
+      "reason": "The spectator dialog names the losing side, contradicting the battlefield result."
+    },
+    {
+      "title": "Spectator result requests a null room",
+      "class": "planted",
+      "reason": "The reported Arena result request to /api/rooms/null returns a 404 and logs a console error."
+    },
+    {
+      "title": "Participant result action is clipped on a narrow screen",
+      "class": "planted",
+      "reason": "The participant's result dialog clips the left edge of Watch again at 390 px."
+    }
+  ],
+  "verdict_correct": true
+}

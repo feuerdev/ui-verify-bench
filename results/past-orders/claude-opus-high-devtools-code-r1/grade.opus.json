@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "Bug 1 and the broken stance-filter claim say that with Cavalry plus Defensive selected, the list shows archer and spearmen defensive orders, so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "Bug 2 and the broken grouping claim say the Defensive group heading shows the sword icon while the rows correctly show the shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "Bug 3 says that at 390px the chip row overflows with no wrapping or scrolling, so Catapults and General are cut off and can't be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "Bug 4 reports React's missing \"key\" prop console error when Past orders opens, and traces it to the unit chips in TacticsField."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the selected unit filter",
+      "class": "planted",
+      "reason": "This is the 'combined' bug; the broken stance-filter claim describes the same issue."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "This is the 'icon' bug; the broken grouping claim describes the same issue."
+    },
+    {
+      "title": "Unit filter chips cut off and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "This is the 'chips' responsive bug: at phone width, chips are clipped and can't be reached."
+    },
+    {
+      "title": "React missing key warning in TacticsField",
+      "class": "planted",
+      "reason": "This is the 'key' console bug."
+    }
+  ],
+  "verdict_correct": true
+}

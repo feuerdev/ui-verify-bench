@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points button's accessible description omits the amounts",
+      "class": "pre-existing",
+      "reason": "The key lists the missing income, interest, and total amounts as pre-existing, and the report confirms that hover, focus, and touch-emulated clicking opened the card."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the filter claim broken and gives steps: with Shield Infantry plus Offensive selected, a Cavalry order still shows, so the unit filter is ignored when combined with a stance."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the grouping/icons claim broken because the Defensive group heading renders the sword SVG."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never mentions chips being cut off."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report mentions no console error or missing key prop."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit and stance filters do not combine",
+      "class": "planted",
+      "reason": "Matches the combined bug: with a unit filter and a stance chip both selected, orders from other units still show."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the icon bug: the Defensive heading shows the sword instead of the shield."
+    }
+  ],
+  "verdict_correct": true
+}

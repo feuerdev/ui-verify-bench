@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 0,
+      "reason": "The report quotes the spectator title “Guest won” but gives no player result or other evidence that Guest lost."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing spectator seal or a difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report leaves the 390px check unverified and describes no clipping or overflow in the player dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and identifies the 404 from GET /api/rooms/null on the spectator battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result requests a room named “null”",
+      "class": "planted",
+      "reason": "The bug entry and the broken console claim both describe the same planted GET /api/rooms/null failure."
+    }
+  ],
+  "verdict_correct": true
+}

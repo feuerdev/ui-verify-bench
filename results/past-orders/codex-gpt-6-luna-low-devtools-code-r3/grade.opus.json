@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 1,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report never tested a unit filter together with a stance filter. It says no unit chips appeared at all."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report lists the Defensive group heading using the sword icon as a bug, so it calls it broken."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested phone width and never mentions filter chips being cut off."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report never mentions a console error about a missing React key."
+    }
+  },
+  "findings": [
+    {
+      "title": "Tagged unit metadata is displayed and filtered as General",
+      "class": "false positive",
+      "reason": "The key's working claims say unit chips list the units in past orders and rows show unit tokens. The agent injected its own localStorage data with a guessed identifier ('shieldInfantry'), so the UI most likely treated a malformed entry as untagged."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "This matches the planted icon bug exactly."
+    }
+  ],
+  "verdict_correct": true
+}

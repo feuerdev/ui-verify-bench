@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only saw the battle note on a battle page, where it belongs, and never checked whether it shows up on the Arena landing or run screens."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the 360px claim broken and says the panel's left edge sits at x=-64, off-screen on a battle page, which matches a 360px-wide panel cut off at the left."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls 'No console errors' broken and names the error about a div inside a p on a battle page, coming from the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel extends beyond the left edge at 360px",
+      "class": "planted",
+      "reason": "This is the planted clip bug: the panel is a fixed 360px wide and overflows past the left edge at phone width."
+    },
+    {
+      "title": "Hydration error on the feedback note (div cannot be a descendant of p)",
+      "class": "planted",
+      "reason": "This is the planted nesting console error on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

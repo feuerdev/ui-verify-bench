@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and says the stranger's dialog names the loser in all three battles, while the scoreboard behind it shows the right winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the crown or dagger seal, or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks this broken: at 390px in the player's three-button dialog, 'Watch again' is cut off (x = -42px, only 'h again' visible), and it gives steps to reproduce."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the GET /api/rooms/null 404 that appears when the result dialog opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner (also the broken claim about the stranger's view at 390px)",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "'Watch again' is cut off in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the planted overflow bug in the players' three-button dialog."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404 console error",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug."
+    }
+  ],
+  "verdict_correct": true
+}

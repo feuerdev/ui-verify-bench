@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report never says the panel claims a battle is sent on a page that isn't a battle page."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report doesn't mention that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 'fits at 360px' claim broken and gives steps to reproduce: at phone width (360px) the panel's left edge is at -12px and its left side is cut off. This matches the planted fixed-width overflow."
+    },
+    "nesting": {
+      "credit": 0,
+      "reason": "The report never opened a battle page and saw no console errors on the tutorial, so it never found the div-inside-p nesting error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on the tutorial at 360px",
+      "class": "planted",
+      "reason": "This matches the clip bug. The 360px-wide panel runs past the left edge of the screen at phone width and cuts off its left side."
+    }
+  ],
+  "verdict_correct": true
+}

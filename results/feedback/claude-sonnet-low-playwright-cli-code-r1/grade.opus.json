@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Typing during a slow send allows a second submission"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it a bug: the battle note shows on /, /run, /friends and /lab, and the /friends request carried no battleId."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report says Send sits above the text box but files it as a smaller observation rather than a bug, so it describes the symptom without calling it broken."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: the panel's left edge sits at -34px at 390px on a battle page (and at -64px at 360px on other pages), and the PR's 360px fit claim is marked broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls it broken: the '<div> cannot be a descendant of <p>' console error on battle pages, traced to FeedbackMenu, with the 'No console errors' claim marked broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off-screen on phones",
+      "class": "planted",
+      "reason": "Matches the clip bug: the fixed 360px panel overflows the left edge at phone widths."
+    },
+    {
+      "title": "Note claims a battle is attached on non-battle pages",
+      "class": "planted",
+      "reason": "Matches the note bug."
+    },
+    {
+      "title": "Invalid DOM nesting logs a console error on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug."
+    },
+    {
+      "title": "Typing during a slow send allows a second submission",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. It is plausible: if send.reset() runs in onChange, the pending state clears and Send re-enables while a request is still in flight."
+    }
+  ],
+  "verdict_correct": true
+}

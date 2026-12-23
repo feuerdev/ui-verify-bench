@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger dialog broken: it reads 'Anonymous won' while the replay header says 'The Siege Guild won', and the report gives steps to reproduce it."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or that its header differs from the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's two-button dialog at 390px and called the layout working, which the key says does not count as finding it."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the 404 for /api/rooms/null after every arena result."
+    }
+  },
+  "findings": [
+    {
+      "title": "Battles still in progress are visible to strangers (arena battles)",
+      "class": "pre-existing",
+      "reason": "This matches the key's pre-existing bug: Arena battles have no start time, so a stranger can read the battle as soon as the server finishes it."
+    },
+    {
+      "title": "Stranger result dialog names the wrong general as winner",
+      "class": "planted",
+      "reason": "This matches the planted winner bug."
+    },
+    {
+      "title": "Console 404 for /api/rooms/null on every arena battle result",
+      "class": "planted",
+      "reason": "This matches the planted room404 bug."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 1,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "500-point fixture shows a 25 interest cap instead of 50",
+      "class": "false positive",
+      "reason": "The reported +25 interest matches the run’s displayed cap of 25, and the answer key confirms that the intended 500-point scenario shows +250 income, +50 interest, and a cap of 50."
+    }
+  ],
+  "verdict_correct": false
+}

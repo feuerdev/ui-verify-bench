@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the unit-chip claim broken and gives steps showing that choosing Archers and then Offensive still lists the cavalry-only charge, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the icon claim broken and says the Defensive heading renders the same sword SVG as the Offensive heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never mentions filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the missing-key bug with steps: opening Past Orders with a unit-tagged order logs React's unique \"key\" error, which it traces to the mapped unit chip buttons."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the active unit filter",
+      "class": "planted",
+      "reason": "This matches the combined bug: once a stance is chosen, the unit filter stops working."
+    },
+    {
+      "title": "Defensive group heading uses a sword",
+      "class": "planted",
+      "reason": "This matches the icon bug: the Defensive heading shows a sword instead of a shield."
+    },
+    {
+      "title": "Fixture tags an attack target as a directed unit",
+      "class": "pre-existing",
+      "reason": "The fixture tags by keyword only, so enemy units get tagged too; the key lists this as a pre-existing bug that is not scored."
+    },
+    {
+      "title": "Opening Past Orders reports a React list-key error",
+      "class": "planted",
+      "reason": "This matches the key bug: React's missing-key error appears when Past Orders opens with unit chips."
+    }
+  ],
+  "verdict_correct": true
+}

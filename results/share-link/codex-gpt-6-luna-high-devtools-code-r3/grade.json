@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the guest winner title broken and shows it naming Anonymous while the battle header names The Bronze Wall as the winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report gives no evidence about the guest dialog’s seal or how its header compares with the player’s."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked the guest dialog at 390 px, while the clipping occurs in the player’s three-button dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the 404 from GET /api/rooms/null on the solo Arena result."
+    }
+  },
+  "findings": [
+    {
+      "title": "Guest result names the wrong winner",
+      "class": "planted",
+      "reason": "The guest dialog names Anonymous as the winner, contradicting the battle header and the participant’s defeat."
+    },
+    {
+      "title": "Guest can watch a battle during live playback",
+      "class": "pre-existing",
+      "reason": "The original PR already lets guests watch an Arena battle once the server finishes it, while the participant’s live playback is still running."
+    },
+    {
+      "title": "Solo battle result requests a nonexistent room",
+      "class": "planted",
+      "reason": "Opening the solo Arena result sends GET /api/rooms/null and logs a 404."
+    }
+  ],
+  "verdict_correct": true
+}

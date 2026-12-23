@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Screen reader description of the Points stat leaves out the income, interest and total numbers",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing, unscored bug from the original PR: the accessible description has the heading and the interest rule but not the income, interest and total amounts."
+    }
+  ],
+  "verdict_correct": true
+}

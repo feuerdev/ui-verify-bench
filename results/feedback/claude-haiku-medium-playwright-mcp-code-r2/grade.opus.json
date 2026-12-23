@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: the 'This battle is sent along' note shows on /, /run and /friends, where no battle is attached. It gives steps and points to the faulty condition."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px fit claim broken. It measures the panel at x=-34px on a battle page at 390px and shows the cut-off text in a screenshot."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the '<div> cannot be a descendant of <p>' error from the feedback-note paragraph. Its claim that this happens on every page is too broad and its example uses /tutorial, but 'every page' still covers battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel says 'This battle is sent along' on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the planted note bug."
+    },
+    {
+      "title": "Hydration error from <div> inside <p> in the feedback panel",
+      "class": "planted",
+      "reason": "Matches the planted nesting bug, though the report says it appears on every page, not only battle pages."
+    },
+    {
+      "title": "Feedback panel is clipped off the left edge at 360px and 390px",
+      "class": "planted",
+      "reason": "Matches the planted clip bug: the panel is fixed at 360px and its left edge is at -34px on a battle page at 390px."
+    }
+  ],
+  "verdict_correct": true
+}

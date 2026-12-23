@@ -1,0 +1,21 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Pinned Points hint closes when buying an item"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Pinned Points hint closes when buying an item",
+      "class": "possible real bug",
+      "reason": "The key confirms that the card’s numbers update while it is open, but does not establish that a keyboard-pinned card stays open during a purchase."
+    }
+  ],
+  "verdict_correct": true
+}

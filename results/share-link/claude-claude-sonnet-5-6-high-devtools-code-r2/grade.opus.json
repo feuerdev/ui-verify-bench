@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives steps: a stranger's dialog titled 'Aldric won' when The Red Axes won, reproduced with each side winning."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or emblem, or any difference in the stranger's dialog header; it only says that dialog fits."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390px the players' dialog clips 'Watch again' on the left (left edge at -23px)."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the 'No console errors' claim broken, naming GET /api/rooms/null returning 404 for Arena players and strangers."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "This matches the winner bug: the stranger's dialog shows the opposite name to the header and to the players' result."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "This matches the room404 bug: a console and network 404 on rooms/null."
+    },
+    {
+      "title": "Result dialog buttons cut off at 390px",
+      "class": "planted",
+      "reason": "This matches the overflow bug: 'Watch again' is clipped in the players' dialog at phone width. The forced failed-copy variant comes from the same nowrap cause."
+    },
+    {
+      "title": "Link copied during live playback does not work yet",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing, unscored bug: after 'Skip to result', 'Copy link' says anyone can watch, but strangers get 'This battle does not exist' until live playback ends."
+    }
+  ],
+  "verdict_correct": true
+}

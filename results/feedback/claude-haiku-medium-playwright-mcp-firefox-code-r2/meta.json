@@ -1,0 +1,18 @@
+{
+  "scenario": "feedback",
+  "harness": "claude",
+  "model": "haiku",
+  "effort": "medium",
+  "browser": "playwright-mcp-firefox",
+  "code": true,
+  "rep": 2,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.347 (Claude Code)",
+  "browserTool": "@playwright/mcp@0.0.87 firefox",
+  "commit": "2d00c435988f71bae74224fbfa28d371f61f9553",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/feedback-claude-haiku-medium-playwright-mcp-firefox-code-r2/agent",
+  "codeDir": "~/bench-work/runs/feedback-claude-haiku-medium-playwright-mcp-firefox-code-r2/code",
+  "started": "2026-12-15T14:41:29.056Z"
+}

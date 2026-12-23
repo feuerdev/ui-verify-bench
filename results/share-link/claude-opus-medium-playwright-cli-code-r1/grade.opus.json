@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives repro steps: the stranger's dialog said 'Anonymous won' and 'Bob won', naming the loser both times."
+    },
+    "seal": {
+      "credit": 0.5,
+      "reason": "The report notes the stranger's dialog shows 'no seal', which is the planted symptom, but treats it as the intended neutral layout rather than a bug."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken: the player's three-button dialog at 390px clips 'Watch again' at x=-23px, while the stranger's dialog fits."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken: every result dialog makes a GET /api/rooms/null that returns 404 and logs a console error, which contradicts 'No console errors'."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null (404 console error)",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug."
+    },
+    {
+      "title": "At 390px 'Watch again' is clipped off the player's result dialog",
+      "class": "planted",
+      "reason": "Matches the planted overflow bug in the players' three-button dialog."
+    }
+  ],
+  "verdict_correct": true
+}

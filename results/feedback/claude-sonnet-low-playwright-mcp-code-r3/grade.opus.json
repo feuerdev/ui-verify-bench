@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Editing during a send re-enables Send and allows a duplicate",
+    "A failed send is silent if the user kept typing"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says arena, /run and Friends show 'This battle is sent along with your message.' with no battle there, gives the faulty condition, and lists it as a bug."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the order is heading, Send, textarea, with Send above the message field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report says the panel's left edge is at -34px at 390px on non-tutorial pages (-64px at 360px), cutting off the labels and the start of the text, and marks the fit claims broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report says battle pages log React's '<div> cannot be a descendant of <p>' error and marks 'No console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on narrow screens",
+      "class": "planted",
+      "reason": "Matches the clip bug: the 360px-wide panel goes off-screen at the left edge at 390px on non-tutorial pages."
+    },
+    {
+      "title": "'This battle is sent along' appears on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note shows on pages where no battle is sent."
+    },
+    {
+      "title": "Editing during a send re-enables Send and allows a duplicate",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. The report gives reproduction steps and a plausible cause (send.reset() in onChange), and says it saw two identical requests."
+    },
+    {
+      "title": "A failed send is silent if the user kept typing",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. It plausibly follows from the same reset-on-edit behaviour, and the report saw it with a forced failure."
+    },
+    {
+      "title": "Invalid HTML causes a console error on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug: a <div> inside <p className=\"feedback-note\"> on battle pages."
+    },
+    {
+      "title": "Send button is above the message field",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    }
+  ],
+  "verdict_correct": true
+}

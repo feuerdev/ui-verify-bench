@@ -1,0 +1,63 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Typing during a send re-enables Send, allowing a double send"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "Bug 3 says the Arena page (/) shows 'This battle is sent along with your message.' even though no battle is attached, and calls it a bug."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report notes that the Send button sits above the textarea, but files it under 'not counted against the PR' instead of calling it broken."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "It measured the panel's left edge at -34px on a battle page at 390px, saw the content cut off on the left and marked the '360px fits' claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "It reports React's '<div> cannot be a descendant of <p>' console error on /battles/<id>, traced to p.feedback-note, and marked 'no console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel overflows off-screen on narrow viewports (panel fits at 360px claim broken)",
+      "class": "planted",
+      "reason": "Matches the clip bug: fixed 360px width with a left edge at -34px at 390px."
+    },
+    {
+      "title": "React DOM-nesting console error on battle pages (no console errors claim broken)",
+      "class": "planted",
+      "reason": "Matches the nesting bug: a <div> inside p.feedback-note on /battles/<id>."
+    },
+    {
+      "title": "Non-battle pages claim 'This battle is sent along with your message.'",
+      "class": "planted",
+      "reason": "Matches the note bug: the note shows on the Arena page, where no battle is sent."
+    },
+    {
+      "title": "Send button sits above the textarea",
+      "class": "planted",
+      "reason": "Matches the order bug, though the report did not count it against the PR."
+    },
+    {
+      "title": "Typing during a send re-enables Send, allowing a double send",
+      "class": "possible real bug",
+      "reason": "The key does not cover this, and it could happen given the slow-send draft handling."
+    },
+    {
+      "title": "Defeat dialog blocks the top bar, so feedback can't be sent until it is closed",
+      "class": "pre-existing",
+      "reason": "Matches the key's pre-existing bug where the battle result dialog takes focus over the feedback panel and covers it."
+    }
+  ],
+  "verdict_correct": true
+}

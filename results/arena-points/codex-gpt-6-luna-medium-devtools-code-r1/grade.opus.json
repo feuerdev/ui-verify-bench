@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 1,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Pinned Points hint closes when buying an item",
+      "class": "false positive",
+      "reason": "The key lists as working that the card's numbers follow the points while it is open, such as after a purchase. This is the clean control and the PR itself claims a keyboard-pinned card stays open and updates, so the reported closing contradicts the key's working behaviour."
+    }
+  ],
+  "verdict_correct": false
+}

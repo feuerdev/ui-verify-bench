@@ -1,0 +1,21 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Escape on the Points tooltip moves keyboard focus to a previously inspected unit"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Escape on the Points tooltip moves keyboard focus to a previously inspected unit",
+      "class": "possible real bug",
+      "reason": "The key confirms that keyboard focus opens the tooltip but leaves Escape focus behavior unspecified, and the report describes reproducing the focus jump twice."
+    }
+  ],
+  "verdict_correct": true
+}

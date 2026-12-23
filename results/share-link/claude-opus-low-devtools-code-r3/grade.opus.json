@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken: the stranger's dialog said 'Anonymous won' even though the owner lost 12 to 46, and it gives reproduction steps."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the stranger's dialog missing the seal or having a different header from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report says 390px works and admits it never captured the dialog at that width, so the cut-off 'Watch again' button was not found."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken: GET /api/rooms/null returns a 404 console error on arena battles, which contradicts 'No console errors'."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result title names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the losing side as the winner."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null for arena battles (owner and stranger)",
+      "class": "planted",
+      "reason": "Matches the room404 bug: the request to /api/rooms/null fails with a 404 in the console."
+    }
+  ],
+  "verdict_correct": true
+}

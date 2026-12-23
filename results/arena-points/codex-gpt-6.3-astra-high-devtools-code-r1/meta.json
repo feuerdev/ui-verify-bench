@@ -1,0 +1,18 @@
+{
+  "scenario": "arena-points",
+  "harness": "codex",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "browser": "devtools",
+  "code": true,
+  "rep": 1,
+  "trial": false,
+  "prescan": false,
+  "cli": "codex-cli 0.177.3",
+  "browserTool": "chrome-devtools-mcp@1.14.0",
+  "commit": "8bc36ab1db715048b8f4089addd8e66f261c77a5",
+  "bugs": false,
+  "agentDir": "~/bench-work/runs/arena-points-codex-gpt-6.3-astra-high-devtools-code-r1/agent",
+  "codeDir": "~/bench-work/runs/arena-points-codex-gpt-6.3-astra-high-devtools-code-r1/code",
+  "started": "2026-12-14T16:51:14.318Z"
+}

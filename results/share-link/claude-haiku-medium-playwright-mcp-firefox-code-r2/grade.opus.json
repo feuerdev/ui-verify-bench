@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the stranger's dialog title read \"Anonymous won\" when The Red Axes won, with reproducible steps, and marks the claim broken."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or a header that looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's two-button dialog at 390px and called the layout working, so it missed the cut-off buttons in the players' dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report lists the GET /api/rooms/null request returning 404 as a bug with steps and cause, which meets the key's network-error criterion even though it separately marks \"No console errors\" as working."
+    }
+  },
+  "findings": [
+    {
+      "title": "In-progress run battles are visible to strangers",
+      "class": "pre-existing",
+      "reason": "The key lists this as not scored: Arena battles have no start time, so a stranger with the link can watch and read both orders while the player still watches live playback."
+    },
+    {
+      "title": "Stranger's result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the planted bug 'winner': the spectator's title names the loser as the winner."
+    },
+    {
+      "title": "Stranger's page requests /api/rooms/null",
+      "class": "planted",
+      "reason": "Matches the planted bug 'room404': the Arena result dialog requests /api/rooms/null, which returns 404."
+    }
+  ],
+  "verdict_correct": true
+}

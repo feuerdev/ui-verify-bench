@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report files a reproducible bug that the stranger's dialog reads \"Anonymous won\" when The Bronze Wall (and later The Red Axes) won, and marks the claim broken."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or a header that differs from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "Only the stranger's dialog was checked at 390 px and was called working; the owner's dialog at phone width was marked not checked."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report files a separate bug with steps and cause for GET /api/rooms/null returning 404 on battle pages, which meets the key's network-error criterion even though it marks the \"No console errors\" claim as working."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug; the broken claim about the neutral stranger dialog describes the same issue."
+    },
+    {
+      "title": "Run battles are visible to strangers while the owner's playback is still running",
+      "class": "pre-existing",
+      "reason": "Matches the key's unscored pre-existing bug that Arena battles have no start time and are public once the server finishes them; the broken claim \"Battles still in progress stay private\" is the same issue."
+    },
+    {
+      "title": "Stranger page requests /api/rooms/null for non-room battles",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug, naming both the 404 and the rooms/null request."
+    }
+  ],
+  "verdict_correct": true
+}

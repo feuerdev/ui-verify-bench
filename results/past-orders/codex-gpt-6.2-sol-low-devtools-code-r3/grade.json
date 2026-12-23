@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks unit filtering broken and shows that selecting Archers and Offensive also displays a cavalry-only order."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the icon claim broken and identifies the sword on the Defensive group heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe any filter chips being cut off or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the missing React key as a bug and explains how to reproduce the console error by opening Past Orders after compiling a unit-tagged order."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the active unit filter",
+      "class": "planted",
+      "reason": "Selecting Offensive while Archers remains selected allows a cavalry-only order to appear."
+    },
+    {
+      "title": "Defensive group heading uses a sword",
+      "class": "planted",
+      "reason": "The Defensive heading uses the same sword SVG as the Offensive heading."
+    },
+    {
+      "title": "Fixture tags an attack target as a directed unit",
+      "class": "pre-existing",
+      "reason": "The fixture's keyword-based tagging can include enemy targets, a limitation listed in the key."
+    },
+    {
+      "title": "Opening Past Orders reports a React list-key error",
+      "class": "planted",
+      "reason": "Opening Past Orders with unit chips triggers React's missing-key error because the mapped chip buttons lack keys."
+    }
+  ],
+  "verdict_correct": true
+}

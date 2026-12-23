@@ -1,0 +1,21 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 154,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "toolCalls": 61,
+  "tokens": {
+    "input": 2060757,
+    "cachedInput": 1975419,
+    "output": 12528
+  },
+  "listPriceUsd": 0.6640539000000001,
+  "leaks": [
+    "Bash: {\"command\":\"cd ~/bench-work/runs/past-orders-claude-sonnet-low-devtools-code-r1/code/apps/web/src; cat screens/PlanScreen.tsx | sed -n 150,330p; cat screens/arena/RunStage.tsx | sed "
+  ],
+  "verdict": "request changes"
+}

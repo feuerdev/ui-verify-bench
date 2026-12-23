@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report says the stranger's dialog read \"Anonymous won\" although the player lost and the scoreboard showed The Iron Lances ahead, with reproduction steps and the claim marked broken."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any header difference other than the wrong winner name."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report says it did not check the 390px layout and marks that claim \"not checked\"."
+    },
+    "room404": {
+      "credit": 0,
+      "reason": "The report says there were no console errors and marks the claim working; its untested remark that RoomScore gets the code \"null\" names neither a 404 nor a rooms/null request."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug: the stranger's dialog title names the loser as the winner."
+    },
+    {
+      "title": "Arena battle viewable by strangers while the owner is still watching it",
+      "class": "pre-existing",
+      "reason": "The key lists this as not scored: Arena battles have no start time, so strangers can watch them during the player's live playback. The broken \"in progress stay private\" claim is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

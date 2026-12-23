@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 0,
+      "reason": "The report attributes “Anonymous won” to the battle it played and gives no player result that contradicts the guest title."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing seal or a difference between the guest and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the guest dialog at 390 px, while the clipped button occurs in the player dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the guest replay request to `/api/rooms/null` that returned 404."
+    }
+  },
+  "findings": [
+    {
+      "title": "404 console error while viewing a shared battle",
+      "class": "planted",
+      "reason": "The failed `/api/rooms/null` request is the same issue cited in the broken “No console errors” claim."
+    }
+  ],
+  "verdict_correct": true
+}

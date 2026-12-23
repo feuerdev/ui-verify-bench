@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "Report marks the claim broken: the spectator dialog said \"Cedar won\" while the scoreboard showed \"The Red Axes won\", with reproduction steps."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the stranger's dialog lacking the seal or having a different header."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "Reports the participant's three-button dialog at 390px not wrapping, with \"Watch again\" clipped at the left edge."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "Marks \"No console errors\" broken and names GET /api/rooms/null returning 404 with a console error."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result dialog declares the loser the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "Opening a result requests a room named null",
+      "class": "planted",
+      "reason": "Matches the room404 bug, and is the same issue as the broken \"No console errors\" claim."
+    },
+    {
+      "title": "The participant's result actions are clipped at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug in the players' three-button dialog."
+    },
+    {
+      "title": "The query description does not match HEAD (findBattle checks in application code)",
+      "class": "pre-existing",
+      "reason": "The key lists the mismatch between the PR description and the query/findBattle logic as pre-existing."
+    }
+  ],
+  "verdict_correct": true
+}

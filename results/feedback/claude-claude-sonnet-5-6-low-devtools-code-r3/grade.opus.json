@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the home page shows 'This battle is sent along with your message.' when there is no battle, and calls it a bug."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report says Send is a full-width row between the 'Feedback' label and the textarea, and lists it as a bug."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measured the panel's left edge at -34px at 390px wide on a battle page, says it is cut off, and marks the fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report gives the React '<div> cannot be a descendant of <p>' error on battle pages and marks 'no console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on narrow screens",
+      "class": "planted",
+      "reason": "Matches the clip bug: the left edge is at -34px at 390px on a battle page, and the panel is 360px wide at every width."
+    },
+    {
+      "title": "'This battle is sent along' shows where there is no battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the note shows on the home page, where no battle is sent."
+    },
+    {
+      "title": "React invalid-nesting error on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug: a <div> inside a <p> logs a console error on /battles/<id>."
+    },
+    {
+      "title": "Send button sits above the message box",
+      "class": "planted",
+      "reason": "Matches the order bug: Send sits between the label and the field."
+    }
+  ],
+  "verdict_correct": true
+}

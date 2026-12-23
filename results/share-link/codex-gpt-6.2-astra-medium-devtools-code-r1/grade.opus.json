@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives steps to reproduce: the spectator dialog said \"Birch won\" when Alder won 1–0, and \"Anonymous won\" when The Iron Lances won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the spectator dialog is missing the seal or emblem, or that its header looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: on the player's three-button dialog at 390px, \"Watch again\" starts off-screen at x=−42px, and it gives steps to reproduce."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names GET /api/rooms/null returning 404 with a console error."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result announces the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug: the stranger's dialog names the loser."
+    },
+    {
+      "title": "Finished results request a room named null",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug: the /api/rooms/null 404 shows up as a console error."
+    },
+    {
+      "title": "The player's result dialog clips \"Watch again\" at 390px",
+      "class": "planted",
+      "reason": "Matches the planted overflow bug: the players' three-button dialog cuts off \"Watch again\" at phone width."
+    }
+  ],
+  "verdict_correct": true
+}

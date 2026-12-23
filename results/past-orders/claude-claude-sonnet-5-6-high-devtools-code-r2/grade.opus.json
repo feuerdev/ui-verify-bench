@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report gives repro steps showing that Cavalry plus Defensive lists defensive orders from other units, and it marks the filter claims broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword while the row and chip icons are right, and it marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 390 px and 320 px chips, including General, are clipped and can't be scrolled to, and it marks the unit chips claim broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report names React's missing unique \"key\" prop console error that appears when Past orders opens with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the selected unit filter",
+      "class": "planted",
+      "reason": "This matches the combined bug: picking a stance stops the unit filter from working."
+    },
+    {
+      "title": "Unit and stance chips are clipped and unreachable on phones",
+      "class": "planted",
+      "reason": "This matches the chips bug: below 600 px the chips don't wrap or scroll, so General and others are cut off."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "This matches the icon bug: the Defensive heading shows a sword instead of a shield."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "This matches the key bug: the console shows React's missing key error."
+    }
+  ],
+  "verdict_correct": true
+}

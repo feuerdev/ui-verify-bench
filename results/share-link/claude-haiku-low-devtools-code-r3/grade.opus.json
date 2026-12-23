@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken: the stranger's dialog reads \"Anonymous won\" while the field header says The Siege Guild won, and it gives steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions that the stranger's dialog is missing its seal or that its header differs from the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's dialog at 390px and says it did not check A's dialog at that width, so it missed the cut-off \"Watch again\" button."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken: GET /api/rooms/null returns 404 with a console error on both the player's and the stranger's pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the losing side as the winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug; the broken claim \"Stranger dialog says the winner's name\" is the same issue."
+    },
+    {
+      "title": "Finished non-room battles request /api/rooms/null and log a 404",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug; the broken \"No console errors\" claim is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

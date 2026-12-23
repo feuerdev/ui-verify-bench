@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Focused Points hint omits amounts from its accessible description",
+      "class": "pre-existing",
+      "reason": "The key lists this as pre-existing and unscored: the Points button's accessible description has the heading and interest rule but not the income, interest and total amounts. The report's 'broken' mark on the first claim is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

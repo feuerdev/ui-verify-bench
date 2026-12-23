@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicate submission"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken: Arena and Friends show \"This battle is sent along with your message.\" even though the Friends request had no battleId."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the 'fits at 360px' claim broken and measures the battle panel's left edge 34px off-screen at 390px width."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls 'no console errors' broken because a battle page logs React's error that a div cannot be a descendant of a p, traced to FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This matches the clip bug: the 360px panel overflows the left edge at phone widths, 34px on the battle page at 390px."
+    },
+    {
+      "title": "Arena and Friends feedback promises a battle attachment",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on pages that are not battle pages."
+    },
+    {
+      "title": "Rendering a battle logs an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: a battle page logs a console error about a div inside a p."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicate submission",
+      "class": "possible real bug",
+      "reason": "The key does not cover it, and it plausibly happens: the report saw two identical POSTs after reopening the panel during a pending send."
+    }
+  ],
+  "verdict_correct": true
+}

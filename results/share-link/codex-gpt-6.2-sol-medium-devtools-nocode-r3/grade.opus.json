@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "Report marks it broken with repro steps: the guest dialog names Blue Shields as winner although Red Axes won 1–0."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or a different header, in the spectator dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "At 390 px the report only checked the spectator dialog and said it fit; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "Report marks the no-console-errors claim broken and names the /api/rooms/null 404 in Network and Console."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator replay names the losing side as winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: a stranger's dialog names the loser as winner."
+    },
+    {
+      "title": "Battle result requests a room with code null",
+      "class": "planted",
+      "reason": "Matches the room404 bug: the request to /api/rooms/null fails with a 404 and logs a console error."
+    }
+  ],
+  "verdict_correct": true
+}

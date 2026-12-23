@@ -1,0 +1,912 @@
+diff --git a/apps/server/src/app.test.ts b/apps/server/src/app.test.ts
+index ed38b48..89ed458 100644
+--- a/apps/server/src/app.test.ts
++++ b/apps/server/src/app.test.ts
+@@ -226,7 +226,11 @@ describe("NPC boundary", () => {
+ 
+ describe("tutorial orders", () => {
+   test("compile against the training armies and record how the battle ended", async () => {
+-    let reply: string | null = JSON.stringify({ ...TUTORIAL_PLANS.coordinated.plan, notes: [] });
++    let reply: string | null = JSON.stringify({
++      ...TUTORIAL_PLANS.coordinated.plan,
++      notes: [],
++      orders: [],
++    });
+     const adapter: ModelAdapter = {
+       async complete() {
+         if (reply === null) throw new Error("provider down");
+diff --git a/apps/server/src/battles.test.ts b/apps/server/src/battles.test.ts
+index dbad7af..2924237 100644
+--- a/apps/server/src/battles.test.ts
++++ b/apps/server/src/battles.test.ts
+@@ -9,7 +9,9 @@ async function roomBattle() {
+       async complete(request) {
+         const reply = await fixture.complete(request);
+         const alice = request.messages[0].content.includes("Alice");
+-        const plan = alice ? JSON.parse(reply.text) : { programs: [], assignments: [] };
++        const plan = alice
++          ? JSON.parse(reply.text)
++          : { programs: [], assignments: [], orders: [] };
+         return {
+           ...reply,
+           text: JSON.stringify({
+diff --git a/apps/server/src/cli/try-compile.ts b/apps/server/src/cli/try-compile.ts
+index 7841789..d2aeb69 100644
+--- a/apps/server/src/cli/try-compile.ts
++++ b/apps/server/src/cli/try-compile.ts
+@@ -57,3 +57,4 @@ for (const program of compiled.plan.programs) {
+   }
+ }
+ console.log("notes:", JSON.stringify(compiled.notes, null, 1));
++console.log("orders:", JSON.stringify(compiled.orders ?? [], null, 1));
+diff --git a/apps/server/src/compiler/compile.test.ts b/apps/server/src/compiler/compile.test.ts
+index e26e0a9..13327d6 100644
+--- a/apps/server/src/compiler/compile.test.ts
++++ b/apps/server/src/compiler/compile.test.ts
+@@ -32,6 +32,10 @@ const plan: Plan = {
+   notes: [
+     { kind: "skipped", instruction: "Dragons breathe fire", message: "There are no dragons." },
+   ],
++  orders: [
++    { text: "Archers kite.", units: ["archers"], stance: "defensive" },
++    { text: "Cavalry flanks their archers.", units: ["cavalry"], stance: "offensive" },
++  ],
+ };
+ 
+ const valid = (extra: { costUsd?: number; delayMs?: number } = {}): ScriptedReply => ({
+@@ -65,6 +69,7 @@ describe("defaults, specificity and notes come from the supplied artifact", () =
+ 
+     expect(adapter.requests).toHaveLength(1);
+     expect(compiled.notes).toEqual(plan.notes);
++    expect(compiled.orders).toEqual(plan.orders);
+     expect(compiled.baselineOnly).toBe(false);
+     expect(compiled.plan.programs.map((program) => program.name)).toEqual([
+       "kite",
+@@ -103,6 +108,7 @@ describe("defaults, specificity and notes come from the supplied artifact", () =
+           message: "Weather is not part of the game.",
+         },
+       ],
++      orders: [],
+     };
+     const { run } = setup([{ kind: "text", text: JSON.stringify(nothing) }]);
+     const outcome = await run();
+diff --git a/apps/server/src/compiler/compile.ts b/apps/server/src/compiler/compile.ts
+index c86201a..2c40bd9 100644
+--- a/apps/server/src/compiler/compile.ts
++++ b/apps/server/src/compiler/compile.ts
+@@ -2,6 +2,8 @@ import {
+   finalizePlan,
+   parsePlan,
+   planJsonSchema,
++  UNIT_TYPES,
++  type CompiledOrder,
+   type ExecutablePlan,
+   type Plan,
+   type Rules,
+@@ -19,6 +21,7 @@ export type CompiledPlan = {
+   signature: string;
+   plan: ExecutablePlan;
+   notes: PlanNote[];
++  orders?: CompiledOrder[];
+   baselineOnly: boolean;
+ };
+ 
+@@ -93,6 +96,22 @@ export function interpretModelOutput(
+   return acceptPlan(parsed, input);
+ }
+ 
++function normalizeOrders(orders: readonly CompiledOrder[]): CompiledOrder[] {
++  const seen = new Set<string>();
++  const kept: CompiledOrder[] = [];
++  for (const order of orders) {
++    const text = order.text.trim();
++    if (text === "" || seen.has(text)) continue;
++    seen.add(text);
++    kept.push({
++      text,
++      units: UNIT_TYPES.filter((type) => order.units.includes(type)),
++      stance: order.stance,
++    });
++  }
++  return kept;
++}
++
+ function acceptPlan(
+   candidate: unknown,
+   input: CompileInput,
+@@ -108,13 +127,14 @@ function acceptPlan(
+       signature: compileSignature(input.instructions),
+       plan: finalized.plan,
+       notes: checked.plan.notes,
++      orders: normalizeOrders(checked.plan.orders),
+       baselineOnly: finalized.baselineOnly,
+     },
+   };
+ }
+ 
+ function baselinePlan(input: CompileInput): CompiledPlan {
+-  const result = acceptPlan({ programs: [], assignments: [], notes: [] }, input);
++  const result = acceptPlan({ programs: [], assignments: [], notes: [], orders: [] }, input);
+   if (!result.ok) throw new Error(result.errors.join("\n"));
+   return result.compiled;
+ }
+diff --git a/apps/server/src/compiler/context.ts b/apps/server/src/compiler/context.ts
+index 0c35dc7..6d0e15f 100644
+--- a/apps/server/src/compiler/context.ts
++++ b/apps/server/src/compiler/context.ts
+@@ -10,7 +10,7 @@ import {
+   type UnitType,
+ } from "@autobattler/engine";
+ 
+-export const COMPILER_VERSION = "13";
++export const COMPILER_VERSION = "14";
+ 
+ export type CompileContext = {
+   instructions: string;
+diff --git a/apps/server/src/compiler/fixture.ts b/apps/server/src/compiler/fixture.ts
+index 71a50e5..80c2186 100644
+--- a/apps/server/src/compiler/fixture.ts
++++ b/apps/server/src/compiler/fixture.ts
+@@ -1,14 +1,61 @@
+-import { FLANK_PROGRAM, KITE_PROGRAM, type Plan } from "@autobattler/engine";
++import {
++  FLANK_PROGRAM,
++  KITE_PROGRAM,
++  UNIT_TYPES,
++  type CompiledOrder,
++  type OrderStance,
++  type Plan,
++  type UnitType,
++} from "@autobattler/engine";
+ import type { ModelAdapter } from "./adapter.ts";
+ 
++const INSTRUCTIONS_HEADER = "Instructions from the player:\n";
++
++const UNIT_PATTERNS: readonly [UnitType, RegExp][] = [
++  ["shield", /\bshields?\b/i],
++  ["spearmen", /\bspear(?:men|man|s)?\b/i],
++  ["shock", /\bshock\b/i],
++  ["cavalry", /\bcavalry\b/i],
++  ["archers", /\barchers?\b/i],
++  ["catapult", /\bcatapults?\b/i],
++];
++
++const DEFENSIVE_PATTERN = /\b(hold|guard|brace|defend|protect|retreat|kite|stay|back|wait)\b/i;
++const OFFENSIVE_PATTERN = /\b(attack|charge|flank|advance|push|rush|shoot|bombard|focus)\b/i;
++
+ function rosterIds(userMessage: string): string[] {
+   return [...userMessage.matchAll(/"id":"([a-z]+-[0-9]+)"/g)].map((match) => match[1]);
+ }
+ 
++function classifyOrder(line: string): CompiledOrder {
++  const lead = line.split(/\b(?:behind|against|enemy|their|at)\b/i)[0] ?? line;
++  const units = /\b(everyone|all squads|all units)\b/i.test(lead)
++    ? []
++    : UNIT_TYPES.filter((type) => UNIT_PATTERNS.find(([unit]) => unit === type)?.[1].test(lead));
++  const defensive = DEFENSIVE_PATTERN.test(line);
++  const offensive = OFFENSIVE_PATTERN.test(line);
++  const stance: OrderStance | null =
++    defensive && !offensive ? "defensive" : offensive ? "offensive" : null;
++  return { text: line.slice(0, 300), units, stance };
++}
++
++function fixtureOrders(userMessage: string): CompiledOrder[] {
++  const start = userMessage.indexOf(INSTRUCTIONS_HEADER);
++  if (start === -1) return [];
++  const raw = userMessage.slice(start + INSTRUCTIONS_HEADER.length);
++  return raw
++    .split("\n")
++    .map((line) => line.trim())
++    .filter((line) => line !== "" && !/\bweather\b/i.test(line))
++    .slice(0, 20)
++    .map(classifyOrder);
++}
++
+ export function createFixtureAdapter(): ModelAdapter {
+   return {
+     async complete(request) {
+-      const ids = rosterIds(request.messages[0]?.content ?? "");
++      const content = request.messages[0]?.content ?? "";
++      const ids = rosterIds(content);
+       const assign = (prefix: string, program: string) =>
+         ids.filter((id) => id.startsWith(`${prefix}-`)).map((squad) => ({ squad, program }));
+       const assignments = [...assign("archers", "kite"), ...assign("cavalry", "flank")];
+@@ -23,6 +70,7 @@ export function createFixtureAdapter(): ModelAdapter {
+             message: "Weather is not part of the game.",
+           },
+         ],
++        orders: fixtureOrders(content),
+       };
+       return {
+         text: JSON.stringify(plan),
+diff --git a/apps/server/src/compiler/prompt.ts b/apps/server/src/compiler/prompt.ts
+index af1dd2c..9293ec8 100644
+--- a/apps/server/src/compiler/prompt.ts
++++ b/apps/server/src/compiler/prompt.ts
+@@ -25,7 +25,8 @@ const LANGUAGE_REFERENCE = `
+     }
+   ],
+   "assignments": [{ "squad": "spearmen-1", "program": "lowercase-name" }],
+-  "notes": [{ "kind": "skipped", "instruction": "the player's words", "message": "what Pip tells the player" }]
++  "notes": [{ "kind": "skipped", "instruction": "the player's words", "message": "what Pip tells the player" }],
++  "orders": [{ "text": "the player's order", "units": ["spearmen"], "stance": "defensive" }]
+ }
+ Names are lowercase letters, digits and hyphens. Memory types: "number", "bool", "point", "squad".
+ 
+@@ -74,6 +75,7 @@ Unit types: "shield", "spearmen", "shock", "cavalry", "archers", "catapult".
+ 13. To flank or go around an enemy, first move to a point beside or behind it with "offset" or "relative", then attack it from there.
+ 14. Memory starts empty. Every declared memory slot needs a "set" before it is read. To refer to one of the player's squads directly, write its id such as "archers-1" without memory.
+ 15. A squad in memory can fall. A state that attacks or moves to a squad in memory must handle it being gone: do what the player says happens next, or, if they don't say, "set" it again with the same query once {"exists"} finds it gone.
++16. In "orders", list each distinct order you compiled from the player's instructions (omit any instruction you skipped in "notes"). Keep the player's own wording in "text", splitting multi-order paragraphs into reusable single orders. In "units", list only the allied unit types this order directs — never enemy targets or allies only referenced for position; use [] for army-wide orders such as "everyone" or "all squads". Set "stance" to "offensive" for attacking, charging, advancing, flanking or bombarding orders, "defensive" for holding, guarding, bracing, retreating or kiting orders, or null if neither fits.
+ 
+ # Example
+ Instructions: "Archers keep their distance and shoot. Cavalry waits 10 seconds, then charges enemy archers if there are any, otherwise the nearest enemy."
+@@ -125,7 +127,19 @@ Instructions: "Archers keep their distance and shoot. Cavalry waits 10 seconds,
+     { "squad": "archers-1", "program": "skirmish" },
+     { "squad": "cavalry-1", "program": "delayed-charge" }
+   ],
+-  "notes": []
++  "notes": [],
++  "orders": [
++    {
++      "text": "Archers keep their distance and shoot.",
++      "units": ["archers"],
++      "stance": "defensive"
++    },
++    {
++      "text": "Cavalry waits 10 seconds, then charges enemy archers if there are any, otherwise the nearest enemy.",
++      "units": ["cavalry"],
++      "stance": "offensive"
++    }
++  ]
+ }
+ `.trim();
+ 
+diff --git a/apps/web/src/components/icons.tsx b/apps/web/src/components/icons.tsx
+index 296dc98..fcf03df 100644
+--- a/apps/web/src/components/icons.tsx
++++ b/apps/web/src/components/icons.tsx
+@@ -114,6 +114,22 @@ const ICONS = {
+     </>
+   ),
+   feedback: <path d="M2.5 3.5h11v7.5H7L4 13.5V11H2.5Z" fill="none" strokeLinejoin="round" />,
++  sword: (
++    <>
++      <path d="M13.5 2.5 6.5 9.5" strokeWidth="2.1" />
++      <path d="M4 7 9 12" strokeWidth="1.7" />
++      <path d="M6.5 9.5 3 13" strokeWidth="1.6" />
++      <circle cx="2.7" cy="13.3" r="1.1" fill="currentColor" stroke="none" />
++    </>
++  ),
++  shield: (
++    <path
++      d="M8 2.2 13 4v3.8c0 3.1-2.1 5.1-5 6-2.9-.9-5-2.9-5-6V4Z"
++      fill="currentColor"
++      fillOpacity="0.16"
++      strokeWidth="1.4"
++    />
++  ),
+   settings: (
+     <>
+       <circle cx="8" cy="8" r="2.2" fill="none" />
+diff --git a/apps/web/src/components/plan.tsx b/apps/web/src/components/plan.tsx
+index ed012ea..56382d4 100644
+--- a/apps/web/src/components/plan.tsx
++++ b/apps/web/src/components/plan.tsx
+@@ -1,11 +1,27 @@
+-import { TACTICS_LIMIT } from "@autobattler/engine";
++import {
++  TACTICS_LIMIT,
++  UNIT_TYPES,
++  type CompiledOrder,
++  type OrderStance,
++  type Rules,
++  type UnitType,
++} from "@autobattler/engine";
+ import { useMutation } from "@tanstack/react-query";
+ import { Link } from "@tanstack/react-router";
+ import { useEffect, useReducer, useState, type ReactNode } from "react";
+ import { fitsOrder, openOrders, orderLines, withOrder } from "../openOrders.ts";
+-import { forgetOrder, readPastOrders, rememberOrders } from "../pastOrders.ts";
++import { forgetOrder, readPastOrders, rememberOrders, type PastOrder } from "../pastOrders.ts";
++import { Icon, type IconName } from "./icons.tsx";
+ import { PipPortrait } from "./Speakers.tsx";
+-import { Button, ErrorNote, OrderPaper, SaveState, SealButton, type SaveStatus } from "./ui.tsx";
++import {
++  Button,
++  ErrorNote,
++  OrderPaper,
++  SaveState,
++  SealButton,
++  Token,
++  type SaveStatus,
++} from "./ui.tsx";
+ import type { useFieldHints } from "./useHints.ts";
+ 
+ const COUNTER_FROM = TACTICS_LIMIT - 100;
+@@ -36,7 +52,7 @@ export type EditedPlan = {
+   instructions: string;
+   canFight: boolean;
+   compileProgress: string | null;
+-  prepare: () => Promise<unknown>;
++  prepare: () => Promise<{ orders?: readonly CompiledOrder[] } | null>;
+ };
+ 
+ export function SectionTabs<T extends string>({
+@@ -68,12 +84,34 @@ export function SectionTabs<T extends string>({
+   );
+ }
+ 
++type UnitFilter = "all" | "general" | UnitType;
++type StanceFilter = "all" | OrderStance;
++
++type OrderGroup = {
++  id: "offensive" | "defensive" | "other";
++  label: string;
++  icon: IconName | null;
++  items: PastOrder[];
++};
++
++function groupByStance(orders: PastOrder[]): OrderGroup[] {
++  const offensive = orders.filter((order) => order.stance === "offensive");
++  const defensive = orders.filter((order) => order.stance === "defensive");
++  const other = orders.filter((order) => order.stance === null);
++  return [
++    { id: "offensive", label: "Offensive", icon: "sword", items: offensive },
++    { id: "defensive", label: "Defensive", icon: "shield", items: defensive },
++    { id: "other", label: "Other", icon: null, items: other },
++  ].filter((group) => group.items.length > 0);
++}
++
+ export function TacticsField({
+   value,
+   onChange,
+   locked,
+   status,
+   onRetry,
++  rules,
+   children,
+ }: {
+   value: string;
+@@ -81,13 +119,98 @@ export function TacticsField({
+   locked: boolean;
+   status: SaveStatus;
+   onRetry: () => void;
++  rules: Rules;
+   children?: ReactNode;
+ }) {
+   const [pastOpen, setPastOpen] = useState(false);
++  const [unitFilter, setUnitFilter] = useState<UnitFilter>("all");
++  const [stanceFilter, setStanceFilter] = useState<StanceFilter>("all");
+   const [, reread] = useReducer((reads: number) => reads + 1, 0);
+   const past = locked ? [] : readPastOrders();
+   const given = orderLines(value);
+   const left = TACTICS_LIMIT - value.length;
++
++  const presentUnits = UNIT_TYPES.filter((type) =>
++    past.some((order) => order.units.includes(type)),
++  );
++  const hasGeneral = past.some((order) => order.units.length === 0);
++  const hasOffensive = past.some((order) => order.stance === "offensive");
++  const hasDefensive = past.some((order) => order.stance === "defensive");
++  const hasStances = hasOffensive || hasDefensive;
++
++  const activeUnit: UnitFilter =
++    unitFilter === "all" ||
++    (unitFilter === "general" && hasGeneral) ||
++    (unitFilter !== "general" && presentUnits.includes(unitFilter))
++      ? unitFilter
++      : "all";
++  const activeStance: StanceFilter =
++    stanceFilter === "all" ||
++    (stanceFilter === "offensive" && hasOffensive) ||
++    (stanceFilter === "defensive" && hasDefensive)
++      ? stanceFilter
++      : "all";
++
++  const visible = past.filter((order) => {
++    const unitMatch =
++      activeUnit === "all" ||
++      (activeUnit === "general" ? order.units.length === 0 : order.units.includes(activeUnit));
++    const stanceMatch = activeStance === "all" || order.stance === activeStance;
++    return unitMatch && stanceMatch;
++  });
++
++  const grouped = activeStance === "all" && visible.some((order) => order.stance !== null);
++  const groups = grouped ? groupByStance(visible) : [];
++
++  const renderOrder = (order: PastOrder) => (
++    <div key={order.text} className="past-order">
++      <span className="past-order-icons">
++        {order.units.length > 0 ? (
++          order.units.map((unit) => (
++            <span key={unit} className="past-order-unit" title={rules.units[unit].label}>
++              <Token side={0} unit={unit} zoom={1} />
++              <span className="sr-only">{rules.units[unit].label}</span>
++            </span>
++          ))
++        ) : (
++          <span className="past-order-unit general" title="All units">
++            <Icon name="soldiers" size={14} />
++            <span className="sr-only">All units</span>
++          </span>
++        )}
++        {order.stance && (
++          <span
++            className={`past-order-stance ${order.stance}`}
++            title={order.stance === "offensive" ? "Offensive" : "Defensive"}
++          >
++            <Icon name={order.stance === "offensive" ? "sword" : "shield"} size={14} />
++            <span className="sr-only">
++              {order.stance === "offensive" ? "Offensive" : "Defensive"}
++            </span>
++          </span>
++        )}
++      </span>
++      <span className="past-orders-text">{order.text}</span>
++      <Button
++        className="px-3"
++        disabled={given.includes(order.text) || !fitsOrder(value, order.text)}
++        onClick={() => onChange(withOrder(value, order.text))}
++      >
++        {given.includes(order.text) ? "Added" : "Add to orders"}
++      </Button>
++      <Button
++        className="px-2"
++        aria-label={`Forget ${order.text}`}
++        onClick={() => {
++          forgetOrder(order.text);
++          reread();
++        }}
++      >
++        ×
++      </Button>
++    </div>
++  );
++
+   useEffect(
+     () => (locked ? undefined : openOrders({ value, onChange })),
+     [locked, value, onChange],
+@@ -114,28 +237,102 @@ export function TacticsField({
+       {children}
+       {pastOpen && past.length > 0 && (
+         <div id={PAST_ORDERS} className="past-orders" role="group" aria-label="Past orders">
+-          {past.map((text) => (
+-            <div key={text} className="past-order">
+-              <span className="past-orders-text">{text}</span>
+-              <Button
+-                className="px-3"
+-                disabled={given.includes(text) || !fitsOrder(value, text)}
+-                onClick={() => onChange(withOrder(value, text))}
+-              >
+-                {given.includes(text) ? "Added" : "Add to orders"}
+-              </Button>
+-              <Button
+-                className="px-2"
+-                aria-label={`Forget ${text}`}
+-                onClick={() => {
+-                  forgetOrder(text);
+-                  reread();
+-                }}
+-              >
+-                ×
+-              </Button>
++          {(presentUnits.length > 0 || hasStances) && (
++            <div className="past-orders-controls">
++              {presentUnits.length > 0 && (
++                <div
++                  className="past-orders-filters"
++                  role="group"
++                  aria-label="Filter past orders by unit"
++                >
++                  <button
++                    type="button"
++                    className="chip"
++                    aria-pressed={activeUnit === "all"}
++                    onClick={() => setUnitFilter("all")}
++                  >
++                    All
++                  </button>
++                  {presentUnits.map((type) => (
++                    <button
++                      key={type}
++                      type="button"
++                      className="chip"
++                      aria-pressed={activeUnit === type}
++                      onClick={() => setUnitFilter(type)}
++                    >
++                      <Token side={0} unit={type} zoom={1} />
++                      {rules.units[type].label}
++                    </button>
++                  ))}
++                  {hasGeneral && (
++                    <button
++                      type="button"
++                      className="chip"
++                      aria-pressed={activeUnit === "general"}
++                      onClick={() => setUnitFilter("general")}
++                    >
++                      <Icon name="soldiers" size={14} />
++                      General
++                    </button>
++                  )}
++                </div>
++              )}
++              {hasStances && (
++                <div
++                  className="past-orders-filters"
++                  role="group"
++                  aria-label="Filter past orders by stance"
++                >
++                  <button
++                    type="button"
++                    className="chip"
++                    aria-pressed={activeStance === "all"}
++                    onClick={() => setStanceFilter("all")}
++                  >
++                    All stances
++                  </button>
++                  {hasOffensive && (
++                    <button
++                      type="button"
++                      className="chip"
++                      aria-pressed={activeStance === "offensive"}
++                      onClick={() => setStanceFilter("offensive")}
++                    >
++                      <Icon name="sword" size={14} />
++                      Offensive
++                    </button>
++                  )}
++                  {hasDefensive && (
++                    <button
++                      type="button"
++                      className="chip"
++                      aria-pressed={activeStance === "defensive"}
++                      onClick={() => setStanceFilter("defensive")}
++                    >
++                      <Icon name="shield" size={14} />
++                      Defensive
++                    </button>
++                  )}
++                </div>
++              )}
+             </div>
+-          ))}
++          )}
++          {visible.length === 0 ? (
++            <p className="detail past-orders-empty">No past orders match this filter.</p>
++          ) : grouped ? (
++            groups.map((group) => (
++              <div key={group.id} className="past-orders-group">
++                <h3 className={`past-orders-group-title ${group.id}`}>
++                  {group.icon && <Icon name={group.icon} size={14} />}
++                  {group.label}
++                </h3>
++                {group.items.map(renderOrder)}
++              </div>
++            ))
++          ) : (
++            visible.map(renderOrder)
++          )}
+         </div>
+       )}
+       <div className="order-wrap">
+@@ -245,9 +442,9 @@ export function FightAction({
+ }) {
+   const fight = useMutation({
+     mutationFn: async () => {
+-      await plan.prepare();
++      const compiled = await plan.prepare();
++      rememberOrders(plan.instructions, compiled?.orders);
+       await onFight();
+-      rememberOrders(plan.instructions);
+     },
+   });
+   const ready = plan.canFight && !fight.isPending;
+diff --git a/apps/web/src/pastOrders.ts b/apps/web/src/pastOrders.ts
+index 624de1b..1eeded1 100644
+--- a/apps/web/src/pastOrders.ts
++++ b/apps/web/src/pastOrders.ts
+@@ -1,30 +1,74 @@
++import {
++  ORDER_STANCES,
++  UNIT_TYPES,
++  type CompiledOrder,
++  type OrderStance,
++  type UnitType,
++} from "@autobattler/engine";
+ import { orderLines } from "./openOrders.ts";
+ 
+ const KEY = "two-generals-past-orders";
+ const KEPT = 50;
+ 
+-export function readPastOrders(): string[] {
++export type PastOrder = {
++  text: string;
++  units: UnitType[];
++  stance: OrderStance | null;
++};
++
++function canonicalUnits(units: unknown): UnitType[] {
++  if (!Array.isArray(units)) return [];
++  return UNIT_TYPES.filter((type) => units.includes(type));
++}
++
++function validStance(stance: unknown): OrderStance | null {
++  return typeof stance === "string" && ORDER_STANCES.includes(stance as OrderStance)
++    ? (stance as OrderStance)
++    : null;
++}
++
++function normalizeEntry(entry: unknown): PastOrder | null {
++  if (typeof entry !== "object" || entry === null || !("text" in entry)) return null;
++  const { text, units, stance } = entry as { text?: unknown; units?: unknown; stance?: unknown };
++  if (typeof text !== "string") return null;
++  const trimmed = text.trim();
++  if (trimmed === "") return null;
++  return { text: trimmed, units: canonicalUnits(units), stance: validStance(stance) };
++}
++
++export function readPastOrders(): PastOrder[] {
+   try {
+-    const past = JSON.parse(localStorage.getItem(KEY) ?? "[]") as { text: string }[];
+-    return past.map((entry) => entry.text);
++    const raw = JSON.parse(localStorage.getItem(KEY) ?? "[]") as unknown;
++    if (!Array.isArray(raw)) return [];
++    return raw.map(normalizeEntry).filter((entry): entry is PastOrder => entry !== null);
+   } catch {
+     return [];
+   }
+ }
+ 
+-function keep(past: string[]): void {
++function keep(past: PastOrder[]): void {
+   try {
+-    localStorage.setItem(KEY, JSON.stringify(past.slice(0, KEPT).map((text) => ({ text }))));
++    localStorage.setItem(KEY, JSON.stringify(past.slice(0, KEPT)));
+   } catch {
+     return;
+   }
+ }
+ 
+-export function rememberOrders(orders: string): void {
+-  const lines = orderLines(orders);
+-  keep([...new Set([...lines, ...readPastOrders()])]);
++export function rememberOrders(orders: string, compiled?: readonly CompiledOrder[]): void {
++  const incoming: PastOrder[] =
++    compiled !== undefined
++      ? compiled.map(normalizeEntry).filter((entry): entry is PastOrder => entry !== null)
++      : orderLines(orders).map((text) => ({ text, units: [], stance: null }));
++  const seen = new Set<string>();
++  const merged: PastOrder[] = [];
++  for (const entry of [...incoming, ...readPastOrders()]) {
++    if (seen.has(entry.text)) continue;
++    seen.add(entry.text);
++    merged.push(entry);
++  }
++  keep(merged);
+ }
+ 
+ export function forgetOrder(text: string): void {
+-  keep(readPastOrders().filter((past) => past !== text));
++  keep(readPastOrders().filter((past) => past.text !== text));
+ }
+diff --git a/apps/web/src/screens/PlanScreen.tsx b/apps/web/src/screens/PlanScreen.tsx
+index bb41a7d..174eeb3 100644
+--- a/apps/web/src/screens/PlanScreen.tsx
++++ b/apps/web/src/screens/PlanScreen.tsx
+@@ -400,6 +400,7 @@ function PlanEditor({
+                 locked={textLocked}
+                 status={saveStatus}
+                 onRetry={() => void save(latest.current, true).catch(() => {})}
++                rules={rules}
+               />
+             </Sheet>
+           </div>
+@@ -410,7 +411,7 @@ function PlanEditor({
+               instructions: draft.instructions,
+               canFight,
+               compileProgress: compiling ? pipLine : null,
+-              prepare: () => prepare.mutateAsync(),
++              prepare: async () => (await prepare.mutateAsync()).compiled,
+             },
+             {
+               botCheck: <div ref={botCheck} className="empty:hidden" />,
+diff --git a/apps/web/src/screens/arena/RunStage.tsx b/apps/web/src/screens/arena/RunStage.tsx
+index 7b69aa1..f07f490 100644
+--- a/apps/web/src/screens/arena/RunStage.tsx
++++ b/apps/web/src/screens/arena/RunStage.tsx
+@@ -181,14 +181,17 @@ export function RunStage({
+             compileProgress: compiling ? pipLine : null,
+             prepare: async () => {
+               await saveTactics();
+-              if (!queryClient.getQueryData<Arena>(["arena"])?.run?.stale) return;
++              const current = queryClient.getQueryData<Arena>(["arena"])?.run ?? run;
++              if (!current.stale) return current.compiled;
+               setCompiling(true);
+               try {
+                 const token =
+                   botCheckSiteKey === null || botCheck.current === null
+                     ? null
+                     : await passBotCheck(botCheck.current, botCheckSiteKey);
+-                keep(await api.compileRun(token));
++                const updated = await api.compileRun(token);
++                keep(updated);
++                return updated.compiled;
+               } finally {
+                 setCompiling(false);
+               }
+@@ -247,6 +250,7 @@ export function RunStage({
+                 locked={pending || compiling}
+                 status={saveStatus}
+                 onRetry={() => void saveTactics().catch(() => {})}
++                rules={rules}
+               >
+                 <Tip id="tactics" group={ARENA_TIPS}>
+                   Write your orders here, in your own words, like in the tutorial. Point at squads
+diff --git a/apps/web/src/styles/controls.css b/apps/web/src/styles/controls.css
+index d4cdbb2..de6fbc1 100644
+--- a/apps/web/src/styles/controls.css
++++ b/apps/web/src/styles/controls.css
+@@ -659,8 +659,56 @@
+ 
+   .past-orders {
+     display: grid;
+-    gap: 8px;
++    gap: 10px;
+     margin: 10px 0;
++    padding: 10px;
++    background: rgb(255 250 235 / 0.35);
++    border: 1px solid rgb(74 52 35 / 0.3);
++  }
++
++  .past-orders-controls {
++    display: grid;
++    gap: 6px;
++    padding-bottom: 8px;
++    border-bottom: 1px dashed rgb(74 52 35 / 0.3);
++  }
++
++  .past-orders-filters {
++    display: flex;
++    flex-wrap: wrap;
++    gap: 6px;
++  }
++
++  .past-orders-filters .chip {
++    min-height: 28px;
++    padding: 1px 8px;
++    font-size: 14px;
++    gap: 5px;
++  }
++
++  .past-orders-group {
++    display: grid;
++    gap: 6px;
++  }
++
++  .past-orders-group-title {
++    display: inline-flex;
++    align-items: center;
++    gap: 5px;
++    margin: 2px 0 0;
++    font-size: 13px;
++    font-weight: 700;
++    letter-spacing: 0.06em;
++    text-transform: uppercase;
++    color: var(--color-ink-soft);
++  }
++
++  .past-orders-group-title.offensive {
++    color: var(--color-rubric);
++  }
++
++  .past-orders-group-title.defensive {
++    color: var(--color-host-ink);
+   }
+ 
+   .past-order {
+@@ -669,6 +717,39 @@
+     gap: 8px;
+   }
+ 
++  .past-order-icons {
++    display: inline-flex;
++    align-items: center;
++    gap: 4px;
++    flex: none;
++  }
++
++  .past-order-unit,
++  .past-order-stance {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    min-width: 18px;
++    height: 18px;
++  }
++
++  .past-order-unit.general {
++    color: var(--color-ink-soft);
++  }
++
++  .past-order-stance.offensive {
++    color: var(--color-rubric);
++  }
++
++  .past-order-stance.defensive {
++    color: var(--color-host-ink);
++  }
++
++  .past-orders-empty {
++    margin: 2px 0;
++    font-style: italic;
++  }
++
+   .tactics-aside {
+     display: flex;
+     flex-wrap: wrap;
+diff --git a/packages/engine/src/contracts.test.ts b/packages/engine/src/contracts.test.ts
+index db50dec..1f4f96e 100644
+--- a/packages/engine/src/contracts.test.ts
++++ b/packages/engine/src/contracts.test.ts
+@@ -25,6 +25,7 @@ function planWith(tick: unknown[], memory: unknown[] = []): unknown {
+     ],
+     assignments: [{ squad: "cavalry-1", program: "probe" }],
+     notes: [],
++    orders: [],
+   };
+ }
+ 
+@@ -45,12 +46,13 @@ describe("representative tactics", () => {
+         { squad: "spearmen-1", program: "face-cavalry" },
+       ],
+       notes: [],
++      orders: [],
+     };
+     expect(parsePlan(plan, context)).toEqual({ ok: true, plan });
+   });
+ 
+   test("the baseline is a valid program built from the same primitives", () => {
+-    const plan = { programs: [], assignments: [], notes: [] };
++    const plan = { programs: [], assignments: [], notes: [], orders: [] };
+     const finalized = finalizePlan(plan, context);
+     expect(finalized.plan.programs).toEqual([BASELINE_PROGRAM]);
+     expect(
+diff --git a/packages/engine/src/program/schema.ts b/packages/engine/src/program/schema.ts
+index 7066d0d..83a940c 100644
+--- a/packages/engine/src/program/schema.ts
++++ b/packages/engine/src/program/schema.ts
+@@ -69,6 +69,9 @@ export type Statement =
+   | { attack: Expr | null }
+   | { freeAttack: Expr };
+ 
++export const ORDER_STANCES = ["offensive", "defensive"] as const;
++export type OrderStance = (typeof ORDER_STANCES)[number];
++
+ const identifier = z.string().regex(/^[a-z][a-zA-Z0-9_-]{0,31}$/);
+ const squadId = z.string().regex(/^[a-z]+-[0-9]{1,2}$/);
+ const unitType = z.enum(UNIT_TYPES);
+@@ -173,6 +176,14 @@ const assignmentSchema = z.strictObject({
+   program: identifier,
+ });
+ 
++export const compiledOrderSchema = z.strictObject({
++  text: z.string().min(1).max(300),
++  units: z.array(unitType).max(UNIT_TYPES.length),
++  stance: z.union([z.enum(ORDER_STANCES), z.null()]),
++});
++
++export type CompiledOrder = z.infer<typeof compiledOrderSchema>;
++
+ export const planSchema = z.strictObject({
+   programs: z.array(programSchema).max(12),
+   assignments: z.array(assignmentSchema).max(20),
+@@ -185,6 +196,7 @@ export const planSchema = z.strictObject({
+       }),
+     )
+     .max(20),
++  orders: z.array(compiledOrderSchema).max(20),
+ });
+ 
+ export type Plan = z.infer<typeof planSchema>;

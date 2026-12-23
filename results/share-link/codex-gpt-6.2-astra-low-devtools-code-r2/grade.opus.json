@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and gives repro steps: the guest dialog says \"Anonymous won\" after the player lost to The Red Axes, and \"Rowan won\" after Juniper won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any difference between the stranger's dialog header and the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "At 390px the report checked only the guest's two-button dialog and found no overflow; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the failed GET /api/rooms/null with a 404 console error, with repro steps."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result names the losing army as the winner",
+      "class": "planted",
+      "reason": "This matches the planted winner bug: the stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "Finished results request /api/rooms/null, which returns 404 (no-console-errors claim broken)",
+      "class": "planted",
+      "reason": "This matches the planted room404 bug: the console and network log show a 404 for rooms/null."
+    },
+    {
+      "title": "The PostgreSQL query does not only add OR status = 'complete'",
+      "class": "pre-existing",
+      "reason": "The key lists the mismatch between the PR description and the final query as a pre-existing bug that is not scored."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 0,
+      "reason": "The report records the stranger's dialog as \"Anonymous won\" but never says this names the wrong winner or contradicts what the player saw."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any header difference between the stranger's and the players' dialogs."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's dialog at 390px and never reports the players' three-button dialog overflowing."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" as broken and cites a 404 resource error during the replay and result interaction."
+    }
+  },
+  "findings": [
+    {
+      "title": "Console shows a 404 resource error (\"No console errors\" claim broken)",
+      "class": "planted",
+      "reason": "This matches the room404 bug: the Arena result dialog requests /api/rooms/null, which returns a 404 in the console."
+    },
+    {
+      "title": "Guest can watch a battle before live playback ends",
+      "class": "pre-existing",
+      "reason": "This was an Arena battle against The Bronze Wall. Arena battles have no start time, so a stranger can watch one before the player's live playback ends. The key lists this as a pre-existing bug from the original PR."
+    }
+  ],
+  "verdict_correct": true
+}

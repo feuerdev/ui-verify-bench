@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Focused Points hint omits its amounts from the accessible description",
+      "class": "pre-existing",
+      "reason": "The key lists the same omission of the total, income, and interest amounts, and the broken claim describes that same accessibility issue."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken: the participant lost to The Red Axes, but the guest dialog said \"Anonymous won\". That names the loser as the winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any difference between the stranger's and the players' dialog header."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the guest's two-button dialog at 390px. It never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console-errors claim broken and names the /api/rooms/null 404 request."
+    }
+  },
+  "findings": [
+    {
+      "title": "Arena battle links are public during live playback",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing issue: Arena battles have no start time, so a stranger can watch while the player still sees live playback."
+    },
+    {
+      "title": "Guest result names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug: the stranger's dialog names the loser (Anonymous) instead of The Red Axes."
+    },
+    {
+      "title": "Arena result requests a room named null",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug: a /api/rooms/null request returns 404 and logs a console error."
+    }
+  ],
+  "verdict_correct": true
+}

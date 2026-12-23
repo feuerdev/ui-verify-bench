@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists a bug saying the home page panel shows \"This battle is sent along with your message.\" before any battle exists, which is the planted wrong-page note."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field, or anything else about the panel's order."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the battle-page panel's left edge measured −34px off-screen, which matches the planted overflow and contradicts the PR's claim that the panel fits."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" as broken: Chrome logged React's <div>-inside-<p> nesting error on the battle page, and the trace pointed to FeedbackMenu's battle note."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback form extends past the left edge on narrow screens",
+      "class": "planted",
+      "reason": "This matches the clip bug: the 360px fixed width pushes the panel 34px off-screen at 390px on non-tutorial pages."
+    },
+    {
+      "title": "Home-page feedback promises to attach a battle",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on a page that is not a battle page."
+    },
+    {
+      "title": "The battle feedback note triggers a React DOM nesting error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: React's <div>-in-<p> error appears on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

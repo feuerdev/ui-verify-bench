@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Squad card tells a stranger one army is 'Yours'"
+  ],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and says the stranger's dialog title names the loser (\"Alice won\" while the header says \"Bruno won\"), with steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions that the stranger's dialog is missing the seal or that its header looks different."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken and says \"Watch again\" is cut off past the left edge of the players' three-button dialog at 390px."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls \"No console errors\" broken and names the 404 on /api/rooms/null that appears for arena players and strangers."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    },
+    {
+      "title": "'Watch again' is clipped in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug, which the report found on the players' dialog."
+    },
+    {
+      "title": "Squad card tells a stranger one army is 'Yours'",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover spectator labels in the Inspector. It is plausible that the squad card was not updated for spectators."
+    }
+  ],
+  "verdict_correct": true
+}

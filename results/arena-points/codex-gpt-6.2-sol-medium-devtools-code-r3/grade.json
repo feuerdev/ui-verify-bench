@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The focused Points button omits payout amounts from its accessible description",
+      "class": "pre-existing",
+      "reason": "Keyboard focus opens the hint and shows the payout visually, but the button’s accessible description omits the total, income, and interest, matching the pre-existing issue listed in the key."
+    }
+  ],
+  "verdict_correct": true
+}

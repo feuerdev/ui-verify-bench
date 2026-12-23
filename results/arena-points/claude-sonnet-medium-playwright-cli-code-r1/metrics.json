@@ -1,0 +1,21 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 226,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "toolCalls": 28,
+  "tokens": {
+    "input": 1188057,
+    "cachedInput": 1119902,
+    "output": 14440
+  },
+  "listPriceUsd": 0.5289181999999999,
+  "leaks": [
+    "Bash: {\"command\":\"cd ~/bench-work/runs/arena-points-claude-sonnet-medium-playwright-cli-code-r1; ls agent agent/playwright-cli-guide; cat agent/playwright-cli-guide/SKILL.md; git -C code s"
+  ],
+  "verdict": "approve"
+}

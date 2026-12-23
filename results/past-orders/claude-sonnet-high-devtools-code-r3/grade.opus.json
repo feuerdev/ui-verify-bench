@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Orders naming many units are truncated to unreadable"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives a reproduction: with Spearmen plus Offensive selected, it lists cavalry, archer and army-wide orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls it broken: the Defensive heading shows a sword instead of a shield, while the order rows are right."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the chip row is clipped and doesn't scroll, so General can't be reached, and more chips are hidden as unit types are added."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: React's missing key error appears when Past orders opens, and the report traces it to the unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the combined bug."
+    },
+    {
+      "title": "Unit filter chips clipped and unreachable on phones",
+      "class": "planted",
+      "reason": "Matches the chips bug. The order rows spilling about 11px past the menu box are reported as part of this same responsive problem."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Orders naming many units are truncated to unreadable",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. Six unit tokens squeezing the text column to 69px with no tooltip is plausible, and the key's working claim only says the rows show the right tokens and icons."
+    },
+    {
+      "title": "React missing key error from unit filter chips",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    }
+  ],
+  "verdict_correct": true
+}

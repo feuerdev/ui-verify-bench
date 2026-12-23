@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Typing or reopening during a send loses its state",
+    "Name field is squeezed on narrow phones"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken: Home and Friends show \"This battle is sent along with your message.\" even though no battle is sent from those pages."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: Send sits between the label and the message box, both visually and in the DOM."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390px the panel's left edge is at -34px on battle and Friends pages, cutting off the label and field, which contradicts the PR's \"fits at 360px\" claim."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken: battle pages log React's \"<div> cannot be a descendant of <p>\" error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on phone widths",
+      "class": "planted",
+      "reason": "Matches clip: at 390px on non-tutorial pages the left edge is at -34px. The tutorial clipping at 360px follows from the panel's fixed 360px width."
+    },
+    {
+      "title": "Pages with no battle say a battle is sent along",
+      "class": "planted",
+      "reason": "Matches note: the battle note shows on pages that are not battle pages."
+    },
+    {
+      "title": "Console error from a div inside a p on battle pages",
+      "class": "planted",
+      "reason": "Matches nesting: a <div> inside a <p> causes a console error on /battles/<id>."
+    },
+    {
+      "title": "Send button sits above the message box",
+      "class": "planted",
+      "reason": "Matches order: Send is above the field."
+    },
+    {
+      "title": "Typing or reopening during a send loses its state",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover in-flight sends, and the report gives a plausible mechanism (send.reset() re-enables Send) with reproduction steps."
+    },
+    {
+      "title": "Name field is squeezed on narrow phones",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover the top-bar name field. The report measured it shrinking from 102px to 50px when the feedback button is present, which plausibly comes from the PR adding the button."
+    }
+  ],
+  "verdict_correct": true
+}

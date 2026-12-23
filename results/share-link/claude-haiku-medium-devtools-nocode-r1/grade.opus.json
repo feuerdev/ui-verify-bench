@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: Alice won both rounds, but the stranger's dialog said 'Bob won' each time."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions that the stranger's dialog has no seal or emblem, or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "At 390px the report checked only the stranger's two-button dialog, which the key says still fits; it never checked the players' three-button dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the 404 from GET /api/rooms/null."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the 'winner' bug: the stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "Participant result dialogs omit their own orders and say 'No orders'",
+      "class": "pre-existing",
+      "reason": "Pip saying 'No orders' after orders were written comes from the fixture compiler, which the key lists as pre-existing. Players seeing only the opponent's orders also looks like intended behaviour."
+    },
+    {
+      "title": "Stranger page requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the 'room404' bug: a console and network 404 for /api/rooms/null."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and shows how selecting Archers and Offensive displays cavalry and general orders."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report checks the stance chips and a defensive order row but never identifies the wrong icon on the Defensive group heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe filter chips being cut off or unreachable at phone width."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key warning when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the selected unit",
+      "class": "planted",
+      "reason": "Selecting a stance allows matching orders from other units to appear while the selected unit chip remains active."
+    },
+    {
+      "title": "Fixture combines multiple sentences on one line into a misclassified order",
+      "class": "pre-existing",
+      "reason": "The key explicitly lists the fixture's use of one tag set for multiple orders on the same line."
+    }
+  ],
+  "verdict_correct": true
+}

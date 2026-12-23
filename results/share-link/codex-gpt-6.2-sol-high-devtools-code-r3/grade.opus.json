@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken: the spectator dialog says 'Anonymous won' while the scoreboard shows The Red Axes won, and the same reversal happens in a Friends duel."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any difference between the stranger's header and the players' header."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the participant's three-button dialog at 390px clips 'Watch again' on the left so only the end of its label shows."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names GET /api/rooms/null returning 404 with a console error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator dialog names the losing side",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "Result dialog requests a room with code null",
+      "class": "planted",
+      "reason": "Matches the room404 bug, the 404 on /api/rooms/null."
+    },
+    {
+      "title": "Watch again is clipped at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug in the players' three-button dialog at phone width."
+    },
+    {
+      "title": "Copy confirmation says a still-private duel is watchable",
+      "class": "pre-existing",
+      "reason": "The key lists the misleading 'Anyone with it can watch' message during live Friends playback as a pre-existing bug."
+    }
+  ],
+  "verdict_correct": true
+}

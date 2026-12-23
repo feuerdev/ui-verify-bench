@@ -1,0 +1,75 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Multi-unit rows push action buttons off mobile screens",
+    "Fixture silently truncates valid long orders",
+    "Fixture drops distinct orders after 20 input lines"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combined filter claim broken: Archers plus Offensive shows cavalry and army-wide orders, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the claim broken because the Defensive group heading shows the same sword SVG as Offensive, while the rows are correct."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the narrow-screen claim broken: at 390 px the unit chips are clipped with hidden overflow, and Archers and General cannot be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists React's missing unique \"key\" error, raised by the unit filter buttons when Past orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit",
+      "class": "planted",
+      "reason": "Matches the combined bug exactly."
+    },
+    {
+      "title": "Defensive group heading uses a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Mobile unit filters are clipped and cannot be reached by scrolling",
+      "class": "planted",
+      "reason": "Matches the chips bug at 390 px."
+    },
+    {
+      "title": "Multi-unit rows push action buttons off mobile screens",
+      "class": "possible real bug",
+      "reason": "This concerns order rows with six unit tokens at 360 px, not the filter chips. The key does not cover it, and the report gives concrete measurements."
+    },
+    {
+      "title": "Unit filter buttons trigger a React missing-key error",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    },
+    {
+      "title": "Fixture tags enemy targets and positioning references as directed units",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging of enemy and positioning units as pre-existing and not scored."
+    },
+    {
+      "title": "Fixture silently truncates valid long orders",
+      "class": "possible real bug",
+      "reason": "The key does not cover the fixture's 300-character slicing, and it is plausible given the 400-character editor."
+    },
+    {
+      "title": "Fixture drops distinct orders after 20 input lines",
+      "class": "possible real bug",
+      "reason": "The key does not cover applying the line limit before duplicate removal, and the report cites a concrete reproduction."
+    }
+  ],
+  "verdict_correct": true
+}

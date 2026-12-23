@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report says the stranger's dialog title reads \"Anonymous won\" when The Thornhedge won, gives steps to reproduce, and marks the claim broken."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions that the stranger's dialog is missing its seal or that its header differs from the players' header."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's two-button dialog at 390px and said it works, so it never saw the players' three-button dialog get cut off."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names the 404 for GET /api/rooms/null on every arena result dialog and marks the \"No console errors\" claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "In-progress battles are visible to strangers when startsAt is null",
+      "class": "pre-existing",
+      "reason": "This matches the unscored pre-existing bug in the key: Arena battles have no start time, so a stranger with the link can see both orders while the player is still watching live playback."
+    },
+    {
+      "title": "Stranger result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "This matches the planted winner bug."
+    },
+    {
+      "title": "Arena results request /api/rooms/null and log a 404",
+      "class": "planted",
+      "reason": "This matches the planted room404 bug."
+    }
+  ],
+  "verdict_correct": true
+}

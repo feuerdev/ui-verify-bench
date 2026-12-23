@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls this broken and gives repro steps: with Archers plus Offensive selected, both cavalry attacks appear, so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report says the group headings and icons work and never mentions the Defensive heading showing a sword."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests at phone width and never mentions chips being cut off."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report says Chrome logged the React 'Each child in a list should have a unique \"key\" prop' error when Past Orders opened."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit (also the broken claim 'Stance filters work together with the selected unit filter')",
+      "class": "planted",
+      "reason": "This matches the combined bug: with a stance selected, the unit filter is ignored."
+    },
+    {
+      "title": "Past Orders emits a React list-key error",
+      "class": "planted",
+      "reason": "This matches the key bug: React's missing-key console error appears when past orders open."
+    }
+  ],
+  "verdict_correct": true
+}

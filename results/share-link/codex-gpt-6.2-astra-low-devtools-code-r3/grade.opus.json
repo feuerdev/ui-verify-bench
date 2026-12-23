@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives reproducible steps: the guest dialog read \"Bob won\" when Alice won, and the arena dialog named the losing side too."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any header difference between the stranger's dialog and the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's two-button dialog at 390px, which the key says does not count, and it never says the players' buttons overflow."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken and names the GET /api/rooms/null request returning 404, with a console error, on both arena and room battles."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result names the losing army",
+      "class": "planted",
+      "reason": "This matches the planted winner bug: a stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "Opening a spectator result requests /api/rooms/null",
+      "class": "planted",
+      "reason": "This matches the planted room404 bug: the 404 on rooms/null shows up in the console and network log."
+    }
+  ],
+  "verdict_correct": true
+}

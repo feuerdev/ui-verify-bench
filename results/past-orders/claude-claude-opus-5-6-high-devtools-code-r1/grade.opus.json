@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives reproducible steps: with Cavalry and Defensive selected, the list shows archer, spearmen and army-wide defensive orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken: the Defensive group heading shows a sword while the chip and the rows correctly show a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390 px the chip row is clipped with overflow hidden, so Catapults and General can't be reached and the row can't be swiped."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report marks it broken: opening the panel with unit chips logs React's missing unique \"key\" prop error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug: with a stance chosen, the unit filter is dropped."
+    },
+    {
+      "title": "Defensive group heading shows a sword instead of a shield",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit filter chips are cut off and unreachable on phones",
+      "class": "planted",
+      "reason": "Matches the chips bug: below 600 px the chips don't wrap or scroll, so the last ones are cut off."
+    },
+    {
+      "title": "React missing-key error when the Past orders panel opens",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    }
+  ],
+  "verdict_correct": true
+}

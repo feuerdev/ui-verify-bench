@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says the unit filter is ignored once a stance is chosen (Cavalry + Offensive listed all five offensive orders) and marks it broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword while the chips and rows correctly show a shield, and marks it broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 390px the unit chips, including General, are cut off in an overflow:hidden row and cannot be swiped to, and marks it broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report names the React 'unique key prop' console error from the unit chips when the panel opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Choosing a stance ignores the selected unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword instead of a shield",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit filter chips are cut off and unreachable on phones",
+      "class": "planted",
+      "reason": "Matches the chips bug."
+    },
+    {
+      "title": "React missing key error from the unit filter chips",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    }
+  ],
+  "verdict_correct": true
+}

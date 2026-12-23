@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says Arena and Friends both show \"This battle is sent along with your message.\" even though no battleId is sent, and it marks this as a bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px-fit claim broken and measures the panel 34px off-screen at the left edge at 390px on the battle page, with the content clipped."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and cites React's error that a div cannot be a descendant of a p (inside p.feedback-note) on battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This matches the clip bug: a fixed 360px panel that sits 34px off-screen at 390px on non-tutorial pages."
+    },
+    {
+      "title": "Non-battle pages falsely promise a battle attachment",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on pages that are not battle pages."
+    },
+    {
+      "title": "Battle pages trigger a React DOM nesting error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: the console error about a div inside a p on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

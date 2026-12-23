@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks this broken and gives steps: the home page or /run shows 'This battle is sent along with your message.' even though no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px claim broken and measures the left edge at -34px at 390px on a battle page, with the label cut off at the left."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and cites React's error that a <div> cannot be a descendant of <p> on battle pages, coming from feedback-note in FeedbackMenu.tsx."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel runs off the left edge on battle pages at phone widths",
+      "class": "planted",
+      "reason": "This matches the clip bug: the fixed 360px panel sits at -34px at a 390px viewport."
+    },
+    {
+      "title": "Feedback panel runs off the left edge in the tutorial at 360px",
+      "class": "symptom",
+      "reason": "This comes from the same fixed 360px width, which cannot fit a 360px viewport with any offset. It is a consequence of the clip bug."
+    },
+    {
+      "title": "Non-battle pages say a battle is sent along",
+      "class": "planted",
+      "reason": "This matches the note bug."
+    },
+    {
+      "title": "Console error on battle pages from invalid nesting in the feedback note",
+      "class": "planted",
+      "reason": "This matches the nesting bug: a <div> inside the <p> of the battle note."
+    }
+  ],
+  "verdict_correct": true
+}

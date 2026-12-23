@@ -1,0 +1,66 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks filtering broken and shows that selecting Defensive while Cavalry is selected displays orders outside the Cavalry filter."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report reproduces the sword on the Defensive group heading and confirms that the Defensive chip and order rows still show shields."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the chips broken and shows that at 390 px they are clipped or hidden and cannot be reached by dragging."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report reproduces React's missing unique key warning when opening Past Orders and identifies TacticsField in the console output."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance bypasses the selected unit filter",
+      "class": "planted",
+      "reason": "Selecting Defensive leaves Cavalry selected while showing defensive orders for other units."
+    },
+    {
+      "title": "Mobile Past Orders clips the unit filter chips",
+      "class": "planted",
+      "reason": "At 390 px, Cavalry is partly clipped, Archers and General are offscreen, and the chip row does not scroll."
+    },
+    {
+      "title": "Fixture tags an allied positioning reference as a directed unit",
+      "class": "pre-existing",
+      "reason": "The key explicitly identifies tagging units mentioned for positioning as a limitation of the fixture compiler."
+    },
+    {
+      "title": "Fixture classifies a flank defense order as Offensive",
+      "class": "pre-existing",
+      "reason": "The fixture uses keyword-based stance tagging, and the key lists flank as an offensive keyword."
+    },
+    {
+      "title": "Fixture loses the unit tag for a German Archer order",
+      "class": "pre-existing",
+      "reason": "The key explicitly identifies missing tags on non-English orders as a limitation of the fixture compiler."
+    },
+    {
+      "title": "The Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "The Defensive group heading displays the sword where it should display the shield."
+    },
+    {
+      "title": "Opening Past Orders emits a React list-key warning",
+      "class": "planted",
+      "reason": "Opening Past Orders logs React's warning that each child in a list should have a unique key."
+    }
+  ],
+  "verdict_correct": true
+}

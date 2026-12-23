@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Fixture silently truncates valid long orders in history"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combined filters as broken and gives repro steps: with Shield Infantry plus Offensive selected, unrelated offensive orders still show, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions the Defensive group heading's icon; it only confirms the row icons, which are correct."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not test or mention phone width, so the clipped, unreachable filter chips go unreported."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report mentions no console error or missing React key warning."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the active unit filter",
+      "class": "planted",
+      "reason": "This matches the planted combined-filter bug: the unit filter is ignored once a stance is selected."
+    },
+    {
+      "title": "Fixture tags targets and positioning references as directed units",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging of enemy units and positioning references as a pre-existing bug that is not scored."
+    },
+    {
+      "title": "Fixture silently truncates valid long orders in history",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. It plausibly happens: text is cut at 300 characters while the Tactics field accepts 400, and the report says 300 is also the schema maximum."
+    }
+  ],
+  "verdict_correct": true
+}

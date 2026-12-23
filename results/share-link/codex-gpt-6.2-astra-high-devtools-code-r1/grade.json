@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows the dialog naming Alder after the scoreboard declared Juniper the winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing spectator seal or a difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report identifies the participant’s result dialog at 390px and shows that clipping leaves only “h again” visible on the “Watch again” button."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the HTTP 404 from GET /api/rooms/null when opening Arena results."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result dialog declares the loser the winner",
+      "class": "planted",
+      "reason": "The spectator dialog names Alder as the winner even though Juniper won the room duel."
+    },
+    {
+      "title": "Finished results request a room with code null",
+      "class": "planted",
+      "reason": "Opening an Arena result triggers the room lookup that returns HTTP 404 and logs a console error."
+    },
+    {
+      "title": "The participant’s “Watch again” button is clipped at 390px",
+      "class": "planted",
+      "reason": "The three-button participant dialog clips the leftmost action at phone width."
+    },
+    {
+      "title": "The database query differs from the PR description",
+      "class": "pre-existing",
+      "reason": "The original PR already queried by battle ID and enforced spectator access in application code."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and shows that the spectator dialog named the loser (Anonymous instead of The Thornhedge, and Room Blue instead of Room Red), unlike the participants' results."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing its seal or that its header differs from the players' dialog."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists a bug where the participant's three-button result dialog at 390px cuts off the left side of Watch again, which is the planted overflow."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the 404 for /api/rooms/null on the Arena and Friends result dialogs."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the losing army",
+      "class": "planted",
+      "reason": "This matches the planted winner bug: a stranger's dialog names the loser while the scoreboard and the participants' results show the real winner."
+    },
+    {
+      "title": "Result dialog requests a room named null",
+      "class": "planted",
+      "reason": "This matches the planted room404 bug: the dialog requests /api/rooms/null and the console logs a 404."
+    },
+    {
+      "title": "Participant result clips Watch again at 390px",
+      "class": "planted",
+      "reason": "This matches the planted overflow bug: at 390px the participant's three-button dialog cuts off the left side of Watch again."
+    },
+    {
+      "title": "Copy link advertises a room replay before guests can open it",
+      "class": "pre-existing",
+      "reason": "The key lists this as pre-existing: in a live Friends battle, Skip to result then Copy link says anyone can watch, but guests get 'does not exist' until live playback ends."
+    }
+  ],
+  "verdict_correct": true
+}

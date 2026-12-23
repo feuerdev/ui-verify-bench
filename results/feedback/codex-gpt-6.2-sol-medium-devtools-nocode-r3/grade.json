@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Settings opens over the feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only describes the battle note on a battle page, where it correctly says the battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report describes Send being clipped or covered but never says it appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and shows that the battle panel starts 34 px off-screen at a 390 px viewport width."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies React's error about a div inside the feedback note's paragraph on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel clips off the left edge on narrow screens",
+      "class": "planted",
+      "reason": "The measured left-edge overflow on the battle page matches the planted responsive bug."
+    },
+    {
+      "title": "Battle feedback note logs an HTML nesting error",
+      "class": "planted",
+      "reason": "The battle page logs the specified React error for a div nested inside the feedback note's paragraph."
+    },
+    {
+      "title": "Settings opens over the feedback form",
+      "class": "possible real bug",
+      "reason": "The key does not cover desktop Settings overlap, and the reported hit test supports that Settings intercepts clicks on part of Send."
+    }
+  ],
+  "verdict_correct": true
+}

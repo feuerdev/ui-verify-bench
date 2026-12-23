@@ -1,0 +1,49 @@
+diff --git a/apps/web/src/components/FeedbackMenu.tsx b/apps/web/src/components/FeedbackMenu.tsx
+index 2201294..2daf0b0 100644
+--- a/apps/web/src/components/FeedbackMenu.tsx
++++ b/apps/web/src/components/FeedbackMenu.tsx
+@@ -28,6 +28,9 @@ export function FeedbackMenu() {
+         <label htmlFor="feedback-message" className="font-semibold">
+           Feedback
+         </label>
++        <Button type="submit" disabled={message.trim() === "" || send.isPending}>
++          {send.isPending ? "Sending..." : "Send"}
++        </Button>
+         <textarea
+           id="feedback-message"
+           className="feedback-message"
+@@ -42,12 +45,17 @@ export function FeedbackMenu() {
+             send.reset();
+           }}
+         />
+-        {battleId && <p className="feedback-note">This battle is sent along with your message.</p>}
++        {(battleId || pathname !== "/tutorial") && (
++          <p className="feedback-note">
++            {battleId ? (
++              <div>This battle is sent along with your message.</div>
++            ) : (
++              "This battle is sent along with your message."
++            )}
++          </p>
++        )}
+         <ErrorNote error={send.error} />
+         {send.isSuccess && <p role="status">Thanks, your general reads every message.</p>}
+-        <Button type="submit" disabled={message.trim() === "" || send.isPending}>
+-          {send.isPending ? "Sending..." : "Send"}
+-        </Button>
+       </form>
+     </details>
+   );
+diff --git a/apps/web/src/styles/layout.css b/apps/web/src/styles/layout.css
+index d1719ac..88258d8 100644
+--- a/apps/web/src/styles/layout.css
++++ b/apps/web/src/styles/layout.css
+@@ -318,7 +318,7 @@
+   }
+ 
+   .feedback-panel {
+-    width: min(320px, calc(100vw - 88px));
++    width: 360px;
+   }
+ 
+   .feedback-message {

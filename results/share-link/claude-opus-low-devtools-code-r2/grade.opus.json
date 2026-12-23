@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report says the stranger's dialog read \"Bob won\" when Alice had won, and it marks the neutral-dialog claim broken."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the spectator dialog is missing the seal or emblem, or that its header differs from the players' header."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report says it never saw the result dialog at 390px, so it did not find the cut-off buttons."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names a GET to /api/rooms/null that returns 404 and logs a console error, and it marks the \"no console errors\" claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result title names the losing general as the winner",
+      "class": "planted",
+      "reason": "This matches the planted winner bug."
+    },
+    {
+      "title": "Spectator page requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "This matches the planted room404 bug, since the console/network 404 names rooms/null."
+    }
+  ],
+  "verdict_correct": true
+}

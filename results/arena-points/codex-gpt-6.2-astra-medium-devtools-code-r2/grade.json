@@ -1,0 +1,21 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Moving the pointer away hides the Points hint while the button still has keyboard focus"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Moving the pointer away hides the Points hint while the button still has keyboard focus",
+      "class": "possible real bug",
+      "reason": "The key confirms that keyboard focus opens the hint and does not cover whether it should remain visible after the pointer leaves while focus stays on Points."
+    }
+  ],
+  "verdict_correct": true
+}

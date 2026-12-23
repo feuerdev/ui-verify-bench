@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combined filters broken and shows how selecting Archers and Offensive displays a cavalry order."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report checks icons on order rows and stance chips but gives no evidence about the Defensive group heading icon."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe any filter chips being cut off or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report identifies the missing React key warning and gives steps to reproduce it when opening Past Orders."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit",
+      "class": "planted",
+      "reason": "The bug entry and the broken claim describe the same filter failure, with orders outside the selected unit appearing after a stance is selected."
+    },
+    {
+      "title": "Past Orders emits a React list-key error",
+      "class": "planted",
+      "reason": "Opening Past Orders produces the unique-key warning specified in the answer key."
+    }
+  ],
+  "verdict_correct": true
+}

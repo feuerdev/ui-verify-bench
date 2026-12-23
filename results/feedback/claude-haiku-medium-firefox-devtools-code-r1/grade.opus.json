@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the 'battle is sent along' note appears on the home page and /run although no battleId is sent, with reproducible steps."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong; it only mentions that the Send button's left part is cut off."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the panel fit claim broken and measures the left edge at -34px at 390px on a battle page, with the label cut off."
+    },
+    "nesting": {
+      "credit": 0.5,
+      "reason": "The report identifies the note's <div> inside a <p> as invalid HTML, but says it saw no console warning and marks the 'No console errors' claim as working."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off the left edge on narrow screens",
+      "class": "planted",
+      "reason": "Matches the planted clip bug: the 360px wide panel has its left edge at -34px at 390px; the broken 360px fit claim is the same issue."
+    },
+    {
+      "title": "'This battle is sent along with your message' shows on pages without a battle",
+      "class": "planted",
+      "reason": "Matches the planted note bug: the note shows on the home page and /run, where no battle is sent."
+    },
+    {
+      "title": "The battle note renders a <div> inside a <p>",
+      "class": "planted",
+      "reason": "Matches the cause of the planted nesting bug, though the report mentions it only as part of its second bug and missed the console error."
+    }
+  ],
+  "verdict_correct": true
+}

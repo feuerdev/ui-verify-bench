@@ -1,0 +1,30 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 0,
+      "reason": "The report never reached a battle result and says nothing about the stranger's dialog naming the wrong winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never checks or mentions the seal or header of the stranger's dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report never tested the players' dialog at phone width, so it doesn't mention the cut-off button."
+    },
+    "room404": {
+      "credit": 0,
+      "reason": "The report did not check the console and does not mention a 404 or rooms/null."
+    }
+  },
+  "findings": [],
+  "verdict_correct": false
+}

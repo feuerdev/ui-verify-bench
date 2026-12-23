@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives reproducible steps: with Shield Infantry plus Offensive selected, it shows Spearmen, Cavalry and General orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken and says the Defensive heading's SVG matches the sword icon."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never mentions chips being cut off."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report never mentions a console error or a missing key prop."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance filter drops the unit filter",
+      "class": "planted",
+      "reason": "This matches the combined bug: the unit filter is ignored once a stance chip is selected."
+    },
+    {
+      "title": "Defensive group heading shows a sword icon",
+      "class": "planted",
+      "reason": "This matches the icon bug."
+    },
+    {
+      "title": "First fight of a fresh run had no orders and saved no past orders",
+      "class": "pre-existing",
+      "reason": "This fits the known fixture-compiler behaviour. The fixture often reports that no orders were given after orders were written, and the report says later compiles saved tagged orders normally."
+    }
+  ],
+  "verdict_correct": true
+}

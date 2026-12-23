@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report flags the battle notice on the Arena landing page and /run, where no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not mention that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the panel fit as broken and measures its left edge 34 px off-screen on a battle page at 390 px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report flags the React error on a battle page and identifies a div nested inside a p in FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "The clipping bug and the broken panel-fit claim describe the same left-edge overflow."
+    },
+    {
+      "title": "Feedback falsely says a battle will be sent on non-battle pages",
+      "class": "planted",
+      "reason": "The misleading notice appears on the Arena landing page and /run."
+    },
+    {
+      "title": "Battle page produces a React HTML nesting error",
+      "class": "planted",
+      "reason": "The bug entry and the broken console claim describe the same div-inside-p error on a battle page."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 0,
+      "reason": "The report records 'Anonymous won' and 'Bob won' in stranger dialogs and calls them working; it never says the stranger's dialog names the wrong winner or contradicts what the players saw."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions that the stranger's dialog is missing the seal or that its header differs from the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks it as a bug: at 390px the players' three-button dialog shows only 'h again', with reproducible steps."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks it as a bug: GET /api/rooms/null returns 404 and logs a console error on result dialogs, and it flags the 'no console errors' claim as broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "'Watch again' clipped off the result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the players' three-button dialog at phone width shows 'h again'."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null (404, console error)",
+      "class": "planted",
+      "reason": "Matches the room404 bug: a 404 for rooms/null appears in the console and network log, and it covers the broken 'no console errors' claim."
+    }
+  ],
+  "verdict_correct": true
+}

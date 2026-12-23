@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible steps: with Cavalry + Defensive, every defensive order is listed and the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword instead of a shield, while the rows are correct."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 360px wide the unit chips are cut off or off-screen and cannot be reached, because the row neither wraps nor scrolls."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report says opening Past orders logs React's 'Each child in a list should have a unique \"key\" prop' error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "This matches the combined-filter bug. The report also marks the stance filter claim broken for the same issue."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "This matches the icon bug."
+    },
+    {
+      "title": "Unit filter chips clipped and unreachable on phones",
+      "class": "planted",
+      "reason": "This matches the responsive chips bug."
+    },
+    {
+      "title": "React missing key error in TacticsField",
+      "class": "planted",
+      "reason": "This matches the console key bug."
+    }
+  ],
+  "verdict_correct": true
+}

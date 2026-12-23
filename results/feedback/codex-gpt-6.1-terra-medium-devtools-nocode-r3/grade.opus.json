@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report saw the battle note only on the battle page, where it is correct, and never says the note appears on the Arena landing page or the run screens."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the 360px-fit claim broken and measures the panel's left edge at -34px on a battle page at 390px, which matches the planted overflow."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls the no-console-errors claim broken and cites React's error that a div cannot be a descendant of a p, coming from the feedback note on the battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This is the clip bug: at phone width the panel's left edge is off-screen, -34px at 390px on a battle page."
+    },
+    {
+      "title": "Battle feedback note produces a React console error",
+      "class": "planted",
+      "reason": "This is the nesting bug: the battle page logs the error that a div cannot be inside a p, coming from the feedback note."
+    }
+  ],
+  "verdict_correct": true
+}

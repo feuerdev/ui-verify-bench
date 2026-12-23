@@ -1,0 +1,26 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Escape on the Points tooltip moves focus to a previously pinned unit"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The focused Points button's accessible description omits the payout",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing bug from the original PR: the description has the heading and interest rule but not the amounts."
+    },
+    {
+      "title": "Escape on the Points tooltip moves focus to a previously pinned unit",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover focus restoration after Escape. A stale return-focus target left over from an earlier pinned unit card is a plausible bug, and no working claim contradicts it."
+    }
+  ],
+  "verdict_correct": true
+}

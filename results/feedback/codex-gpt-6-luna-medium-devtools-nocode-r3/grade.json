@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report observes the battle note only on a battle page, where it is correct."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never describes the Send button appearing above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and gives reproducible evidence that the panel starts 64 px off-screen on a battle page at 360 px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the feedback note's div nested inside a p on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel extends beyond the left edge at 360px",
+      "class": "planted",
+      "reason": "The panel's negative left coordinate confirms the planted clipping bug at phone width."
+    },
+    {
+      "title": "Hydration error on the feedback note",
+      "class": "planted",
+      "reason": "The battle-page console message identifies the planted invalid HTML nesting in the feedback note."
+    }
+  ],
+  "verdict_correct": true
+}

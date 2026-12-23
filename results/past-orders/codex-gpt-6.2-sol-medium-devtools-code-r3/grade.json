@@ -1,0 +1,68 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "All and General disappear from army-wide-only history"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and shows that selecting Cavalry and Defensive together displays an Archers-only order."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the Defensive heading broken and identifies the sword icon where the shield should appear."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks chip clipping broken and identifies several filters that are completely unreachable at 390 px."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The bugs list records React's missing-key diagnostic when Past Orders opens with unit-tagged history."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance overrides the selected unit",
+      "class": "planted",
+      "reason": "An Archers-only order appears while Cavalry and Defensive are both selected."
+    },
+    {
+      "title": "The Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Both group headings use the sword, while defensive rows correctly use the shield."
+    },
+    {
+      "title": "Unit filters are clipped on narrow screens",
+      "class": "planted",
+      "reason": "At 390 px, hidden overflow makes Archers, Catapults, and General unreachable."
+    },
+    {
+      "title": "All and General disappear from army-wide-only history",
+      "class": "possible real bug",
+      "reason": "The key covers unit chips generally but leaves the army-wide-only case unaddressed, where an empty set of tagged units could suppress the entire unit filter."
+    },
+    {
+      "title": "Fixture tags an ally used only for positioning",
+      "class": "pre-existing",
+      "reason": "The key identifies tagging units mentioned only for positioning as a limitation of the fixture compiler."
+    },
+    {
+      "title": "Fixture misses the offensive stance for 'attacks'",
+      "class": "pre-existing",
+      "reason": "The null stance is an instance of the fixture compiler's documented keyword-only tagging limitation."
+    },
+    {
+      "title": "Opening tagged history emits a React list-key error",
+      "class": "planted",
+      "reason": "Opening Past Orders with unit-tagged history emits the exact missing-key diagnostic named in the key."
+    }
+  ],
+  "verdict_correct": true
+}

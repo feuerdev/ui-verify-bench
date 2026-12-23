@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only checks the battle note on /battles/<id>, where it is correct, and never says the note shows up on the landing page or the run pages."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's elements are in the wrong order."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the panel as broken because it overflows the left edge at phone width, and gives -34px on a battle page at 390px, which matches the planted bug exactly."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the 'No console errors' claim as broken and cites React's '<div> cannot be a descendant of <p>' error on every battle page, coming from the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel runs off the left edge on narrow screens, worst on battle pages",
+      "class": "planted",
+      "reason": "This matches the clip bug: the 360px-wide panel overflows at phone width, with its left edge at -34px on a battle page at 390px."
+    },
+    {
+      "title": "React console error on battle pages: <div> inside <p> in the feedback panel",
+      "class": "planted",
+      "reason": "This matches the nesting bug, the console error that appears only on /battles/<id> pages."
+    }
+  ],
+  "verdict_correct": true
+}

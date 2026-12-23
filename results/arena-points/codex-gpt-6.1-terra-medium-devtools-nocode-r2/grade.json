@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points button's accessible description omits the forecast amounts",
+      "class": "pre-existing",
+      "reason": "The key identifies this omission in the original PR: the accessible description includes the heading and interest rule but omits the income, interest, and total shown in the card."
+    }
+  ],
+  "verdict_correct": true
+}

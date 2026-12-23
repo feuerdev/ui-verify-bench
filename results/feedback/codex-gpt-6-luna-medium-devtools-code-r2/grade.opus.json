@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report never mentions the 'battle is sent along' note on pages that are not battle pages, such as the tutorial-free Arena or run screens."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px and 390px fit claims broken and gives a reproducible measurement: left edge at −34px at 390px on a battle page."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the div-inside-p nesting error from the battle feedback note on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel overflows narrow viewports",
+      "class": "planted",
+      "reason": "Matches the clip bug: the 360px-wide panel's left edge is off-screen at 390px (−34px on a battle page), and the report marks the fit claims broken."
+    },
+    {
+      "title": "Invalid HTML nesting triggers a console hydration error",
+      "class": "planted",
+      "reason": "Matches the nesting bug: a div inside a p in the battle note logs a console error on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

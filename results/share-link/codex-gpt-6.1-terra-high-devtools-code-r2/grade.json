@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator result as broken and shows that it names the loser as the winner in both Arena and Friends battles."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing seal or a difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The 390 px check covered only the spectator dialog, where both actions were visible, and did not identify clipped buttons in the player dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim as broken and identifies the 404 from /api/rooms/null when opening an Arena result."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as winner",
+      "class": "planted",
+      "reason": "The spectator title contradicts the player result, and the broken viewport claim repeats the same winner error at both widths."
+    },
+    {
+      "title": "Result dialogs request a room with a null code",
+      "class": "planted",
+      "reason": "Opening an Arena result sends a request to /api/rooms/null, which returns 404 and logs a console error."
+    }
+  ],
+  "verdict_correct": true
+}

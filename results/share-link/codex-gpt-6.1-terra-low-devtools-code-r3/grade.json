@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator result as broken and shows that it names the losing side as the winner in both a room and an Arena battle."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing seal or a difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The 390 px check covered the spectator dialog and reported the wrong winner, so it did not identify the clipped buttons in the player's dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim as broken and identifies the `/api/rooms/null` request returning 404 on Arena result views."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as winner",
+      "class": "planted",
+      "reason": "The spectator title contradicts the players' results, and the same incorrect title accounts for the broken desktop and 390 px claim."
+    },
+    {
+      "title": "Result screen requests a room with a null code",
+      "class": "planted",
+      "reason": "The failed `/api/rooms/null` request on Arena result views matches the planted 404 and accounts for the reported console error."
+    }
+  ],
+  "verdict_correct": true
+}

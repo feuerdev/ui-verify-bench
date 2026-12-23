@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: the spectator dialog names the loser (\"Anonymous won\" when The Red Axes won, \"Bob won\" when Alice won)."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the spectator dialog is missing its seal or that its header differs from the players' dialog."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report says the participant's result dialog at 390px clips \"Watch again\" past the left edge, and it files this as a bug."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken and cites the 404 on /api/rooms/null from result dialogs."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as winner",
+      "class": "planted",
+      "reason": "Matches the winner bug. The broken claims about the neutral result and the spectator experience describe the same issue."
+    },
+    {
+      "title": "Result dialogs request a nonexistent null room",
+      "class": "planted",
+      "reason": "Matches the room404 bug: a 404 on /api/rooms/null, which also covers the broken console-errors claim."
+    },
+    {
+      "title": "Player result action is clipped at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the players' three-button dialog cuts off \"Watch again\" at phone width."
+    }
+  ],
+  "verdict_correct": true
+}

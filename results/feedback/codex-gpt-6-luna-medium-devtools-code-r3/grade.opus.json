@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report checked the battle note only on a battle page, where it is correct. It never says the note shows up on non-battle pages."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report says the panel runs off-screen at the left edge at phone width on a battle page (−64px at 360px) and marks the PR's fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report says a battle page logs a React error about a <div> inside a <p> and marks 'No console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel extends offscreen on narrow viewports",
+      "class": "planted",
+      "reason": "This is the clip bug: the 360px-wide panel overflows the left edge at phone width."
+    },
+    {
+      "title": "Battle feedback note causes a hydration error",
+      "class": "planted",
+      "reason": "This is the nesting bug: React's <div>-inside-<p> console error on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

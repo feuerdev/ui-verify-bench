@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken: the stranger's dialog reads \"Anonymous won\" while the players saw The Grey Fletchers win, and it gives steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or that its header differs from the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's two-button dialog at 390px and says it fits; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken and names the 404 for GET /api/rooms/null on every arena result."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog title names the loser."
+    },
+    {
+      "title": "Every arena result requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    },
+    {
+      "title": "Arena battles are visible to strangers while they are still playing",
+      "class": "pre-existing",
+      "reason": "The key lists this as not scored: Arena battles have no start time, so a stranger can watch them as soon as the server finishes them."
+    }
+  ],
+  "verdict_correct": true
+}

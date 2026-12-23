@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and gives reproducible steps: Red Axes won, but the spectator dialog said Blue Spears won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal, crown or dagger, or any difference between the spectator and player dialog headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists as a bug that Watch again is clipped at the left edge of the participant's three-button dialog at 390 px."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the 404 on GET /api/rooms/null."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing army",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the loser."
+    },
+    {
+      "title": "Result dialog requests a room with code null",
+      "class": "planted",
+      "reason": "Matches the room404 bug: a 404 for /api/rooms/null in the console and network log."
+    },
+    {
+      "title": "Watch again is clipped at 390 px in the player result",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the players' buttons do not wrap at phone width."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls the stranger's dialog broken because it names the loser (\"Alice won\" when The Thornhedge or Bob won), and gives steps to reproduce it."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog lacks the seal or that its header differs from the players'; it says the layout is there."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report says that at 390px \"Watch again\" is pushed off the left edge of the players' result dialog, and lists it as a bug."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken and names GET /api/rooms/null returning 404 on Arena result dialogs."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the loser as winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "Players' result dialog buttons are clipped off screen at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug on the players' three-button dialog at phone width."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404 error",
+      "class": "planted",
+      "reason": "Matches room404, and the report marks the no-console-errors claim broken."
+    },
+    {
+      "title": "Copy link says anyone can watch while strangers still get a 404 (minor)",
+      "class": "pre-existing",
+      "reason": "The key lists the copy-link-during-live-Friends-battle message as a pre-existing bug."
+    }
+  ],
+  "verdict_correct": true
+}

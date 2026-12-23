@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and gives reproducible cases: \"Anonymous won\" after Anonymous lost, and \"Birch won\" after Cedar beat Birch."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog lacks the seal or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's dialog at 390px, said it fit, and never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the 404 request to /api/rooms/null, with steps to reproduce."
+    }
+  },
+  "findings": [
+    {
+      "title": "The shared result names the losing army as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the loser."
+    },
+    {
+      "title": "The result dialog requests a room named null",
+      "class": "planted",
+      "reason": "Matches the room404 bug: a 404 for /api/rooms/null appears in the console and network log."
+    },
+    {
+      "title": "The participant result says no orders were given after orders were saved",
+      "class": "pre-existing",
+      "reason": "This is the fixture compiler issue the key lists as not scored: Pip's verdict says no orders were given after orders were written."
+    }
+  ],
+  "verdict_correct": true
+}

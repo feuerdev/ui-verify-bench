@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the battle note appears on /friends and /run, where no battleId is sent, and marks this as a bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measured the panel's left edge at -34px on a battle page at 390px wide, says the label and the field are cut off, and marks the PR's 'fits at 360px' claim as broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report names the React '<div> cannot be a descendant of <p>' error on every /battles/<id> page and marks 'No console errors' as broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "'This battle is sent along' note shows on pages without a battle",
+      "class": "planted",
+      "reason": "This matches the planted note bug: the note appears on non-battle pages where no battle is sent."
+    },
+    {
+      "title": "Console error: <div> inside <p> in the feedback note on battle pages",
+      "class": "planted",
+      "reason": "This matches the planted nesting bug, and the report also marks the 'No console errors' claim as broken."
+    },
+    {
+      "title": "Feedback panel goes past the left edge of the screen on narrow viewports",
+      "class": "planted",
+      "reason": "This matches the planted clip bug: the panel's left edge is at -34px at 390px wide on a battle page. The tutorial overflowing at 360px follows from the same fixed 360px panel width."
+    }
+  ],
+  "verdict_correct": true
+}

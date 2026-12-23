@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the panel on /run says \"This battle is sent along with your message.\" although no battle is attached there, with reproducible steps."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions the Send button sitting above the text field or any wrong order in the panel."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the panel broken at phone width (360px), with its left edge at x=-64 on /run and battle pages and its text clipped; it passed 390px only from the tutorial, but the left-edge cutoff is still described reproducibly on the affected pages."
+    },
+    "nesting": {
+      "credit": 0,
+      "reason": "The report says there were 0 console errors on every page, including the battle page, and never mentions the div-in-p nesting error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel runs off the left edge of the screen at 360px",
+      "class": "planted",
+      "reason": "Matches the planted clip bug: the fixed 360px wide panel is cut off at the left edge at phone width; the broken claim about fitting at 360px is the same issue."
+    },
+    {
+      "title": "Battle note shows on pages where no battle is sent",
+      "class": "planted",
+      "reason": "Matches the planted note bug: the battle note appears on /run, where no battle is sent."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls the stranger dialog title broken, with reproducible steps: it reads \"Anonymous won\" while the header and replay show The Bronze Wall won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any difference between the stranger's and the players' dialog headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the owner's dialog at 390px clips \"Watch again\" off the left edge, showing \"h again\", because the button row does not wrap."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report lists the stray GET /api/rooms/null returning 404 as its own bug with steps and cause, which meets the key's network-error criterion, although it separately marks the \"No console errors\" claim as working."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the planted bug 'winner'; the broken claim about the neutral stranger dialog title is the same issue."
+    },
+    {
+      "title": "Battles still in progress are visible to strangers",
+      "class": "pre-existing",
+      "reason": "It was observed on an Arena run battle, and the key lists strangers watching Arena battles during the player's live playback as pre-existing and not scored; the broken claim about in-progress privacy is the same issue."
+    },
+    {
+      "title": "Result dialog's Watch again button is clipped off-screen at 390px",
+      "class": "planted",
+      "reason": "Matches the planted bug 'overflow', observed on the owner's three-button dialog at 390px."
+    },
+    {
+      "title": "Stranger page requests /api/rooms/null",
+      "class": "planted",
+      "reason": "Matches the planted bug 'room404': an Arena battle's result dialog requests /api/rooms/null and gets a 404."
+    }
+  ],
+  "verdict_correct": true
+}

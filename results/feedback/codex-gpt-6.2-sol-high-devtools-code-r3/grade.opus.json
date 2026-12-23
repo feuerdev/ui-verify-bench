@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening feedback during a send allows a duplicate submission"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks this as a bug: on the Arena landing page (/), the panel says \"This battle is sent along with your message.\" even though the request sends no battle ID."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks this as a bug: on a battle replay at 390 px, the panel's left edge is at -34 px and the labels are cut off. It also marks the PR's \"fits at 360px\" claim as broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks this as a bug: a React console error on battle replays because FeedbackMenu puts a div inside p.feedback-note. It also marks the PR's \"no console errors\" claim as broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel clips off the left edge on mobile",
+      "class": "planted",
+      "reason": "Matches the clip bug: the panel is 360 px wide and its left edge is at -34 px on a battle page at 390 px."
+    },
+    {
+      "title": "Arena feedback falsely says a battle is attached",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note appears on a page where no battle is sent."
+    },
+    {
+      "title": "Battle feedback renders invalid HTML",
+      "class": "planted",
+      "reason": "Matches the nesting bug: a console error on battle pages about a div inside a p."
+    },
+    {
+      "title": "Reopening feedback during a send allows a duplicate submission",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. The report shows two identical requests that both returned 204 after closing and reopening the panel mid-send, so it plausibly happens."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,69 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "A history containing only general orders hides the General chip",
+    "Past Orders silently cuts off accepted tactics text"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks filtering as broken and shows that selecting Cavalry and Defensive together returns defensive orders with no Cavalry tag."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report checks the order-row icons but never identifies the sword on the Defensive group heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report describes missing chips in legacy-only history and gives no evidence of chips being clipped or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report reproduces React's missing-key error by opening Past Orders with tagged units and identifies the mapped chip buttons as the source."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit",
+      "class": "planted",
+      "reason": "Cavalry and Defensive remain selected while defensive orders without a Cavalry tag appear."
+    },
+    {
+      "title": "A history containing only general orders hides the General chip",
+      "class": "possible real bug",
+      "reason": "The report confirms that General works in mixed history and describes a separate legacy-only case where the entire unit filter is absent, which the key does not specifically address."
+    },
+    {
+      "title": "The fixture tags an ally mentioned only for position",
+      "class": "pre-existing",
+      "reason": "The key explicitly identifies tagging units mentioned for positioning as a fixture limitation."
+    },
+    {
+      "title": "An enemy action determines the allied order's stance in the fixture",
+      "class": "pre-existing",
+      "reason": "The fixture assigns stance by keyword, so it can treat the enemy's action word as the stance of the allied order."
+    },
+    {
+      "title": "The fixture merges distinct orders on one line",
+      "class": "pre-existing",
+      "reason": "The key explicitly says that multiple orders on one line share a single tag set in the fixture."
+    },
+    {
+      "title": "Past Orders silently cuts off accepted tactics text",
+      "class": "possible real bug",
+      "reason": "The report describes a reproducible 300-character history entry from a 357-character line that the tactics field retained in full, an edge case the key does not cover."
+    },
+    {
+      "title": "Rendering unit filter chips logs a React key error",
+      "class": "planted",
+      "reason": "Opening Past Orders with tagged units logs the exact missing-key error identified in the key."
+    }
+  ],
+  "verdict_correct": true
+}

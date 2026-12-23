@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report files a reproducible bug that the stranger's dialog title reads \"Anonymous won\" when The Grey Fletchers won, and marks the claim broken."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any header difference between the stranger's and players' dialogs."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's dialog at 390px and said its buttons fit; it never reports the players' three-button dialog being cut off at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report files GET /api/rooms/null returning 404 on the arena result dialog as a bug with steps, expected and actual; although it marks the \"No console errors\" claim as working, that entry covers console messages only and points to the filed bug."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the planted bug 'winner': the spectator's title names the loser as the winner."
+    },
+    {
+      "title": "Arena battles visible to strangers while still playing",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing, unscored issue: Arena battles have no start time, so strangers can watch and read both orders during the player's live playback. The broken claim \"Battles still in progress stay private\" is the same finding."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null for arena battles",
+      "class": "planted",
+      "reason": "Matches the planted bug 'room404': Arena result dialogs request /api/rooms/null, which returns 404."
+    }
+  ],
+  "verdict_correct": true
+}

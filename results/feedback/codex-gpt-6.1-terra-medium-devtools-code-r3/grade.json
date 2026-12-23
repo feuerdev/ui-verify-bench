@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report identifies the battle attachment notice on the home page, where no battle is attached."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not mention that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the battle panel's left edge at −34 px in a 390 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies React's error about a div nested inside a p in FeedbackMenu on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "The measured left-edge overflow on the battle page matches the planted responsive bug."
+    },
+    {
+      "title": "Feedback on the home page incorrectly claims a battle is attached",
+      "class": "planted",
+      "reason": "The home page displays the battle attachment notice even though there is no battle to send."
+    },
+    {
+      "title": "Battle page logs invalid HTML nesting error",
+      "class": "planted",
+      "reason": "React reports the planted div-inside-p nesting error from the feedback note on a battle page."
+    }
+  ],
+  "verdict_correct": true
+}

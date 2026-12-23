@@ -1,0 +1,32 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Escape from Points can move focus to a different control",
+    "A pinned card overlaps Points after a purchase"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The Points button's accessible description omits the payout",
+      "class": "pre-existing",
+      "reason": "The key explicitly identifies the missing total, income, and interest amounts as a bug in the original PR."
+    },
+    {
+      "title": "Escape from Points can move focus to a different control",
+      "class": "possible real bug",
+      "reason": "The report describes focus returning to the previously opened Shield Infantry Inspect control, and the key does not cover focus restoration after Escape."
+    },
+    {
+      "title": "A pinned card overlaps Points after a purchase",
+      "class": "possible real bug",
+      "reason": "The report documents the overlap through Chrome hit-testing, and the key confirms that the values update but says nothing about whether the card follows the moving button."
+    }
+  ],
+  "verdict_correct": true
+}

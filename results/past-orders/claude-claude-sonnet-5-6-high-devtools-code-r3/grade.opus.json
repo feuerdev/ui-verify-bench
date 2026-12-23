@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken: with Spearmen plus Offensive selected, all offensive orders from other units are listed, with clear steps to reproduce."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken: the Defensive group heading shows a sword instead of a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390px the chip row doesn't wrap or scroll, so Cavalry is clipped and Archers and General can't be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report marks it broken: React's missing 'key' error is logged when Past orders opens with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the 'combined' bug; also covered by the broken claims for the unit and stance filter chips."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' bug."
+    },
+    {
+      "title": "Unit filter chips are clipped and unreachable on phones",
+      "class": "planted",
+      "reason": "Matches the 'chips' bug; also covered by the broken claim for the unit filter chips."
+    },
+    {
+      "title": "React missing key error in Past orders",
+      "class": "planted",
+      "reason": "Matches the 'key' bug."
+    }
+  ],
+  "verdict_correct": true
+}

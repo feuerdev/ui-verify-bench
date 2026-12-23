@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Fighting immediately after entering tactics can compile an empty plan"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and gives reproducible cases: with Cavalry plus Defensive selected, a Spearmen order appears, and with Archers plus Offensive selected, cavalry-only and army-wide orders appear."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions the Defensive group heading icon and only says the chip and row icons were correct."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not test or mention phone-width layout or cut-off chips."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React 'unique key' error that appears when Past Orders opens, as a bug with steps to reproduce."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit",
+      "class": "planted",
+      "reason": "This matches the combined bug: once a stance is chosen, the unit filter is ignored."
+    },
+    {
+      "title": "The fixture classifies defending a flank as offensive",
+      "class": "pre-existing",
+      "reason": "The fixture tags stance by keyword only, and 'flank' is an offensive keyword. The key lists this as pre-existing and not scored."
+    },
+    {
+      "title": "The fixture tags a protected ally as receiving the order",
+      "class": "pre-existing",
+      "reason": "The fixture tags any unit named in the order, including units that are only mentioned. The key lists this as pre-existing."
+    },
+    {
+      "title": "Fighting immediately after entering tactics can compile an empty plan",
+      "class": "possible real bug",
+      "reason": "The compile request itself had empty instructions and history stayed empty. That points to an input-state race, not the fixture's known habit of assigning plans only to archers and cavalry, and the key does not cover it."
+    },
+    {
+      "title": "Opening populated Past Orders logs a React list-key error",
+      "class": "planted",
+      "reason": "This matches the key bug: React's missing-key console error."
+    }
+  ],
+  "verdict_correct": true
+}

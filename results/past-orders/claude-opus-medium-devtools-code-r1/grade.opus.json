@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report lists it as a bug and marks the stance claim broken: with Archers and Offensive selected, Cavalry and Everyone orders still show, and it names the faulty return statement as the cause."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report lists as a bug, and marks broken, that the Defensive group heading shows a sword icon because groupByStance sets icon: 'sword'."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report lists as a bug that at 390px the unit chips stay on one line with overflow hidden, so 'General' is completely hidden and can't be clicked."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists as a bug the console error 'Each child in a list should have a unique \"key\" prop' from TacticsField when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the 'combined' bug: with a stance chosen, the unit filter is dropped."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' bug."
+    },
+    {
+      "title": "Filter chips clipped and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the 'chips' bug: General is cut off at 390px."
+    },
+    {
+      "title": "React missing-key warning in TacticsField",
+      "class": "planted",
+      "reason": "Matches the 'key' bug: the console shows a missing key prop error."
+    }
+  ],
+  "verdict_correct": true
+}

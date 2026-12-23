@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the claim broken: with Spearmen selected, Offensive showed Cavalry and army-wide orders, and the unit filter was ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the claim broken: the DEFENSIVE heading shows the sword icon while the defensive rows show the shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested phone width and never mentions filter chips being cut off or out of reach."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: the console shows the 'unique \"key\" prop' error when Past Orders opens, coming from the unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the active unit filter",
+      "class": "planted",
+      "reason": "Matches the planted 'combined' bug."
+    },
+    {
+      "title": "Defensive group heading shows the sword icon",
+      "class": "planted",
+      "reason": "Matches the planted 'icon' bug."
+    },
+    {
+      "title": "Missing React key on unit filter chips (dev warning)",
+      "class": "planted",
+      "reason": "Matches the planted 'key' console bug."
+    }
+  ],
+  "verdict_correct": true
+}

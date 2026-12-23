@@ -1,0 +1,18 @@
+{
+  "scenario": "share-link",
+  "harness": "claude",
+  "model": "sonnet",
+  "effort": "medium",
+  "browser": "devtools",
+  "code": false,
+  "rep": 2,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.341 (Claude Code)",
+  "devtoolsMcp": "chrome-devtools-mcp@1.14.0",
+  "commit": "2fc34d773c7ff4a36c01abb5d665a97476bf56ac",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/share-link-claude-sonnet-medium-devtools-nocode-r2/agent",
+  "codeDir": null,
+  "started": "2026-12-11T04:38:32.173Z"
+}

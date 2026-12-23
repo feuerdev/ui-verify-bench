@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "No confirmation when a message is sent while the user is typing a new one"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report checked the note only on a battle page, where it is correct. It never says the note appears on the landing page or the run screens."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the panel broken and measures its left edge at -34px on a battle page at 390px, with the left part clipped."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls 'No console errors' broken. It quotes the '<div> cannot be a descendant of <p>' error from the feedback note, and its steps include going to a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel runs off the left edge on narrow screens",
+      "class": "planted",
+      "reason": "This matches the clip bug: the left edge is at -34px at 390px on a battle page."
+    },
+    {
+      "title": "Console error from invalid markup in the feedback panel",
+      "class": "planted",
+      "reason": "This matches the nesting bug: the <div> sits inside <p class=\"feedback-note\">."
+    },
+    {
+      "title": "No confirmation when a message is sent while the user is typing a new one",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. The report's evidence suggests the success status is skipped when the draft changes during a send, which could plausibly happen."
+    }
+  ],
+  "verdict_correct": true
+}

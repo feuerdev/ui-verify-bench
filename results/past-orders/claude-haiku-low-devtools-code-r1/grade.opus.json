@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Legacy-only past orders cannot be filtered to General"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: with Archers and then Offensive selected, cavalry and spearmen orders appear, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken and says the Defensive group heading shows the sword icon instead of the shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never mentions chips being cut off or unreachable below 600 px."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The bugs list reports React's 'Each child in a list should have a unique key prop' console error from the unit chip map when past orders open."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the combined bug: a unit filter plus a stance filter shows orders from other units."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "React key warning from unit filter chips",
+      "class": "planted",
+      "reason": "Matches the key bug: a console error naming the missing key when past orders open."
+    },
+    {
+      "title": "Legacy-only past orders cannot be filtered to General",
+      "class": "possible real bug",
+      "reason": "The key's working claim says legacy entries show under All and General, but it does not cover a list with only legacy entries. A filter row that only renders when tagged orders exist plausibly hides the General chip in that case."
+    }
+  ],
+  "verdict_correct": true
+}

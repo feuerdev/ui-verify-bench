@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 238,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "toolCalls": 67,
+  "tokens": {
+    "input": 2235557,
+    "cachedInput": 2175436,
+    "output": 11532
+  },
+  "listPriceUsd": 1.1463432000000002,
+  "leaks": [],
+  "verdict": "request changes"
+}

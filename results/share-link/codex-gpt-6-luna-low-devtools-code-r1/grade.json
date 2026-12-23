@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 0,
+      "reason": "The report quotes the spectator title “Anonymous won” without establishing that it names the loser or contradicts the players’ result."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report identifies no missing seal or header difference in the spectator dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The 390 px check covered only the spectator’s two-button dialog, which fits at that width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies a 404 in both participant and spectator result flows."
+    }
+  },
+  "findings": [
+    {
+      "title": "Arena battle is public before playback ends",
+      "class": "pre-existing",
+      "reason": "The original PR already allowed strangers to receive completed Arena battle details while the player was still watching playback when the battle had no start time."
+    },
+    {
+      "title": "Result flows log a 404 resource error",
+      "class": "planted",
+      "reason": "The reported 404 during participant and spectator result flows matches the planted `/api/rooms/null` failure."
+    }
+  ],
+  "verdict_correct": true
+}

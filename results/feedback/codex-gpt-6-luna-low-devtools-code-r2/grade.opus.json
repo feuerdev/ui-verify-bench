@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only saw the battle note on a battle page, where it belongs, and never mentions it showing up on the Arena landing page or the run screens."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and gives repro steps: at phone width on a battle page (not the tutorial), the panel's left edge sits at -64px, off the left of the screen, which matches a 360px-wide panel in a 360px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names React's `<div>`-inside-`<p>` error on the battle page, coming from the battle note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This is the planted clip bug: the 360px-wide panel overflows off the left edge at phone width on non-tutorial pages."
+    },
+    {
+      "title": "Battle feedback note causes invalid HTML nesting and a console hydration error",
+      "class": "planted",
+      "reason": "This is the planted nesting bug: the `<div>`-inside-`<p>` console error on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

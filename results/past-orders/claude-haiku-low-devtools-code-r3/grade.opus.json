@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: with Cavalry and Offensive selected, every offensive order is listed, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken: the Defensive group heading shows a sword icon, while the row and chip icons are correct."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested phone width and does not mention filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: opening Past orders logs React's 'Each child in a list should have a unique \"key\" prop' error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the combined-filter bug: a unit chip plus a stance chip lists offensive orders from other units."
+    },
+    {
+      "title": "Defensive group heading shows sword icon",
+      "class": "planted",
+      "reason": "Matches the icon bug in the Defensive group heading."
+    },
+    {
+      "title": "React key warning from TacticsField on opening Past orders",
+      "class": "planted",
+      "reason": "Matches the missing-key console error when past orders open."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and gives reproducible steps showing Cavalry + Offensive lists archers' and army-wide orders because the unit filter is dropped."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the Defensive group heading shows the sword icon instead of the shield, with steps to reproduce."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never mentions phone width or filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report never mentions a console error or a missing React key."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the unit filter",
+      "class": "planted",
+      "reason": "Matches planted bug 'combined'; the broken claim 'Unit and stance filters combine correctly' describes the same issue."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches planted bug 'icon': the Defensive heading shows a sword while chips and rows correctly use the shield."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report does not describe selecting a unit and a stance together or seeing orders from other units."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report confirms the Defensive group exists and describes the row icons, but does not identify the sword on the Defensive heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe any filter chips being cut off or unreachable at phone width."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report flags the React missing-key warning as a bug, quotes the warning, and gives steps to reproduce it by opening Past Orders after compiling orders."
+    }
+  },
+  "findings": [
+    {
+      "title": "Past Orders rendering emits a React missing-key warning",
+      "class": "planted",
+      "reason": "Opening Past Orders produced the expected React warning about a missing unique key prop and identified TacticsField."
+    }
+  ],
+  "verdict_correct": true
+}

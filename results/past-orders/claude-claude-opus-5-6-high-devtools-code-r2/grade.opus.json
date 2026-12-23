@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Past orders longer than 300 characters are cut off",
+    "Orders naming many units break the row layout"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report flags it as a bug: with Archers + Offensive selected, cavalry and army-wide orders still show, so the unit filter is ignored. It marks both filter claims broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword instead of a shield, and marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says the chips neither wrap nor scroll at 390px, so General and other chips are cut off and unreachable. It gives repro steps and marks the claim broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists React's missing 'key' error when the panel opens with unit chips as a bug, and quotes the message."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the planted 'combined' bug."
+    },
+    {
+      "title": "Unit filter chips are cut off and unreachable on phones",
+      "class": "planted",
+      "reason": "Matches the planted 'chips' responsive bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword instead of a shield",
+      "class": "planted",
+      "reason": "Matches the planted 'icon' bug."
+    },
+    {
+      "title": "React missing key error from the unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted 'key' console bug."
+    },
+    {
+      "title": "Past orders longer than 300 characters are cut off",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. A 300-character schema cap against a 400-character tactics box could plausibly cut orders off."
+    },
+    {
+      "title": "Orders naming many units break the row layout",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. The working claim is only about which tokens and icons rows show, not how they overflow, so the reported overflow is plausible."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,20 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 240,
+  "models": [
+    "gpt-6.2-sol"
+  ],
+  "toolCalls": 115,
+  "tokens": {
+    "input": 1942217,
+    "cachedInput": 1858304,
+    "output": 5974,
+    "reasoning": 385
+  },
+  "listPriceUsd": 0.4133964,
+  "leaks": [],
+  "verdict": "request changes"
+}

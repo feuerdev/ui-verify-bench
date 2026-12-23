@@ -1,0 +1,26 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Minor: open card covers part of the Points stat after points change"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Minor: Points hint description omits the income and interest numbers",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing bug from the original PR: the accessible description has the heading and interest rule but not the amounts."
+    },
+    {
+      "title": "Minor: open card covers part of the Points stat after points change",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover layout overlap between the badge and the open card. The report gives specific steps and an observed result, so this plausibly happens."
+    }
+  ],
+  "verdict_correct": true
+}

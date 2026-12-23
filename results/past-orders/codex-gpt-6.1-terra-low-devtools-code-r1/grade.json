@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combined filters broken and shows that selecting General and Offensive still displays offensive Archers orders."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report mentions seeing sword and shield icons without identifying the sword on the Defensive heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report gives no phone-width observation of clipped or unreachable filter chips."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key warning when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit filter",
+      "class": "planted",
+      "reason": "Offensive Archers orders appear even while General and Offensive are both selected."
+    },
+    {
+      "title": "Fixture tags the protected unit as an order recipient",
+      "class": "pre-existing",
+      "reason": "The fixture's keyword tagging assigns the order to both the shield infantry receiving it and the archers they are told to defend."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger's dialog broken because it names the loser ('Alice won') while the header and the players' dialogs show the real winner, and gives steps to reproduce it."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions that the stranger's dialog is missing the seal or emblem, or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks 390px support broken: in the participant's three-button dialog, 'Watch again' sits at -42px and shows as 'h again', while the stranger's dialog fits."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the 404 on GET /api/rooms/null in arena and stranger views."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null, 404 console error",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug."
+    },
+    {
+      "title": "'Watch again' clipped in the participant result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the planted overflow bug in the players' three-button dialog."
+    }
+  ],
+  "verdict_correct": true
+}

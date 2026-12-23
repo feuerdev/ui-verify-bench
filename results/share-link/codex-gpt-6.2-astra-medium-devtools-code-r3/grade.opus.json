@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives reproducible steps: Cedar won 1–0, but the spectator's dialog read \"Birch won\", and the same reversal happened in the arena."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the spectator's dialog is missing the crown or dagger seal, or that its header differs from the players' dialog."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: at 390px the players' three-button dialog pushes Watch again past the left edge and clips it."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken and names the 404 for /api/rooms/null on finished results."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result declares the loser the winner",
+      "class": "planted",
+      "reason": "This matches the winner bug."
+    },
+    {
+      "title": "Finished results request a room named null (/api/rooms/null 404)",
+      "class": "planted",
+      "reason": "This matches the room404 bug. It also covers the broken \"No console errors\" claim."
+    },
+    {
+      "title": "The player's Watch again button is clipped at 390px",
+      "class": "planted",
+      "reason": "This matches the overflow bug in the players' three-button dialog."
+    },
+    {
+      "title": "The database query does more than add an OR for complete status",
+      "class": "pre-existing",
+      "reason": "The key lists the mismatch between the PR description and the query as a pre-existing bug that is not scored."
+    }
+  ],
+  "verdict_correct": true
+}

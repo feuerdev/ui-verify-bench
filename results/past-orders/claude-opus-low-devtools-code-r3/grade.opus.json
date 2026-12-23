@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken: picking General and then Offensive still showed a Cavalry order, so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken: the DEFENSIVE group heading shows the sword icon, while the order rows' icons are correct."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never says that filter chips are cut off or can't be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: the console warns about a missing unique \"key\" prop when Past Orders opens with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "This is the planted combined-filter bug: General plus Offensive also showed a Cavalry order."
+    },
+    {
+      "title": "Defensive group heading uses sword icon",
+      "class": "planted",
+      "reason": "This is the planted icon bug on the Defensive heading."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "This is the planted console bug: the missing key warning comes from the unit chips."
+    }
+  ],
+  "verdict_correct": true
+}

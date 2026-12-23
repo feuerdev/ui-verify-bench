@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows the dialog naming Red Test as the winner after the scoreboard showed Blue Test won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report gives no evidence about the spectator's missing seal or the difference between the two dialog headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The bug list reports that Watch again is clipped at the left edge of the Arena player's result dialog at 390 px."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and records a GET to /api/rooms/null returning 404 when an Arena spectator opens the result."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator dialog names the losing side as the winner",
+      "class": "planted",
+      "reason": "The spectator dialog names the loser in both tested battle types."
+    },
+    {
+      "title": "Finished spectator replays request a room called null",
+      "class": "planted",
+      "reason": "The Arena spectator result triggers the planted /api/rooms/null request and logs a 404."
+    },
+    {
+      "title": "Watch again is clipped in the Arena player result at 390 px",
+      "class": "planted",
+      "reason": "The clipped label shows the planted overflow in the player's three-button dialog at phone width."
+    }
+  ],
+  "verdict_correct": true
+}

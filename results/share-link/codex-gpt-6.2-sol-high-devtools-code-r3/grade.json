@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner as broken and shows that the dialog names the losing side in both Arena and Friends battles."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention the missing spectator seal or any difference between the spectator and player dialog headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report identifies the Arena participant’s clipped Watch again button at a 390px viewport."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim as broken and identifies the GET request to /api/rooms/null that returns 404 when the result opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator dialog names the losing side",
+      "class": "planted",
+      "reason": "The spectator dialog names the loser as the winner, contradicting the recorded result."
+    },
+    {
+      "title": "Result dialog requests a room with code null",
+      "class": "planted",
+      "reason": "Opening an Arena result triggers /api/rooms/null and logs the resulting 404."
+    },
+    {
+      "title": "Watch again is clipped at 390px",
+      "class": "planted",
+      "reason": "At phone width, the Arena participant’s three-button result dialog clips Watch again on the left."
+    },
+    {
+      "title": "Copy confirmation says a still-private duel is watchable",
+      "class": "pre-existing",
+      "reason": "The key lists the original PR’s misleading copy confirmation for Friends battles whose live playback has yet to end."
+    }
+  ],
+  "verdict_correct": true
+}

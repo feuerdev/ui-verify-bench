@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says, as a bug, that the panel shows \"This battle is sent along with your message\" on the arena landing page at /, which is not a battle page."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken: at phone width the panel's left edge is 64px off-screen on the arena landing page, so the find does not rest only on the tutorial."
+    },
+    "nesting": {
+      "credit": 0,
+      "reason": "The report did not visit a battle page and marked the console claim 'not checked', so it never reports the <div>-in-<p> error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel extends beyond the viewport on narrow screens",
+      "class": "planted",
+      "reason": "This matches the clip bug: the 360px panel goes past the left edge on non-tutorial pages, measured at -64px on the landing page."
+    },
+    {
+      "title": "Feedback claims to attach a battle on the arena landing page",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on a page that is not a battle page."
+    }
+  ],
+  "verdict_correct": true
+}

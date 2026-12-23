@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only saw the note on a battle page, where it is correct. It never says the note shows on non-battle pages or claims a battle is sent where none is."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390px on a battle page the panel's left edge is at -34px and the text is clipped, with steps to reproduce."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks it broken: on battle pages React logs \"<div> cannot be a descendant of <p>\", and the report traces it to the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on battle pages at phone widths",
+      "class": "planted",
+      "reason": "This matches the clip bug: the 360px panel's left edge is off-screen at 390px (-34px) on pages other than the tutorial."
+    },
+    {
+      "title": "Invalid DOM nesting in the feedback note (hydration error)",
+      "class": "planted",
+      "reason": "This matches the nesting bug: React's div-inside-p console error on /battles/<id> pages."
+    }
+  ],
+  "verdict_correct": true
+}

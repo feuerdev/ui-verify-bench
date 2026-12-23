@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "Bug 1 says the unit filter is ignored once a stance is chosen, gives steps to reproduce, and calls it broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "Bug 2 says the Defensive group heading shows the sword icon while its rows correctly show the shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never mentions chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "Bug 3 reports the console error about the missing unique key prop on the unit chips when past orders open."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit and stance filters do not combine",
+      "class": "planted",
+      "reason": "Matches the planted combined-filter bug."
+    },
+    {
+      "title": "Defensive group header uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the planted icon bug."
+    },
+    {
+      "title": "React key warning on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted missing-key console error."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken: the stranger's dialog title reads 'Anonymous won' when The Bronze Wall won. It includes steps to reproduce it."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or emblem in the stranger's dialog header."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's two-button dialog at 390px, never the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 0,
+      "reason": "The report says there was no /api/rooms/null request and marks 'No console errors' as working."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the planted 'winner' bug: the stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "In-progress arena battles are visible to strangers",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing bug, not scored: Arena battles have no start time, so a stranger can watch one as soon as the server finishes it."
+    }
+  ],
+  "verdict_correct": true
+}

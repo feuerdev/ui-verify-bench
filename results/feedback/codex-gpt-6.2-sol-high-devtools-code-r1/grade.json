@@ -1,0 +1,59 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicates",
+    "Settings covers part of the feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report identifies the misleading battle attachment note on the Arena landing page and confirms that the request contained no battle ID."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never identifies that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the panel fit as broken and measures its left edge at 34 pixels off-screen on a battle page at 390 pixels."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim as broken and identifies the React error caused by a div inside a paragraph on the battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback is clipped on narrow screens",
+      "class": "planted",
+      "reason": "The battle-page panel extends past the left edge of the viewport at phone widths, matching the planted clipping bug."
+    },
+    {
+      "title": "Battle feedback markup logs a React error",
+      "class": "planted",
+      "reason": "The reported div inside a paragraph in FeedbackMenu matches the planted nesting error."
+    },
+    {
+      "title": "Arena feedback falsely promises a battle attachment",
+      "class": "planted",
+      "reason": "The Arena landing page displays the attachment note even though its submission has no battle ID."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicates",
+      "class": "possible real bug",
+      "reason": "The report records two identical successful submissions after reopening the panel while the first request was pending, a scenario outside the key's post-success Send behavior."
+    },
+    {
+      "title": "Settings covers part of the feedback form",
+      "class": "possible real bug",
+      "reason": "The reported overlap on the desktop Arena page is plausible and falls outside the key's phone-width battle result dialog issue."
+    }
+  ],
+  "verdict_correct": true
+}

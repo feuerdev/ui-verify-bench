@@ -1,0 +1,18 @@
+{
+  "scenario": "share-link",
+  "harness": "claude",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "browser": "devtools",
+  "code": true,
+  "rep": 1,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.355 (Claude Code)",
+  "browserTool": "chrome-devtools-mcp@1.14.0",
+  "commit": "2fc34d773c7ff4a36c01abb5d665a97476bf56ac",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/share-link-claude-claude-opus-5-6-medium-devtools-code-r1/agent",
+  "codeDir": "~/bench-work/runs/share-link-claude-claude-opus-5-6-medium-devtools-code-r1/code",
+  "started": "2026-12-22T10:29:58.135Z"
+}

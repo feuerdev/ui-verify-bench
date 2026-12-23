@@ -1,0 +1,59 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicate submissions",
+    "Settings obscures the feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the Arena landing page (/) shows 'This battle is sent along with your message.' even though the request has no battleId, and it lists this as a bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measured the battle panel's left edge at -34px at 390px wide, saw clipped labels and input text, and marked the 'fits at 360px' claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report names React's error about a div inside a p in FeedbackMenu on battle pages and marks the 'no console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel extends offscreen on mobile",
+      "class": "planted",
+      "reason": "This matches the clip bug: the fixed-width panel's left edge is at -34px at 390px wide on battle pages."
+    },
+    {
+      "title": "Arena feedback falsely promises a battle attachment",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on / where no battle is sent."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicate submissions",
+      "class": "possible real bug",
+      "reason": "The key does not cover sending again while a request is pending, and two 204 responses for identical requests make this plausible."
+    },
+    {
+      "title": "Battle feedback renders invalid HTML",
+      "class": "planted",
+      "reason": "This matches the nesting bug: React logs the div-inside-p error on battle pages."
+    },
+    {
+      "title": "Settings obscures the feedback form",
+      "class": "possible real bug",
+      "reason": "The key does not mention the Settings and Feedback menus overlapping, and the report describes it plausibly."
+    }
+  ],
+  "verdict_correct": true
+}

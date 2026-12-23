@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives steps: with Cavalry plus Defensive selected, archers' and army-wide defensive orders appear, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the grouping claim broken because the Defensive heading uses the sword SVG while the chip and rows use the shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and shows that at 390 px the chip row is clipped with overflow hidden, so later unit chips and General can't be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists as a bug the React 'unique \"key\" prop' console error that appears when past orders open, naming TacticsField."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance drops the active unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug: the unit filter is ignored once a stance is selected."
+    },
+    {
+      "title": "Mobile layout clips unit filters",
+      "class": "planted",
+      "reason": "Matches the chips bug: below 600 px, chips are cut off and can't be reached. It is the same issue as the broken menu claim."
+    },
+    {
+      "title": "The Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug: the Defensive heading shows a sword instead of a shield."
+    },
+    {
+      "title": "Opening grouped history emits a React list-key error",
+      "class": "planted",
+      "reason": "Matches the key bug: a missing-key console error appears when past orders open."
+    }
+  ],
+  "verdict_correct": true
+}

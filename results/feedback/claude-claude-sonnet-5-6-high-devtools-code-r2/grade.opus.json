@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Closing and reopening during a send allows a duplicate",
+    "New button squeezes the name field on narrow phones"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken: the 'This battle is sent along with your message.' note shows on Arena and Friends, where no battle is sent, and it gives repro steps."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists as a bug that Send sits above the message box and gives repro steps."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the panel's left edge is at -34px on battle and Friends pages, cutting off the label and text, and it marks the PR's 'fits at 360px' claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls it broken: every battle page logs React's '<div> cannot be a descendant of <p>' error from the feedback note, and it marks the 'No console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel runs off the left edge on phones",
+      "class": "planted",
+      "reason": "Matches the clip bug: -34px at 390px on non-tutorial pages; the broken 'fits at 360px' claim is the same issue."
+    },
+    {
+      "title": "Panel says a battle is attached when there is none",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note shows on Arena and Friends."
+    },
+    {
+      "title": "Invalid HTML in the battle note logs a console error",
+      "class": "planted",
+      "reason": "Matches the nesting bug; the broken 'No console errors' claim is the same issue."
+    },
+    {
+      "title": "Closing and reopening during a send allows a duplicate",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. It was tested with a simulated 3s delay and could plausibly happen if the sending state is reset when the panel reopens."
+    },
+    {
+      "title": "Send button is above the message box and skipped by Tab",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    },
+    {
+      "title": "New button squeezes the name field on narrow phones",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. Adding a top-bar button could plausibly shrink the name field at 360px."
+    }
+  ],
+  "verdict_correct": true
+}

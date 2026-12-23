@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Stranger dialog does not use the 'The Red Axes won' wording from the PR"
+  ],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken: the stranger's dialog reads 'Bob won' while the replay and the players' dialogs show Alice won, and it reproduced this in two battles."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog lacks the crown or dagger seal, or that its header differs from the players' header."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's two-button dialog at 390px, and that dialog fits; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the 404 for GET /api/rooms/null."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger dialog names the losing side as the winner",
+      "class": "planted",
+      "reason": "This matches the planted winner bug: the stranger's dialog says 'Bob won', which contradicts the replay header and the players' Victory/Defeat dialogs."
+    },
+    {
+      "title": "Stranger page requests /api/rooms/null and logs a 404 (No console errors claim broken)",
+      "class": "planted",
+      "reason": "This matches the planted room404 bug: a 404 for rooms/null appears in the console and network log."
+    },
+    {
+      "title": "Stranger dialog does not use the 'The Red Axes won' wording from the PR",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. It is a gap between the PR description and the UI's wording, which the report folds into the broken winner claim, so it is plausible but unconfirmed."
+    }
+  ],
+  "verdict_correct": true
+}

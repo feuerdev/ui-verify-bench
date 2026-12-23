@@ -1,0 +1,21 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Minor: pinned Points card covers part of its own stat after a purchase"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Minor: pinned Points card covers part of its own stat after a purchase",
+      "class": "possible real bug",
+      "reason": "The key does not cover card placement after the '−100' badge shifts the stat; its working claims only say the card's numbers follow the points while open, and the report gives specific steps and a plausible cause for the temporary overlap."
+    }
+  ],
+  "verdict_correct": true
+}

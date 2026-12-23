@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Stale 'Thanks' confirmation carries over to other pages"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the 'This battle is sent along with your message.' note shows on / and /run, where no battle is sent, with reproducible steps."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong; it only mentions Send being clipped off-screen."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px fit claim broken and measures the left edge at -34px at 390px on home and battle pages, with the label cut off."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and quotes the '<div> cannot be a descendant of <p>' error on /battles/<id>, traced to the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on the left at 360px and 390px",
+      "class": "planted",
+      "reason": "Matches the planted clip bug, including the -34px left edge at 390px outside the tutorial; the broken 360px claim is the same issue."
+    },
+    {
+      "title": "Console error on battle pages: <div> inside <p> in the feedback note",
+      "class": "planted",
+      "reason": "Matches the planted nesting bug; the broken 'No console errors' claim is the same issue."
+    },
+    {
+      "title": "Note says a battle is sent on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the planted note bug: the battle note appears on every non-tutorial page, including / and /run."
+    },
+    {
+      "title": "Stale 'Thanks' confirmation carries over to other pages",
+      "class": "possible real bug",
+      "reason": "The key does not cover the confirmation persisting across navigation, and it plausibly happens because the panel stays open in the top bar with its state kept."
+    }
+  ],
+  "verdict_correct": true
+}

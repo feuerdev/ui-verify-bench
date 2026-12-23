@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "Report says that with Cavalry plus Defensive selected the list shows defensive orders from every unit, and it marks the claim broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "Report says the Defensive group heading shows a sword instead of a shield and marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "Report says that at 375px some unit chips are clipped and cannot be reached, gives reproduction steps, and marks the claim broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "Report lists the React missing-key console error that appears when past orders with unit chips open."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the unit filter",
+      "class": "planted",
+      "reason": "Matches the 'combined' planted bug."
+    },
+    {
+      "title": "Unit chips cut off on narrow screens",
+      "class": "planted",
+      "reason": "Matches the 'chips' planted bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the 'icon' planted bug."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the 'key' planted bug."
+    },
+    {
+      "title": "Fixture tags protected allies as directed units",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging of positioning-named units as a pre-existing bug that is not scored."
+    }
+  ],
+  "verdict_correct": true
+}

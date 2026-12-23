@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report identifies the combined-filter bug and shows that selecting General and Offensive displays a Spearmen order outside the selected unit filter."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report mentions icons on order rows but does not identify the sword on the Defensive group heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe filter chips becoming cut off or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report marks the missing React key warning as broken and identifies opening Past Orders as the trigger."
+    }
+  },
+  "findings": [
+    {
+      "title": "General and stance filters show an order outside the selected unit filter",
+      "class": "planted",
+      "reason": "The Spearmen order appearing with General and Offensive selected demonstrates that choosing a stance overrides the unit filter."
+    },
+    {
+      "title": "Past Orders renders list children without unique React keys",
+      "class": "planted",
+      "reason": "The bug entry and the broken runtime claim describe the same missing-key warning when Past Orders opens."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the Arena landing page, where no battle exists, falsely claims \"This battle is sent along with your message,\" and gives steps to reproduce it."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px fit claim broken and measures the panel's left edge 64px off-screen on a battle page, so it describes the phone-width overflow on a page other than the tutorial."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and says React logs a div-inside-p error from the battle notice in FeedbackMenu when the round 1 replay opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel clips off the left edge at 360px",
+      "class": "planted",
+      "reason": "This is the clip bug: the 360px-wide panel overflows the left edge at phone width on the battle page, and the report also found clipping in the tutorial at 360px."
+    },
+    {
+      "title": "Entering a battle logs an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "This is the nesting bug: React's div-inside-p error on a battle page, coming from the feedback panel's battle note."
+    },
+    {
+      "title": "Arena feedback falsely says a battle will be attached",
+      "class": "planted",
+      "reason": "This is the note bug: the battle-attached note appears on the Arena landing page, where no battle is sent."
+    }
+  ],
+  "verdict_correct": true
+}

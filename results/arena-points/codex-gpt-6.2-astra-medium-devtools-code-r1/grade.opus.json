@@ -1,0 +1,26 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "The Points tooltip disappears while the button still has keyboard focus"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The Points tooltip disappears while the button still has keyboard focus",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover the tooltip closing when the pointer leaves while the button stays focused. The working claim only says that focusing opens the card, and the report gives concrete DevTools evidence that the card closed while focus remained, so the behaviour plausibly happens."
+    },
+    {
+      "title": "The focused Points button's accessible description omits the payout",
+      "class": "pre-existing",
+      "reason": "This matches the key's unscored pre-existing bug: the button's accessible description has the heading and interest rule but leaves out the income, interest and total amounts."
+    }
+  ],
+  "verdict_correct": true
+}

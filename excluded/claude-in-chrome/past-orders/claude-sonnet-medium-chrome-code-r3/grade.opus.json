@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls the combined filters broken and gives reproducible steps showing that choosing a stance ignores the unit filter (Spearmen + Offensive lists cavalry, archers and everyone orders)."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions the Defensive group heading showing a sword icon; it only says the row icons and grouping work."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not mention phone width or any cut-off or unreachable filter chips."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention any console error or a missing React key prop."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter overrides the unit filter in Past Orders",
+      "class": "planted",
+      "reason": "It matches the planted 'combined' bug; the broken claim 'Unit and stance filters work together' describes the same issue and is counted once here."
+    }
+  ],
+  "verdict_correct": true
+}

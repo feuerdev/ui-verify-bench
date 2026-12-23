@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken with reproducible steps: Cavalry plus Defensive lists Shield Infantry and Spearmen orders because the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions a wrong icon in the Defensive group heading and only says the row icons and grouping work."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not mention phone width or any filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention any console error or missing key warning."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter overrides the unit filter",
+      "class": "planted",
+      "reason": "It matches the planted bug 'combined': with a stance chip selected, the unit filter is ignored."
+    }
+  ],
+  "verdict_correct": true
+}

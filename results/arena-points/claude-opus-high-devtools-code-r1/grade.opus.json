@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points button's accessible description leaves out the income, interest and total amounts (aria-label on the dl)",
+      "class": "pre-existing",
+      "reason": "The report raises this as a non-blocking note rather than a bug. It matches the key's pre-existing item: the accessible description has the heading and interest rule but not the amounts, so it is not scored."
+    }
+  ],
+  "verdict_correct": true
+}

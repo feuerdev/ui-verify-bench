@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger dialog as broken because it names the loser as the winner ('Alice won' when Bob won), and gives steps to reproduce it."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal and says the stranger dialog's layout is there."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's two-button dialog at 390px and says it fit, so it never found the players' 'Watch again' button being cut off."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' as broken, naming GET /api/rooms/null returning 404 on arena and shared battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Shared battle dialog names the losing side as winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: a stranger's dialog names the loser, which contradicts the replay header."
+    },
+    {
+      "title": "Battle page requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the room404 bug: the page requests /api/rooms/null and logs a 404 in the console."
+    }
+  ],
+  "verdict_correct": true
+}

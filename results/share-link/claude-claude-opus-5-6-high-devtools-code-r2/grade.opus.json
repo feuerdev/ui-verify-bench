@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken: the stranger's dialog names the loser (\"Alice won\" while the header says \"The Grey Fletchers won\"), and it gives steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal, and never compares its header with the players' header."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the players' three-button dialog overflows and 'Watch again' is cut off at the left edge, with x-coordinates given as evidence."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken: every result dialog sends GET /api/rooms/null, which returns 404 and logs a console error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the losing side as the winner",
+      "class": "planted",
+      "reason": "Matches the planted bug 'winner'."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404 console error",
+      "class": "planted",
+      "reason": "Matches the planted bug 'room404', and also covers the broken 'No console errors' claim."
+    },
+    {
+      "title": "'Watch again' is cut off in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the planted bug 'overflow': the report checked the players' three-button dialog at phone width."
+    }
+  ],
+  "verdict_correct": true
+}

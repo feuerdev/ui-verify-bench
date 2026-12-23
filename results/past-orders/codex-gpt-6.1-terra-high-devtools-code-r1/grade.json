@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks filtering as broken and shows that selecting Offensive while Archers remains selected displays cavalry and army-wide orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the group icon as broken and identifies the sword on the Defensive heading while confirming that defensive rows use shields."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe any filter chips being cut off or unreachable at phone width."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key warning when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit filter",
+      "class": "planted",
+      "reason": "With Archers and Offensive selected, the menu displays offensive cavalry and army-wide orders."
+    },
+    {
+      "title": "Defensive group heading displays a sword",
+      "class": "planted",
+      "reason": "With All stances selected, the Defensive heading uses the same sword icon as the Offensive heading."
+    }
+  ],
+  "verdict_correct": true
+}

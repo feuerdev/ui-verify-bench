@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: the stranger's dialog title read \"Anonymous won\" when The Red Axes won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, and never compares the stranger's dialog header with the players'."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "At 390px the report checked only the stranger's two-button dialog, which still fits; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks it broken and names the 404 for GET /api/rooms/null on Arena battle results, for both the player and the stranger."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog title is inverted (shows the losing side's name as the winner)",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "Arena battle result requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug, which also makes the PR's \"No console errors\" claim false."
+    }
+  ],
+  "verdict_correct": true
+}

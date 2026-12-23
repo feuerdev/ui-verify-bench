@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls the claim broken and gives reproducible steps showing the stranger's dialog title says 'Anonymous won' (the loser) while the page header says 'The Bronze Wall won'."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any header difference between the stranger's and the players' dialogs."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's two-button dialog at 390px and said it fits, which the key says does not count as finding the overflow in the players' dialog."
+    },
+    "room404": {
+      "credit": 0,
+      "reason": "The report says there were no console errors and names neither a 404 nor a request to rooms/null; its code-only note that RoomScore would get the string \"null\" describes no request or error and says nothing was seen in the game."
+    }
+  },
+  "findings": [
+    {
+      "title": "Shared battle dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "It matches the planted 'winner' bug: the stranger's dialog title names the losing side, and the broken claim about the neutral dialog describes the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

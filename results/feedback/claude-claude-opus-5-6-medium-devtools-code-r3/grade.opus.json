@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it as a bug: Arena, Run and Friends show 'This battle is sent along with your message' even though no battleId is sent."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report marks it as a bug: Send sits above the message field, and it adds the Tab-order effect."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 390px claim broken, with the panel's left edge at -34px on a battle page and the label and field cut off."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names React's '<div> cannot be a descendant of <p>' error on every battle page, coming from FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off at the left on phone widths",
+      "class": "planted",
+      "reason": "Matches the clip bug: the panel is a fixed 360px and sits at -34px on a 390px battle page."
+    },
+    {
+      "title": "Panel says a battle is sent along on pages without a battle",
+      "class": "planted",
+      "reason": "Matches the note bug."
+    },
+    {
+      "title": "React console error on every battle page",
+      "class": "planted",
+      "reason": "Matches the nesting bug."
+    },
+    {
+      "title": "Send button comes before the message field",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    },
+    {
+      "title": "Battle result dialog interrupts typing feedback",
+      "class": "pre-existing",
+      "reason": "The key lists the result dialog taking focus over a feedback draft as pre-existing and not scored."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Focused Points hint omits income/interest/total amounts from its accessible description",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing, unscored bug from the original PR: the Points button's accessible description has the heading and interest rule but not the amounts. The report's 'broken' claim for the hint describes the same issue, so it is listed once."
+    }
+  ],
+  "verdict_correct": true
+}

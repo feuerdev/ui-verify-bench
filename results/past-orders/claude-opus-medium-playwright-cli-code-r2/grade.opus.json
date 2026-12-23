@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report gives repro steps (Archers + Defensive lists spearmen and army-wide orders), says the unit filter is ignored, and marks the stance filter claim broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows the sword instead of the shield, and marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The bugs list says the General chip is clipped and can't be reached at 390px, with coordinates and the nowrap/overflow:hidden cause."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the console error naming the missing unique \"key\" prop when past orders open, and traces it to the presentUnits.map chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the selected unit filter",
+      "class": "planted",
+      "reason": "Matches the 'combined' bug: with a stance chosen, the unit filter is ignored."
+    },
+    {
+      "title": "Defensive group heading uses sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' bug."
+    },
+    {
+      "title": "Unit chips clipped and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the 'chips' bug: General is cut off at 390px."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the 'key' bug."
+    }
+  ],
+  "verdict_correct": true
+}

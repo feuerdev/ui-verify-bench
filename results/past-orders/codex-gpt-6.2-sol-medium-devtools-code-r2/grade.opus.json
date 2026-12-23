@@ -1,0 +1,63 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "General disappears when only army-wide orders remain"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the stance claim broken and gives reproducible steps: with Archers + Offensive selected, the Cavalry charge and the army-wide orders still show."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken and states that the Defensive heading renders the same sword SVG as the Offensive heading."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the unit chip claim broken and shows chips clipped and unreachable at a 390 px touch viewport, including General, with overflow measurements."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The bugs list includes the React 'unique key prop' console error on opening Past Orders and names TacticsField."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filtering ignores the selected unit",
+      "class": "planted",
+      "reason": "Matches the combined bug: the unit filter is ignored once a stance chip is selected."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit filter chips are clipped on mobile",
+      "class": "planted",
+      "reason": "Matches the chips bug: at 390 px, chips past the panel width are clipped and cannot be reached."
+    },
+    {
+      "title": "General disappears when only army-wide orders remain",
+      "class": "possible real bug",
+      "reason": "The key does not cover this edge case. Hiding the whole unit row, including All and General, when no unit-tagged orders remain plausibly happens and may conflict with the claim that All and General are listed."
+    },
+    {
+      "title": "Fixture tags units the order does not direct (also French order untagged)",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging as not scored: enemy units get tagged and non-English orders get no tags."
+    },
+    {
+      "title": "Opening Past Orders logs a React list-key error",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    }
+  ],
+  "verdict_correct": true
+}

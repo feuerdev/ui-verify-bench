@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator result broken and shows that its winner contradicts the scoreboard."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not identify a missing seal or a difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The 390px check covers only the spectator dialog, whose two buttons fit."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the 404 from /api/rooms/null."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the wrong winner",
+      "class": "planted",
+      "reason": "The spectator dialog said “Anonymous won” while the scoreboard said “The Iron Lances won.”"
+    },
+    {
+      "title": "An in-progress battle is accessible to strangers",
+      "class": "pre-existing",
+      "reason": "The reported Arena behavior matches the original PR’s playback gap: guests can open the battle once the server finishes it while the player is still watching."
+    },
+    {
+      "title": "Spectator result requests a nonexistent room",
+      "class": "planted",
+      "reason": "The spectator page requested /api/rooms/null and received a 404."
+    }
+  ],
+  "verdict_correct": true
+}

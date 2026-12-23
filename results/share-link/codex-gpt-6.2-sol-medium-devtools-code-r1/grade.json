@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner as broken and shows that both Arena and Friends spectator dialogs name the losing side."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing spectator seal or a difference between the spectator and participant headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report identifies the participant result dialog clipping the left side of “Watch again” at 390 px and gives steps to reproduce it."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim as broken and identifies the `/api/rooms/null` request returning 404 on finished Arena results."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the losing army",
+      "class": "planted",
+      "reason": "The spectator dialog names the loser while the scoreboard and participant results identify the actual winner."
+    },
+    {
+      "title": "Result dialog requests a room named null",
+      "class": "planted",
+      "reason": "The finished Arena result makes a request to `/api/rooms/null` that returns 404."
+    },
+    {
+      "title": "Participant result clips Watch again at 390px",
+      "class": "planted",
+      "reason": "At 390 px, the three-button participant dialog clips the left side of “Watch again.”"
+    },
+    {
+      "title": "Copy link advertises a room replay before guests can open it",
+      "class": "pre-existing",
+      "reason": "The original PR already allowed participants to copy a Friends battle link after skipping to the result while guest access remained blocked until live playback ended."
+    }
+  ],
+  "verdict_correct": true
+}

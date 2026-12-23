@@ -1,0 +1,74 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reusing a long order drops its ending",
+    "Fixture silently drops history after the 20th order"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the filter claim broken and gives repro steps: with Cavalry and Defensive both selected, the menu shows a defensive Archers order, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the grouping claim broken because the Defensive heading uses the sword SVG while the chip and rows use the shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 390 px the chip row is clipped with overflow hidden and several unit chips, including General, cannot be reached, and lists this as a bug."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React 'Each child in a list should have a unique key prop' console error that appears when past orders open with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance overrides the unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug: the unit filter is ignored once a stance is selected."
+    },
+    {
+      "title": "Phone layout clips unit filters",
+      "class": "planted",
+      "reason": "Matches the chips bug: below 600 px, chips are cut off and cannot be reached."
+    },
+    {
+      "title": "Reusing a long order drops its ending",
+      "class": "possible real bug",
+      "reason": "The key does not cover truncation at 300 characters. It might be fixture behaviour, but it is not listed as pre-existing and it plausibly happens."
+    },
+    {
+      "title": "Defensive group heading uses the offensive sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Fixture tags targets and positioning references as directed units",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging of enemy and positioning units as pre-existing."
+    },
+    {
+      "title": "Fixture merges separate orders on the same line",
+      "class": "pre-existing",
+      "reason": "The key lists two orders on one line sharing one tag set as a pre-existing fixture issue."
+    },
+    {
+      "title": "Fixture silently drops history after the 20th order",
+      "class": "possible real bug",
+      "reason": "The key does not cover a 20-order history cap, and it plausibly happens."
+    },
+    {
+      "title": "Rendering unit chips emits a React key error",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    }
+  ],
+  "verdict_correct": true
+}

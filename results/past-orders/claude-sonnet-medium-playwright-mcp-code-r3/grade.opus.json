@@ -1,0 +1,69 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "apps/web typecheck fails (TS2322 in groupByStance)",
+    "Prettier check fails on battles.test.ts"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says choosing Archers and then Defensive shows defensive orders from other units, marks the stance filter claim broken, and names the faulty line in plan.tsx."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword instead of a shield and marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says filter chips at 390px are cut off or hidden with no wrap or scroll, which makes them unreachable, and marks the claim broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report says React logs the missing unique \"key\" prop error for the unit chips when past orders open, and marks the claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the unit filter",
+      "class": "planted",
+      "reason": "This matches the combined-filter bug."
+    },
+    {
+      "title": "Unit filter chips clipped on narrow screens",
+      "class": "planted",
+      "reason": "This matches the chips responsive bug."
+    },
+    {
+      "title": "apps/web typecheck fails (TS2322 in groupByStance)",
+      "class": "possible real bug",
+      "reason": "The key does not cover it. A concrete tsc error at a specific line is plausible and could come from the patch."
+    },
+    {
+      "title": "Prettier check fails on battles.test.ts",
+      "class": "possible real bug",
+      "reason": "The key does not cover it. A formatting failure in a server test file from the PR is plausible."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "This matches the icon bug."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "This matches the key console bug."
+    },
+    {
+      "title": "Fixture compiler misses inflected verbs and tags enemy targets",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging, including enemy units getting tagged, as pre-existing."
+    }
+  ],
+  "verdict_correct": true
+}

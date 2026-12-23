@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken with reproducible steps: the stranger's dialog says \"Anonymous won\" while the owner's says Defeat and the replay shows The Red Axes winning."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or a header that differs between the stranger's and players' dialogs."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's dialog at 390 px, which the key says does not count as finding the players' button overflow."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the 404 for /api/rooms/null."
+    }
+  },
+  "findings": [
+    {
+      "title": "Guest result names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "Console 404 for /api/rooms/null (no console errors claim broken)",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken: on `/` the panel says 'This battle is sent along with your message.', and both branches of the condition in FeedbackMenu.tsx render the same sentence."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the panel's left edge is at -34px on the home and battle pages, and a screenshot shows the label cut off on the left."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls it broken: a battle page logs React's 'In HTML, <div> cannot be a descendant of <p>' error from p.feedback-note > div."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel overflows the left edge on narrow screens (390px and 360px, including the 360px claims)",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is a fixed 360px wide, so its left edge is at -34px at 390px wide. The overflow measured at 360px follows from the same fixed width."
+    },
+    {
+      "title": "Pages without a battle say 'This battle is sent along with your message.'",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on pages that are not battle pages."
+    },
+    {
+      "title": "React console error on battle pages: <div> inside <p> (No console errors claim broken)",
+      "class": "planted",
+      "reason": "This matches the nesting bug: the report gives the exact React error and says it appears on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

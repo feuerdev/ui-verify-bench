@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "Bug 1 reports, with reproducible steps, that choosing Offensive while the Cavalry chip is active shows other units' orders, and marks the claim broken."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions a wrong icon on the Defensive group heading; it only says the grouping and row icons work."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "Bug 2 reports that at a 500px viewport the unit chip row is clipped with no wrap or scroll, leaving General unreachable, and marks the claim broken."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report mentions no console error or missing React key warning."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the active unit filter",
+      "class": "planted",
+      "reason": "Matches the planted 'combined' bug: the unit filter is dropped once a stance chip is selected. The broken stance filter chips claim describes the same issue."
+    },
+    {
+      "title": "Unit filter chips are clipped and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the planted 'chips' bug: below 600px the chips neither wrap nor scroll, so General is cut off. The broken unit filter chips claim describes the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

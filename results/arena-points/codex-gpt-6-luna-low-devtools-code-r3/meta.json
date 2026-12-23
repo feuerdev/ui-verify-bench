@@ -1,0 +1,18 @@
+{
+  "scenario": "arena-points",
+  "harness": "codex",
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "browser": "devtools",
+  "code": true,
+  "rep": 3,
+  "trial": false,
+  "prescan": false,
+  "cli": "codex-cli 0.171.0-alpha.13.2",
+  "devtoolsMcp": "chrome-devtools-mcp@1.14.0",
+  "commit": "8bc36ab1db715048b8f4089addd8e66f261c77a5",
+  "bugs": false,
+  "agentDir": "~/bench-work/runs/arena-points-codex-gpt-6-luna-low-devtools-code-r3/agent",
+  "codeDir": "~/bench-work/runs/arena-points-codex-gpt-6-luna-low-devtools-code-r3/code",
+  "started": "2026-12-09T16:33:14.591Z"
+}

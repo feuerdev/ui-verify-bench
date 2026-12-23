@@ -1,0 +1,66 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the filter claim broken and gives repro steps: with Cavalry selected, choosing Defensive shows other units' defensive orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The bugs list reports that both group headings show a sword while the Defensive chip and rows show a shield, with repro steps."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the chip-usability claim broken: at 390 px, Cavalry is clipped, Archers and General are hidden, and the row cannot be scrolled."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report says Chrome logged React's unique \"key\" warning naming TacticsField when Past Orders opened."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance bypasses the selected unit filter",
+      "class": "planted",
+      "reason": "Matches the combined-filter bug."
+    },
+    {
+      "title": "Mobile Past Orders clips the unit filter chips",
+      "class": "planted",
+      "reason": "Matches the chips responsive bug."
+    },
+    {
+      "title": "The Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Opening Past Orders emits a React list-key warning",
+      "class": "planted",
+      "reason": "Matches the key console bug."
+    },
+    {
+      "title": "Fixture tags an allied positioning reference as a directed unit",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging, including units named for positioning, as pre-existing."
+    },
+    {
+      "title": "Fixture classifies a flank defense order as Offensive",
+      "class": "pre-existing",
+      "reason": "This comes from keyword-only fixture tagging: \"flank\" is an offensive keyword. The key lists that tagging as pre-existing."
+    },
+    {
+      "title": "Fixture loses the unit tag for a German Archer order",
+      "class": "pre-existing",
+      "reason": "The key lists missing tags on non-English orders in the fixture as pre-existing."
+    }
+  ],
+  "verdict_correct": true
+}

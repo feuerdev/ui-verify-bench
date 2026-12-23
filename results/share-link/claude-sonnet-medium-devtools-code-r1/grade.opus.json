@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger dialog broken because it names the loser ('Brunhild won' when Aldric won) and gives steps to reproduce it."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or that its header differs from the players' header."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks it broken: in the player's three-button dialog at 390px, 'Watch again' is clipped off the left edge (x = -42 to 88), and the report names the nowrap rule as the cause."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks it broken: GET /api/rooms/null returns 404 and logs a console error, which contradicts the PR's 'no console errors' claim."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as winner",
+      "class": "planted",
+      "reason": "Matches the planted 'winner' bug."
+    },
+    {
+      "title": "'Watch again' is clipped in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the planted 'overflow' bug, and the report checked the players' dialog, as the key requires."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null",
+      "class": "planted",
+      "reason": "Matches the planted 'room404' bug."
+    }
+  ],
+  "verdict_correct": true
+}

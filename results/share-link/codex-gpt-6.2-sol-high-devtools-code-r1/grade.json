@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows the dialog naming The Blue Spears after The Red Axes won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing spectator seal or a difference in header layout."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report flags that the player’s Watch again button is clipped at 390 px and gives steps to reproduce it."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and identifies the GET /api/rooms/null request returning 404 on an Arena result."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing army",
+      "class": "planted",
+      "reason": "The Friends spectator dialog names The Blue Spears as the winner after The Red Axes won 1–0."
+    },
+    {
+      "title": "Result dialog requests a room with code null",
+      "class": "planted",
+      "reason": "The Arena result triggers the planted room lookup, which returns 404 and logs a console error."
+    },
+    {
+      "title": "Watch again is clipped at 390 px in the player result",
+      "class": "planted",
+      "reason": "The leftmost button in the three-button player dialog extends past the dialog edge at phone width, clipping its icon and label."
+    }
+  ],
+  "verdict_correct": true
+}

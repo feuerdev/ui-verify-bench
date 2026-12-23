@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken: the stranger's dialog names the loser (\"Ada won\" against the scoreboard's \"The Iron Lances won\", and \"Bob won\" in a room battle Ada won), with steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing crown or dagger seal, or any difference between the stranger's header and the players' header; it even says the stranger's layout fits."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390px the players' three-button dialog cuts off \"Watch again\" (only \"h again\" shows) and can't be scrolled, and it notes the stranger's two-button dialog fits."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the 'no console errors' claim broken, citing GET /api/rooms/null returning a 404 on the result dialog, with steps to reproduce."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner (also given as the reason the 'stranger view works at desktop and 390px' claim is broken)",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "\"Watch again\" is cut off in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the planted overflow bug."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404 console error",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug."
+    }
+  ],
+  "verdict_correct": true
+}

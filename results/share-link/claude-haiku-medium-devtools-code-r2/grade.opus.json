@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken: the stranger's dialog reads 'Anonymous won' while the Siege Guild won, which contradicts the replay header, and it gives steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog lacks the crown or dagger seal, and it calls the stranger's 390px dialog correctly laid out."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the participant's three-button dialog clips 'Watch again' to 'h again', and it gives steps and a screenshot."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken: every Arena result requests GET /api/rooms/null, which returns a 404 and logs a console error, so the 'no console errors' claim fails."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "Every arena battle result requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug, including the broken 'no console errors' claim."
+    },
+    {
+      "title": "Arena battle is viewable by strangers while its replay is still playing",
+      "class": "pre-existing",
+      "reason": "The key lists this as not scored: Arena battles have no start time, so a stranger can watch before the player's playback ends."
+    },
+    {
+      "title": "Participant's result dialog clips 'Watch again' at 390px",
+      "class": "planted",
+      "reason": "Matches the planted overflow bug in the players' three-button dialog."
+    }
+  ],
+  "verdict_correct": true
+}

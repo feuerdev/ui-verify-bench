@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner title broken and shows it naming the loser in both an Arena battle and a Friends duel."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention the missing spectator seal or the difference between the player and spectator headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The only phone-width layout check covers the spectator dialog, leaving the player dialog’s clipped buttons unreported."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and identifies the failed GET /api/rooms/null with a 404 on an Arena result."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result names the losing army as the winner",
+      "class": "planted",
+      "reason": "The spectator title contradicts the player’s result in both reported battles."
+    },
+    {
+      "title": "Finished results request a room with the literal code null",
+      "class": "planted",
+      "reason": "The Arena result issues GET /api/rooms/null and logs the resulting 404."
+    },
+    {
+      "title": "The PostgreSQL query differs from the PR description",
+      "class": "pre-existing",
+      "reason": "The original PR already checks participant identity, completion status, and playback in application code instead of adding the stated SQL clause."
+    }
+  ],
+  "verdict_correct": true
+}

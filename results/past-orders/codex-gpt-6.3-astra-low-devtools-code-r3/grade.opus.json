@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives steps to reproduce: Spearmen plus Offensive shows all offensive orders, so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the claim broken because the Defensive group heading renders the same sword SVG as Offensive, while the rows show shields correctly."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never mentions filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists React's missing unique key prop error, which appears when Past Orders opens with unit chips, and traces it to presentUnits.map."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance disables unit filtering",
+      "class": "planted",
+      "reason": "This matches the combined bug: with a stance chosen, the unit filter is ignored."
+    },
+    {
+      "title": "Defensive group heading displays a sword",
+      "class": "planted",
+      "reason": "This matches the icon bug: the Defensive heading shows a sword instead of a shield."
+    },
+    {
+      "title": "Opening Past Orders triggers a React missing-key error",
+      "class": "planted",
+      "reason": "This matches the key bug: a console error about the missing unique key prop."
+    }
+  ],
+  "verdict_correct": true
+}

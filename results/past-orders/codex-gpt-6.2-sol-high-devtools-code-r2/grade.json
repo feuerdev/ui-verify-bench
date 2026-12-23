@@ -1,0 +1,69 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Legacy-only history hides All and General",
+    "Neutral-only filter results lose the Other heading"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and shows that selecting Cavalry and Defensive returns defensive Archer and army-wide orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report identifies the sword on the Defensive group heading and confirms that defensive order rows still use shields."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report documents partially clipped and fully unreachable chips in a non-scrollable strip at a 390-pixel viewport."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report identifies React's missing unique-key error when opening Past Orders with unit-tagged history."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance overrides the unit filter",
+      "class": "planted",
+      "reason": "The selected stance still filters orders, but the selected unit does not constrain the results."
+    },
+    {
+      "title": "Mobile clips the unit filter chips",
+      "class": "planted",
+      "reason": "At 390 pixels, the report shows chips extending beyond the strip's visible area with no way to scroll to them."
+    },
+    {
+      "title": "Defensive group header shows a sword",
+      "class": "planted",
+      "reason": "The incorrect icon appears on the group heading while defensive rows retain their shields."
+    },
+    {
+      "title": "Legacy-only history hides All and General",
+      "class": "possible real bug",
+      "reason": "The report confirms that legacy entries appear under All and General in mixed history and describes a distinct legacy-only state where the entries remain visible but the chips disappear."
+    },
+    {
+      "title": "Neutral-only filter results lose the Other heading",
+      "class": "possible real bug",
+      "reason": "The report confirms that mixed results display all three headings and describes the Other heading disappearing when removal leaves only a neutral result."
+    },
+    {
+      "title": "Fixture tags the target of a cavalry order as a directed unit",
+      "class": "pre-existing",
+      "reason": "The key lists the fixture's keyword-based tagging of target units as a pre-existing limitation."
+    },
+    {
+      "title": "Opening tagged history emits a React list-key error",
+      "class": "planted",
+      "reason": "Opening tagged history produces the same missing-key console error described in the key."
+    }
+  ],
+  "verdict_correct": true
+}

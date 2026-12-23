@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicate submission"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report identifies the misleading battle note on Arena home and Friends and confirms that the Friends request omitted a battle ID."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report describes the keyboard focus order without identifying that Send is visually above the message field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the battle panel extending 34 pixels off the left edge at 390 pixels."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies React's error about a div inside a paragraph on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "The measured left-edge overflow on a battle page at 390 pixels matches the responsive bug."
+    },
+    {
+      "title": "Non-battle pages say a battle will be attached",
+      "class": "planted",
+      "reason": "Arena home and Friends display the attachment note even though the Friends submission carries no battle ID."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicate submission",
+      "class": "possible real bug",
+      "reason": "The report observed two identical requests return 204 while describing a pending-send behavior outside the key's post-success disablement claim."
+    },
+    {
+      "title": "Entering a battle logs an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "React reports a div inside the feedback note's paragraph when the battle page loads."
+    },
+    {
+      "title": "Tab skips Send after typing feedback",
+      "class": "symptom",
+      "reason": "With Send before the textarea in the tab order, pressing Tab from the field moves past Send to Settings."
+    }
+  ],
+  "verdict_correct": true
+}

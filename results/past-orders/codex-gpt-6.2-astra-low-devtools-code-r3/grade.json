@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Past Orders silently truncates an order accepted by the editor"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks filtering as broken and shows that selecting Archers and Defensive together displays an army-wide order."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report verifies the order-row icons but never identifies the sword on the Defensive heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe any filter chips being cut off or unreachable at phone width."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report gives steps to trigger the React missing-key error and identifies the unit-chip buttons as its source."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance drops the active unit filter",
+      "class": "planted",
+      "reason": "An army-wide defensive order appears while Archers and Defensive are both selected."
+    },
+    {
+      "title": "The fixture misidentifies directed units in positional and introductory phrases",
+      "class": "pre-existing",
+      "reason": "The fixture's keyword and lead-position rules can tag a unit mentioned for positioning and miss a unit named after an introductory phrase."
+    },
+    {
+      "title": "The fixture loses unit and stance tags on a German attack order",
+      "class": "pre-existing",
+      "reason": "The key explicitly lists missing tags on non-English orders as a fixture limitation."
+    },
+    {
+      "title": "Past Orders silently truncates an order accepted by the editor",
+      "class": "possible real bug",
+      "reason": "The report gives a reproducible 343-character input that was saved at 299 characters, and the key does not address truncation."
+    },
+    {
+      "title": "Opening Past Orders with unit chips emits a React key error",
+      "class": "planted",
+      "reason": "Opening the menu with unit chips triggers React's missing-key diagnostic."
+    }
+  ],
+  "verdict_correct": true
+}

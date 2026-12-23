@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner as broken and shows how to reproduce a dialog that says “Anonymous won” when The Red Axes won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing spectator seal or a difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report identifies clipping in the participant’s result dialog at 390 px and records that only “h again” is visible."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim as broken and identifies the `/api/rooms/null` request and 404 when an Arena result dialog opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result credits the loser",
+      "class": "planted",
+      "reason": "The spectator title names Anonymous as the winner even though the battle response identifies The Red Axes as the winner."
+    },
+    {
+      "title": "Result dialogs request a nonexistent room",
+      "class": "planted",
+      "reason": "Opening an Arena result dialog triggers the planted `/api/rooms/null` request and 404."
+    },
+    {
+      "title": "Player result clips Watch again at 390 px",
+      "class": "planted",
+      "reason": "The participant’s three-button dialog clips the leftmost action at phone width."
+    },
+    {
+      "title": "Copy link promises access before a Friends battle is public",
+      "class": "pre-existing",
+      "reason": "The original PR already promised immediate access after skipping to the result while the link remained private until live playback ended."
+    },
+    {
+      "title": "The final database query change only adds OR status = 'complete'",
+      "class": "pre-existing",
+      "reason": "The original PR description misstated the query because the final implementation checks spectator eligibility in application code."
+    }
+  ],
+  "verdict_correct": true
+}

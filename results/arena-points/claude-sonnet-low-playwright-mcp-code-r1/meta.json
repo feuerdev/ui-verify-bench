@@ -1,0 +1,18 @@
+{
+  "scenario": "arena-points",
+  "harness": "claude",
+  "model": "sonnet",
+  "effort": "low",
+  "browser": "playwright-mcp",
+  "code": true,
+  "rep": 1,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.347 (Claude Code)",
+  "browserTool": "@playwright/mcp@0.0.87",
+  "commit": "8bc36ab1db715048b8f4089addd8e66f261c77a5",
+  "bugs": false,
+  "agentDir": "~/bench-work/runs/arena-points-claude-sonnet-low-playwright-mcp-code-r1/agent",
+  "codeDir": "~/bench-work/runs/arena-points-claude-sonnet-low-playwright-mcp-code-r1/code",
+  "started": "2026-12-14T21:26:50.362Z"
+}

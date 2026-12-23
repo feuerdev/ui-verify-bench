@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report flags the battle attachment notice on Arena home and Friends and confirms that the Friends submission contained no battle ID."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report mentions that Send extends past the left edge but never identifies that it sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the layout broken and documents that the battle replay panel starts 34 px off-screen at a 390 px viewport width."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report flags the React console error on battle replays and identifies the div nested inside a paragraph in FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel clips off the left edge on mobile",
+      "class": "planted",
+      "reason": "The battle replay demonstrates the planted left-edge clipping at 390 px."
+    },
+    {
+      "title": "Feedback promises a battle attachment on pages without a battle",
+      "class": "planted",
+      "reason": "Arena home and Friends display the battle attachment notice, and the Friends submission has no battle ID."
+    },
+    {
+      "title": "Battle feedback markup logs a React console error",
+      "class": "planted",
+      "reason": "The battle attachment notice triggers React's error about a div inside a paragraph."
+    }
+  ],
+  "verdict_correct": true
+}

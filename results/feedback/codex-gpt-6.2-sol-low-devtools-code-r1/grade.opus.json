@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the Arena home page at / shows \"This battle is sent along with your message.\" even though no battle is sent there, and it calls this a bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px claim broken and says that at 390px the battle-page panel starts 34px off the left edge, which matches the planted overflow."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken because the battle page logs a React error about a div inside a paragraph in FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This matches the clip bug: the 360px-wide panel runs 34px off the left edge on the battle page at 390px."
+    },
+    {
+      "title": "Arena feedback falsely says a battle is attached",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on the Arena landing page, where no battle is sent."
+    },
+    {
+      "title": "Battle feedback markup logs a React error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: battle pages log the error about a <div> inside a <p>."
+    }
+  ],
+  "verdict_correct": true
+}

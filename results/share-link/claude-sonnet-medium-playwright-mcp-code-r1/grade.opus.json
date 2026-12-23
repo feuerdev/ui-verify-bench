@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls the stranger's dialog broken because it names the loser, giving reproducible examples (\"Bob won\" when Ada won, \"Anonymous won\" when The Bronze Wall won)."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions that the stranger's dialog is missing the seal or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report gives steps showing that the players' three-button dialog at 390px overflows to the left and cuts off \"Watch again\", and calls it a bug."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls the no-console-errors claim broken and names the 404 on GET /api/rooms/null for arena players and strangers."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger result dialog names the loser as winner",
+      "class": "planted",
+      "reason": "Matches the winner bug. The broken claim about strangers' neutral dialog describes the same issue."
+    },
+    {
+      "title": "'Watch again' clipped in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the players' three-button dialog at phone width."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the room404 bug. The broken 'No console errors' claim describes the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

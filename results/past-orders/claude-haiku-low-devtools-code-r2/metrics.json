@@ -1,0 +1,19 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 211,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "toolCalls": 92,
+  "tokens": {
+    "input": 3225635,
+    "cachedInput": 3148530,
+    "output": 20700
+  },
+  "listPriceUsd": 0.0572457,
+  "leaks": [],
+  "verdict": "request changes"
+}

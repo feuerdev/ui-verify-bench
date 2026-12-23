@@ -1,0 +1,32 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Moving the pointer away hides the tooltip while Points still has keyboard focus",
+    "Escape from Points can move focus to a previously inspected unit"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The focused Points button's accessible description omits the payout",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing, unscored bug: the description has the heading and interest rule but not the income, interest and total amounts."
+    },
+    {
+      "title": "Moving the pointer away hides the tooltip while Points still has keyboard focus",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover what happens when hover and focus interact. The report confirmed that Points stayed the active element after the tooltip hid, so this plausibly happens."
+    },
+    {
+      "title": "Escape from Points can move focus to a previously inspected unit",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover where focus goes after Escape. The report gives concrete reproduction steps in which focus jumped to Shield Infantry Inspect, so this plausibly happens."
+    }
+  ],
+  "verdict_correct": true
+}

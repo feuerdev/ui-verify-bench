@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 1,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report tested the Offensive filter alone and did not describe other units appearing when a unit and a stance were selected together."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report identifies the sword on the Defensive group heading and gives steps to reach that heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report describes missing unit chips for a seeded sample but gives no phone-width case where chips are clipped or unreachable."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key warning when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Tagged unit metadata is displayed and filtered as General",
+      "class": "false positive",
+      "reason": "The key confirms that valid unit tags produce row tokens and matching filter chips, and the report does not establish that its seeded `shieldInfantry` value was a valid tag."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "The Defensive group heading displays a sword where it should display a shield."
+    }
+  ],
+  "verdict_correct": true
+}

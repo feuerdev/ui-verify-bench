@@ -1,0 +1,59 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a pending send enables duplicate submission and loses confirmation",
+    "Settings and Feedback panels overlap"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it as a bug: on the Arena landing page the panel says 'This battle is sent along with your message.' while the request carries path '/' and no battle ID."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px-fit claim as broken and measures the battle panel at x=-34px at 390px, with the label and field cut off on the left."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' as broken and names React's error that a div cannot be a descendant of a p, coming from p.feedback-note in FeedbackMenu on battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on mobile",
+      "class": "planted",
+      "reason": "Matches the clip bug: the panel's left edge is off-screen at 390px on a battle page."
+    },
+    {
+      "title": "Arena feedback incorrectly promises a battle attachment",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note shows on the Arena landing page, where no battle is sent."
+    },
+    {
+      "title": "Battle feedback markup triggers a React console error",
+      "class": "planted",
+      "reason": "Matches the nesting bug: a div inside p.feedback-note triggers a React console error on battle pages."
+    },
+    {
+      "title": "Reopening Feedback during a pending send enables duplicate submission and loses confirmation",
+      "class": "possible real bug",
+      "reason": "The key does not cover closing and reopening the panel during a pending send. Re-enabling Send and losing the confirmation in that case is plausible."
+    },
+    {
+      "title": "Settings and Feedback panels overlap",
+      "class": "possible real bug",
+      "reason": "The key does not cover having both menus open at once. The report gives a concrete hit-test showing a Settings label on top of the Send button, so this plausibly happens."
+    }
+  ],
+  "verdict_correct": true
+}

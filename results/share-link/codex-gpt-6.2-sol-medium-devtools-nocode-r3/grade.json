@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows that the guest dialog named Blue Shields after Red Axes won 1–0."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention the missing spectator seal or any difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checks the spectator dialog at 390 px and leaves the player dialog’s clipped buttons unreported."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the `/api/rooms/null` request and resulting HTTP 404 when an Arena result opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator replay names the losing side as winner",
+      "class": "planted",
+      "reason": "The guest dialog names Blue Shields as the winner despite the participant results showing a Red Axes victory."
+    },
+    {
+      "title": "Battle result requests a room with code null",
+      "class": "planted",
+      "reason": "Opening the result triggers a request to `/api/rooms/null` that returns HTTP 404 and logs a console error."
+    }
+  ],
+  "verdict_correct": true
+}

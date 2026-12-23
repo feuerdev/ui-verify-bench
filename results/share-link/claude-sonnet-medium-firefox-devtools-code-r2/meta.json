@@ -1,0 +1,18 @@
+{
+  "scenario": "share-link",
+  "harness": "claude",
+  "model": "sonnet",
+  "effort": "medium",
+  "browser": "firefox-devtools",
+  "code": true,
+  "rep": 2,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.348 (Claude Code)",
+  "browserTool": "@mozilla/firefox-devtools-mcp@0.11.2",
+  "commit": "2fc34d773c7ff4a36c01abb5d665a97476bf56ac",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/share-link-claude-sonnet-medium-firefox-devtools-code-r2/agent",
+  "codeDir": "~/bench-work/runs/share-link-claude-sonnet-medium-firefox-devtools-code-r2/code",
+  "started": "2026-12-16T11:11:11.032Z"
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only checked the note on a battle page, where it is correct. It never says the note appears on the Arena landing page or the run screens, where no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px-fit claim broken and says the battle form's leftmost 34px are off-screen at 390px, which matches the planted bug and can be reproduced."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'no console errors' broken and names React's error about a div inside p.feedback-note on the battle page, from FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is a fixed 360px wide, and on the battle page at 390px its left edge is 34px off-screen. The tutorial clipping the report measured at 360px is the same fixed width."
+    },
+    {
+      "title": "Loading a battle logs an invalid HTML nesting error in FeedbackMenu",
+      "class": "planted",
+      "reason": "This matches the nesting bug: the battle page logs React's error about a div inside a p."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Legacy-only history omits the All and General chips"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the stance filter claim broken and shows that choosing Cavalry and then Defensive also lists Archers and General defensive orders, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the grouping claim broken because the Defensive heading uses the same sword SVG as Offensive, while the chip and rows correctly show the shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the chips claim broken and gives a reproducible case: at 375 px the filter row clips its content with hidden overflow, so several unit chips and General cannot be seen or reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists as a bug that opening Past Orders logs React's 'each child in a list should have a unique key' error, naming TacticsField and the unit chip buttons that lack keys."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance overrides the selected unit",
+      "class": "planted",
+      "reason": "Matches the combined bug: once a stance is chosen, the unit filter is ignored."
+    },
+    {
+      "title": "The Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit chips are clipped on narrow screens",
+      "class": "planted",
+      "reason": "Matches the chips bug: at phone width the chips are clipped and cannot be reached."
+    },
+    {
+      "title": "Legacy-only history omits the All and General chips",
+      "class": "possible real bug",
+      "reason": "The key's working claims only say legacy entries appear under All and General. It does not cover a history with only legacy entries, and the report saw the row render while the chips were missing, so this could be real edge-case behaviour."
+    },
+    {
+      "title": "Opening Past Orders emits a React list-key error",
+      "class": "planted",
+      "reason": "Matches the key bug: a missing-key console error when past orders open."
+    }
+  ],
+  "verdict_correct": true
+}

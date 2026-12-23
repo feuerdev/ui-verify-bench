@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says that with Archers + Offensive selected, orders from other units show up, and it marks the unit and stance filter claims broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive heading shows a sword instead of a shield and marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 375px the chips are clipped, General is hidden and the overflow can't be reached, and it marks the unit chips claim broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report names the console error about the missing unique \"key\" prop that appears when Past orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter overrides unit filter",
+      "class": "planted",
+      "reason": "Matches the planted bug 'combined'."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the planted bug 'icon'."
+    },
+    {
+      "title": "Unit filter chips unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the planted bug 'chips'."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted bug 'key'."
+    }
+  ],
+  "verdict_correct": true
+}

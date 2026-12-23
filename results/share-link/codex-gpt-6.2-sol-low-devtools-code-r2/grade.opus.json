@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and gives reproducible steps: the spectator dialog said Blue Shields won while the header and participant said Red Axes."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or emblem in the stranger's dialog header."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report flags as a bug that the participant dialog at 390px keeps its buttons on one line, with Watch again 23px off the left edge."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the /api/rooms/null 404 and its console error on spectator and Arena pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator dialog credits the losing side",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "Result dialog requests a room with code null",
+      "class": "planted",
+      "reason": "Matches room404: the /api/rooms/null request returns 404 and logs a console error."
+    },
+    {
+      "title": "Copy confirmation appears before the room link is watchable",
+      "class": "pre-existing",
+      "reason": "The key lists the 'Anyone with it can watch' message during a live Friends battle as a pre-existing bug."
+    },
+    {
+      "title": "Participant result clips Watch again at 390px",
+      "class": "planted",
+      "reason": "Matches overflow: the players' three-button row does not wrap at phone width and Watch again is clipped on the left."
+    },
+    {
+      "title": "PostgreSQL query does not only add OR status = 'complete'",
+      "class": "pre-existing",
+      "reason": "The key lists the mismatch between the PR description and the final query as pre-existing."
+    }
+  ],
+  "verdict_correct": true
+}

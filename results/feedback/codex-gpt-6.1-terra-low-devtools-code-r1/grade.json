@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report identifies the incorrect battle attachment note and gives the Arena landing page as a reproducible example."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not mention that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the Arena panel’s left edge at −64 px in a 360 px viewport."
+    },
+    "nesting": {
+      "credit": 0,
+      "reason": "The report leaves the battle-page console claim unchecked and does not identify the invalid HTML nesting."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped at 360px",
+      "class": "planted",
+      "reason": "The bug entry and the broken fit claim describe the same left-edge overflow at phone width."
+    },
+    {
+      "title": "Arena feedback falsely says a battle is attached",
+      "class": "planted",
+      "reason": "The Arena panel displays the battle attachment note even though feedback from that page has no battle attached."
+    }
+  ],
+  "verdict_correct": true
+}

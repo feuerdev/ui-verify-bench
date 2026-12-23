@@ -1,0 +1,63 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "A legacy-only history has no General chip"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the filter claim broken and gives reproducible steps: with Cavalry and Defensive both selected, the list shows a defensive Archers order, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the grouping claim broken and says the Defensive group heading shows the same sword as Offensive, while the chips and rows correctly show a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the chips claim broken and says that at 390 px Cavalry is clipped, Archers and General are hidden, and the chip strip cannot be scrolled."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: opening Past Orders logs React's missing unique key error for the unit-chip buttons, with reproduction steps."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance overrides the unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug: with a stance selected, the list shows orders from other units."
+    },
+    {
+      "title": "Unit chips are clipped on a phone-width viewport",
+      "class": "planted",
+      "reason": "Matches the chips bug: at 390 px some chips are cut off and cannot be reached."
+    },
+    {
+      "title": "The Defensive group heading displays a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug exactly."
+    },
+    {
+      "title": "Rendering unit chips emits a React missing-key error",
+      "class": "planted",
+      "reason": "Matches the key bug: a console error about the missing key appears when Past Orders opens."
+    },
+    {
+      "title": "A legacy-only history has no General chip",
+      "class": "possible real bug",
+      "reason": "No planted bug covers this. The key says legacy entries show under All and General, but a history containing only legacy entries is an edge case it does not address, and hiding the chip row there is plausible PR behaviour."
+    },
+    {
+      "title": "Fixture compilation saves misleading unit and stance tags",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging as pre-existing and not scored, including enemy units being tagged and phrasings getting the wrong stance or none."
+    }
+  ],
+  "verdict_correct": true
+}

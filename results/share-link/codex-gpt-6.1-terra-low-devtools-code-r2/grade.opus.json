@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: the player saw a Defeat against The Iron Lances, but the spectator dialog said 'Anonymous won'."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any difference in the stranger's dialog header."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report never verified 390px. It marks the phone-width claim as not checked and doesn't describe buttons overflowing."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and names the 404 for the room request with a null code, on both the player and guest views."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as winner",
+      "class": "planted",
+      "reason": "Matches the planted 'winner' bug."
+    },
+    {
+      "title": "Arena results request a room with a null code",
+      "class": "planted",
+      "reason": "Matches the planted 'room404' bug (404 for rooms/null)."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the Arena page (/) says 'This battle is sent along with your message.' when no battle is open, with steps to reproduce it."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report notes that the Send button comes before the text box, but puts it under 'not counted as bugs' instead of calling it broken."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measures the panel's left edge at -34px at 390px wide on a battle page, says the label and field are cut off, and marks the PR's fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report gives React's '<div> cannot be a descendant of <p>' error on battle pages, traces it to FeedbackMenu p.feedback-note, and marks 'No console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Console error: <div> nested inside <p> in the feedback panel",
+      "class": "planted",
+      "reason": "Matches the nesting bug: React's nesting error on battle pages, coming from the battle note."
+    },
+    {
+      "title": "Pages without a battle claim the battle is sent along",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note appears on the Arena landing page."
+    },
+    {
+      "title": "Feedback panel runs off the left edge on narrow screens (also 'Works at desktop and 390px wide' marked broken)",
+      "class": "planted",
+      "reason": "Matches the clip bug: a fixed 360px panel sits at -34px at 390px wide on a battle page."
+    }
+  ],
+  "verdict_correct": true
+}

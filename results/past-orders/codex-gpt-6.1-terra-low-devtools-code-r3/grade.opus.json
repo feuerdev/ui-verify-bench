@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible steps: with Archers plus Offensive selected, offensive Cavalry and army-wide orders still appear, so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions the Defensive heading showing a sword icon, and it says it did not fully check the icons."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not mention phone-width layout or filter chips being cut off."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key console error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filtering ignores the selected unit",
+      "class": "planted",
+      "reason": "This matches the combined bug: picking a stance makes the list ignore the unit filter. The General plus Defensive example the report gives shows the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

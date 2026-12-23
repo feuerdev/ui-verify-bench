@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the arena (/) and /friends pages show 'This battle is sent along with your message.' where there is no battle, with steps to reproduce."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report says Send sits above the message box, which describes the symptom, but it explicitly does not count it as a bug."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the panel broken at phone width, measuring the left edge at -34px at 390px wide on battle and Friends pages, with content cut off."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report lists the '<div> cannot be a descendant of <p>' console error on /battles/<id> and traces it to the battle note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on phone widths",
+      "class": "planted",
+      "reason": "Matches the planted clip bug, including the -34px left edge at 390px; the broken claims about 390px and 360px describe the same issue."
+    },
+    {
+      "title": "'This battle is sent along' shown on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the planted note bug: the battle note appears on the arena and Friends pages, where no battle is sent."
+    },
+    {
+      "title": "Invalid HTML in the battle note logs a console error",
+      "class": "planted",
+      "reason": "Matches the planted nesting bug; the broken 'No console errors' claim describes the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

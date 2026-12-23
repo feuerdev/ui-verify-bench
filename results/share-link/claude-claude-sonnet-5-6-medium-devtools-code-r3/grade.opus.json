@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls the claim broken. It gives a way to reproduce it: the stranger's dialog said 'Bob won' when Alice won 66 to 0."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the crown or dagger seal, and never says its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report found that at 390px the players' own result dialog cuts off 'Watch again' at the left edge. It gives pixel positions and calls this broken."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names the 404 from GET /api/rooms/null in the console and marks the 'No console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger result dialog names the loser as winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "'Watch again' clipped in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug. The report checked the players' three-button dialog."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    },
+    {
+      "title": "Copy link offered before the link is public",
+      "class": "pre-existing",
+      "reason": "The key lists this as not scored: during a live Friends battle, 'Skip to result' then 'Copy link' gives a link strangers can't open yet."
+    }
+  ],
+  "verdict_correct": true
+}

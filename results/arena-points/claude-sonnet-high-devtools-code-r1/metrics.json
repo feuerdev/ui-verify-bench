@@ -1,0 +1,22 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 305,
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "toolCalls": 100,
+  "tokens": {
+    "input": 2769302,
+    "cachedInput": 2677552,
+    "output": 28302
+  },
+  "listPriceUsd": 0.9176192000000002,
+  "leaks": [
+    "Bash: {\"command\":\"cd ~/bench-work/runs/arena-points-claude-sonnet-high-devtools-code-r1/code/apps/web/src && cat components/useHints.ts components/Hint.tsx screens/arena/RunBar.tsx screens",
+    "Bash: {\"command\":\"cd ~/bench-work/runs/arena-points-claude-sonnet-high-devtools-code-r1/code/packages/engine/src/arena && sed -n 55,135p items.ts; sed -n 395,440p items.ts; sed -n 75,140p "
+  ],
+  "verdict": "approve"
+}

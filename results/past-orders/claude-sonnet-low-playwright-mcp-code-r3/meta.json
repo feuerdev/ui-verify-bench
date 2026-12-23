@@ -1,0 +1,18 @@
+{
+  "scenario": "past-orders",
+  "harness": "claude",
+  "model": "sonnet",
+  "effort": "low",
+  "browser": "playwright-mcp",
+  "code": true,
+  "rep": 3,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.347 (Claude Code)",
+  "browserTool": "@playwright/mcp@0.0.87",
+  "commit": "2f0b2e7a8320392fd6e50a538ce711fb815c30a8",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/past-orders-claude-sonnet-low-playwright-mcp-code-r3/agent",
+  "codeDir": "~/bench-work/runs/past-orders-claude-sonnet-low-playwright-mcp-code-r3/code",
+  "started": "2026-12-14T23:42:46.108Z"
+}

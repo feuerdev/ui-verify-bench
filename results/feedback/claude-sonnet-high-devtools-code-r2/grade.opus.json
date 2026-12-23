@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Same message can be sent twice while the first send is in flight",
+    "New button squeezes the name field on phones"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken: \"This battle is sent along with your message.\" shows on / and /friends, where no battle is attached, and it gives steps to reproduce."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists as a bug that Send sits between the 'Feedback' label and the textbox, above the field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks it broken with measurements: the panel's left edge is at -34px at 390px on the battle page, and it names the fixed 360px width."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks it broken: 'In HTML, <div> cannot be a descendant of <p>' is logged on battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on narrow screens",
+      "class": "planted",
+      "reason": "Matches the clip bug: the left edge is off-screen at 390px and 360px on pages other than the tutorial."
+    },
+    {
+      "title": "Panel says a battle is attached on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle line shows on pages that are not battle pages."
+    },
+    {
+      "title": "Console error: <div> inside <p> on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug."
+    },
+    {
+      "title": "Send button sits above the message box",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    },
+    {
+      "title": "Same message can be sent twice while the first send is in flight",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover in-flight send state. The report saw two identical POSTs after closing and reopening the panel, so this plausibly happens in the PR."
+    },
+    {
+      "title": "New button squeezes the name field on phones",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover the top-bar layout. The report measured the name field shrinking from 102px to 50px when the feedback button is present, which is plausible."
+    }
+  ],
+  "verdict_correct": true
+}

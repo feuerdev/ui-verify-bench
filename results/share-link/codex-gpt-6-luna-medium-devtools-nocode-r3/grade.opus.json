@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 0,
+      "reason": "The report quotes the stranger's title, \"Anonymous won\", but never compares it with the players' result and puts the difference down to the battle played, so it describes no wrong winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or any difference between the stranger's and the players' dialog headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's two-button dialog at 390 px. The key says that alone does not find this bug."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls the claim broken and names the 404 on GET /api/rooms/null in the console and network log."
+    }
+  },
+  "findings": [
+    {
+      "title": "404 console error while viewing a shared battle (/api/rooms/null)",
+      "class": "planted",
+      "reason": "It matches the planted room404 bug: a 404 for rooms/null in the console and network log."
+    }
+  ],
+  "verdict_correct": true
+}

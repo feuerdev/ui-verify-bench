@@ -1,0 +1,1113 @@
+diff --git a/apps/server/drizzle/0015_feedback.sql b/apps/server/drizzle/0015_feedback.sql
+new file mode 100644
+index 0000000..4a3fae5
+--- /dev/null
++++ b/apps/server/drizzle/0015_feedback.sql
+@@ -0,0 +1,11 @@
++CREATE TABLE "feedback" (
++	"id" text PRIMARY KEY NOT NULL,
++	"player_id" text NOT NULL,
++	"battle_id" text,
++	"path" text NOT NULL,
++	"message" text NOT NULL,
++	"created_at" timestamp with time zone NOT NULL
++);
++--> statement-breakpoint
++ALTER TABLE "feedback" ADD CONSTRAINT "feedback_player_id_players_id_fk" FOREIGN KEY ("player_id") REFERENCES "public"."players"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
++ALTER TABLE "feedback" ADD CONSTRAINT "feedback_battle_id_battles_id_fk" FOREIGN KEY ("battle_id") REFERENCES "public"."battles"("id") ON DELETE no action ON UPDATE no action;
+\ No newline at end of file
+diff --git a/apps/server/drizzle/meta/0015_snapshot.json b/apps/server/drizzle/meta/0015_snapshot.json
+new file mode 100644
+index 0000000..fe1fc56
+--- /dev/null
++++ b/apps/server/drizzle/meta/0015_snapshot.json
+@@ -0,0 +1,860 @@
++{
++  "id": "e325f9a1-b3ad-49df-a12e-7766af7e8bb2",
++  "prevId": "adcdbb88-03e1-47cf-8a22-edc110c3509c",
++  "version": "7",
++  "dialect": "postgresql",
++  "tables": {
++    "public.arena_actions": {
++      "name": "arena_actions",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "integer",
++          "primaryKey": true,
++          "notNull": true,
++          "identity": {
++            "type": "always",
++            "name": "arena_actions_id_seq",
++            "schema": "public",
++            "increment": "1",
++            "startWith": "1",
++            "minValue": "1",
++            "maxValue": "2147483647",
++            "cache": "1",
++            "cycle": false
++          }
++        },
++        "run_id": {
++          "name": "run_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "round": {
++          "name": "round",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "action": {
++          "name": "action",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "input": {
++          "name": "input",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "state": {
++          "name": "state",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {
++        "arena_actions_run_idx": {
++          "name": "arena_actions_run_idx",
++          "columns": [
++            {
++              "expression": "run_id",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            },
++            {
++              "expression": "id",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": false,
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        }
++      },
++      "foreignKeys": {
++        "arena_actions_run_id_arena_runs_id_fk": {
++          "name": "arena_actions_run_id_arena_runs_id_fk",
++          "tableFrom": "arena_actions",
++          "tableTo": "arena_runs",
++          "columnsFrom": ["run_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.arena_ghosts": {
++      "name": "arena_ghosts",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "run_id": {
++          "name": "run_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "player_id": {
++          "name": "player_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "round": {
++          "name": "round",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "wins": {
++          "name": "wins",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "tier": {
++          "name": "tier",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "engine_version": {
++          "name": "engine_version",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "instructions": {
++          "name": "instructions",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "compile_result": {
++          "name": "compile_result",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "army": {
++          "name": "army",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "build": {
++          "name": "build",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {
++        "arena_ghosts_match_idx": {
++          "name": "arena_ghosts_match_idx",
++          "columns": [
++            {
++              "expression": "round",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            },
++            {
++              "expression": "wins",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": false,
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        }
++      },
++      "foreignKeys": {
++        "arena_ghosts_run_id_arena_runs_id_fk": {
++          "name": "arena_ghosts_run_id_arena_runs_id_fk",
++          "tableFrom": "arena_ghosts",
++          "tableTo": "arena_runs",
++          "columnsFrom": ["run_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        },
++        "arena_ghosts_player_id_players_id_fk": {
++          "name": "arena_ghosts_player_id_players_id_fk",
++          "tableFrom": "arena_ghosts",
++          "tableTo": "players",
++          "columnsFrom": ["player_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.arena_runs": {
++      "name": "arena_runs",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "player_id": {
++          "name": "player_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "status": {
++          "name": "status",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "state": {
++          "name": "state",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "instructions": {
++          "name": "instructions",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "compiled": {
++          "name": "compiled",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "battle_id": {
++          "name": "battle_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "rank_change": {
++          "name": "rank_change",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "updated_at": {
++          "name": "updated_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "finished_at": {
++          "name": "finished_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": false
++        }
++      },
++      "indexes": {
++        "arena_runs_active_idx": {
++          "name": "arena_runs_active_idx",
++          "columns": [
++            {
++              "expression": "player_id",
++              "isExpression": false,
++              "asc": true,
++              "nulls": "last"
++            }
++          ],
++          "isUnique": true,
++          "where": "\"arena_runs\".\"status\" = 'active'",
++          "concurrently": false,
++          "method": "btree",
++          "with": {}
++        }
++      },
++      "foreignKeys": {
++        "arena_runs_player_id_players_id_fk": {
++          "name": "arena_runs_player_id_players_id_fk",
++          "tableFrom": "arena_runs",
++          "tableTo": "players",
++          "columnsFrom": ["player_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.battles": {
++      "name": "battles",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "status": {
++          "name": "status",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "player0_id": {
++          "name": "player0_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "player1_id": {
++          "name": "player1_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "sides": {
++          "name": "sides",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "room_id": {
++          "name": "room_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "run_id": {
++          "name": "run_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "round": {
++          "name": "round",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "starts_at": {
++          "name": "starts_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "engine_version": {
++          "name": "engine_version",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "inputs": {
++          "name": "inputs",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "summary": {
++          "name": "summary",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "hash_chain": {
++          "name": "hash_chain",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "failure": {
++          "name": "failure",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "completed_at": {
++          "name": "completed_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": false
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {
++        "battles_player0_id_players_id_fk": {
++          "name": "battles_player0_id_players_id_fk",
++          "tableFrom": "battles",
++          "tableTo": "players",
++          "columnsFrom": ["player0_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        },
++        "battles_player1_id_players_id_fk": {
++          "name": "battles_player1_id_players_id_fk",
++          "tableFrom": "battles",
++          "tableTo": "players",
++          "columnsFrom": ["player1_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        },
++        "battles_room_id_rooms_id_fk": {
++          "name": "battles_room_id_rooms_id_fk",
++          "tableFrom": "battles",
++          "tableTo": "rooms",
++          "columnsFrom": ["room_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        },
++        "battles_run_id_arena_runs_id_fk": {
++          "name": "battles_run_id_arena_runs_id_fk",
++          "tableFrom": "battles",
++          "tableTo": "arena_runs",
++          "columnsFrom": ["run_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {
++        "battles_room_id_round_unique": {
++          "name": "battles_room_id_round_unique",
++          "nullsNotDistinct": false,
++          "columns": ["room_id", "round"]
++        }
++      },
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.feedback": {
++      "name": "feedback",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "player_id": {
++          "name": "player_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "battle_id": {
++          "name": "battle_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "path": {
++          "name": "path",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "message": {
++          "name": "message",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {
++        "feedback_player_id_players_id_fk": {
++          "name": "feedback_player_id_players_id_fk",
++          "tableFrom": "feedback",
++          "tableTo": "players",
++          "columnsFrom": ["player_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        },
++        "feedback_battle_id_battles_id_fk": {
++          "name": "feedback_battle_id_battles_id_fk",
++          "tableFrom": "feedback",
++          "tableTo": "battles",
++          "columnsFrom": ["battle_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.plans": {
++      "name": "plans",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "owner_id": {
++          "name": "owner_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "roster": {
++          "name": "roster",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "instructions": {
++          "name": "instructions",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "compiled": {
++          "name": "compiled",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "updated_at": {
++          "name": "updated_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {
++        "plans_owner_id_players_id_fk": {
++          "name": "plans_owner_id_players_id_fk",
++          "tableFrom": "plans",
++          "tableTo": "players",
++          "columnsFrom": ["owner_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.players": {
++      "name": "players",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "token_hash": {
++          "name": "token_hash",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "name": {
++          "name": "name",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "rank_points": {
++          "name": "rank_points",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true,
++          "default": 0
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {},
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {
++        "players_token_hash_unique": {
++          "name": "players_token_hash_unique",
++          "nullsNotDistinct": false,
++          "columns": ["token_hash"]
++        }
++      },
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.room_seats": {
++      "name": "room_seats",
++      "schema": "",
++      "columns": {
++        "room_id": {
++          "name": "room_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "seat": {
++          "name": "seat",
++          "type": "smallint",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "player_id": {
++          "name": "player_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "lock": {
++          "name": "lock",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "last_seen_at": {
++          "name": "last_seen_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {
++        "room_seats_room_id_rooms_id_fk": {
++          "name": "room_seats_room_id_rooms_id_fk",
++          "tableFrom": "room_seats",
++          "tableTo": "rooms",
++          "columnsFrom": ["room_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        },
++        "room_seats_player_id_players_id_fk": {
++          "name": "room_seats_player_id_players_id_fk",
++          "tableFrom": "room_seats",
++          "tableTo": "players",
++          "columnsFrom": ["player_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {
++        "room_seats_room_id_seat_pk": {
++          "name": "room_seats_room_id_seat_pk",
++          "columns": ["room_id", "seat"]
++        }
++      },
++      "uniqueConstraints": {
++        "room_seats_room_id_player_id_unique": {
++          "name": "room_seats_room_id_player_id_unique",
++          "nullsNotDistinct": false,
++          "columns": ["room_id", "player_id"]
++        }
++      },
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.rooms": {
++      "name": "rooms",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "code": {
++          "name": "code",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "points_limit": {
++          "name": "points_limit",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true,
++          "default": 1000
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "updated_at": {
++          "name": "updated_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {},
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {
++        "rooms_code_unique": {
++          "name": "rooms_code_unique",
++          "nullsNotDistinct": false,
++          "columns": ["code"]
++        }
++      },
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    },
++    "public.tutorial_compiles": {
++      "name": "tutorial_compiles",
++      "schema": "",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true
++        },
++        "player_id": {
++          "name": "player_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "instructions": {
++          "name": "instructions",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "compile_result": {
++          "name": "compile_result",
++          "type": "jsonb",
++          "primaryKey": false,
++          "notNull": false
++        },
++        "outcome": {
++          "name": "outcome",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true
++        },
++        "created_at": {
++          "name": "created_at",
++          "type": "timestamp with time zone",
++          "primaryKey": false,
++          "notNull": true
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {
++        "tutorial_compiles_player_id_players_id_fk": {
++          "name": "tutorial_compiles_player_id_players_id_fk",
++          "tableFrom": "tutorial_compiles",
++          "tableTo": "players",
++          "columnsFrom": ["player_id"],
++          "columnsTo": ["id"],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "policies": {},
++      "checkConstraints": {},
++      "isRLSEnabled": false
++    }
++  },
++  "enums": {},
++  "schemas": {},
++  "sequences": {},
++  "roles": {},
++  "policies": {},
++  "views": {},
++  "_meta": {
++    "columns": {},
++    "schemas": {},
++    "tables": {}
++  }
++}
+diff --git a/apps/server/drizzle/meta/_journal.json b/apps/server/drizzle/meta/_journal.json
+index a379af0..3550a8f 100644
+--- a/apps/server/drizzle/meta/_journal.json
++++ b/apps/server/drizzle/meta/_journal.json
+@@ -106,6 +106,13 @@
+       "when": 1795111257560,
+       "tag": "0014_ghost_build_required",
+       "breakpoints": true
++    },
++    {
++      "idx": 15,
++      "version": "7",
++      "when": 1795736637619,
++      "tag": "0015_feedback",
++      "breakpoints": true
+     }
+   ]
+ }
+diff --git a/apps/server/src/app.ts b/apps/server/src/app.ts
+index d35cfb7..da217f1 100644
+--- a/apps/server/src/app.ts
++++ b/apps/server/src/app.ts
+@@ -30,6 +30,7 @@ import {
+ import type { Database } from "./db/client.ts";
+ import {
+   battles,
++  feedback,
+   plans,
+   players,
+   rooms,
+@@ -63,6 +64,12 @@ export type AppDependencies = {
+ 
+ const armyTarget = z.object({ room: z.string().max(16).optional() });
+ 
++const feedbackSchema = z.object({
++  message: z.string().trim().min(1).max(2000),
++  path: z.string().max(200),
++  battleId: z.string().max(64).optional(),
++});
++
+ const NO_ROOM = { error: "This room does not exist." } as const;
+ 
+ const COMPILE_FAILURE_STATUS: Record<CompileFailure, 422 | 502 | 504> = {
+@@ -332,6 +339,25 @@ export function createApp(dependencies: AppDependencies) {
+         return c.json({ plan: outcome.compiled.plan, ...compileResultOf(outcome.compiled) });
+       },
+     )
++    .post(
++      "/feedback",
++      throttle("feedback", 10, 60, HOUR_MS),
++      zValidator("json", feedbackSchema),
++      async (c) => {
++        const playerId = c.get("player").id;
++        const { message, path, battleId } = c.req.valid("json");
++        const battle = battleId ? await findBattle(battleId, playerId) : undefined;
++        await database.insert(feedback).values({
++          id: randomUUID(),
++          playerId,
++          battleId: battle?.battle.id ?? null,
++          path,
++          message,
++          createdAt: now(),
++        });
++        return c.body(null, 204);
++      },
++    )
+     .get("/battles/:id", async (c) => {
+       const playerId = c.get("player").id;
+       const row = await findBattle(c.req.param("id"), playerId);
+diff --git a/apps/server/src/db/schema.ts b/apps/server/src/db/schema.ts
+index 3a2de0a..542bd17 100644
+--- a/apps/server/src/db/schema.ts
++++ b/apps/server/src/db/schema.ts
+@@ -204,3 +204,14 @@ export const tutorialCompiles = pgTable("tutorial_compiles", {
+   outcome: text("outcome").$type<TutorialOutcome>().notNull(),
+   createdAt: timestamp("created_at", { withTimezone: true }).notNull(),
+ });
++
++export const feedback = pgTable("feedback", {
++  id: text("id").primaryKey(),
++  playerId: text("player_id")
++    .notNull()
++    .references(() => players.id),
++  battleId: text("battle_id").references(() => battles.id),
++  path: text("path").notNull(),
++  message: text("message").notNull(),
++  createdAt: timestamp("created_at", { withTimezone: true }).notNull(),
++});
+diff --git a/apps/web/src/api.ts b/apps/web/src/api.ts
+index 805ebc1..10b58ac 100644
+--- a/apps/web/src/api.ts
++++ b/apps/web/src/api.ts
+@@ -83,6 +83,8 @@ export const api = {
+       routes.lab.compile.$post({ json: { squads, instructions } }, botCheckHeaders(botCheckToken)),
+       { 429: "Too many orders at once. Wait a few seconds and try again." },
+     ),
++  sendFeedback: (json: { message: string; path: string; battleId?: string }) =>
++    read<null>(routes.feedback.$post({ json })),
+   battle: (id: string) => read<BattleDetail>(routes.battles[":id"].$get({ param: { id } })),
+   arena: () => read<Arena>(routes.arena.$get()),
+   history: () => read<RunHistory>(routes.arena.history.$get()),
+diff --git a/apps/web/src/components/FeedbackMenu.tsx b/apps/web/src/components/FeedbackMenu.tsx
+new file mode 100644
+index 0000000..2201294
+--- /dev/null
++++ b/apps/web/src/components/FeedbackMenu.tsx
+@@ -0,0 +1,54 @@
++import { useMutation } from "@tanstack/react-query";
++import { useRouterState } from "@tanstack/react-router";
++import { useState } from "react";
++import { api } from "../api.ts";
++import { Icon } from "./icons.tsx";
++import { Button, ErrorNote } from "./ui.tsx";
++
++export function FeedbackMenu() {
++  const pathname = useRouterState({ select: ({ location }) => location.pathname });
++  const battleId = pathname.startsWith("/battles/") ? pathname.split("/")[2] : undefined;
++  const [message, setMessage] = useState("");
++  const send = useMutation({
++    mutationFn: (sent: string) => api.sendFeedback({ message: sent, path: pathname, battleId }),
++    onSuccess: (_, sent) => setMessage((current) => (current === sent ? "" : current)),
++  });
++  return (
++    <details className="settings-menu feedback-menu" onToggle={() => send.reset()}>
++      <summary className="settings-toggle" aria-label="Feedback">
++        <Icon name="feedback" size={20} />
++      </summary>
++      <form
++        className="settings-panel feedback-panel"
++        onSubmit={(event) => {
++          event.preventDefault();
++          send.mutate(message);
++        }}
++      >
++        <label htmlFor="feedback-message" className="font-semibold">
++          Feedback
++        </label>
++        <textarea
++          id="feedback-message"
++          className="feedback-message"
++          rows={5}
++          maxLength={2000}
++          value={message}
++          placeholder={
++            battleId ? "What happened in this battle?" : "What did you like, or what went wrong?"
++          }
++          onChange={(event) => {
++            setMessage(event.target.value);
++            send.reset();
++          }}
++        />
++        {battleId && <p className="feedback-note">This battle is sent along with your message.</p>}
++        <ErrorNote error={send.error} />
++        {send.isSuccess && <p role="status">Thanks, your general reads every message.</p>}
++        <Button type="submit" disabled={message.trim() === "" || send.isPending}>
++          {send.isPending ? "Sending..." : "Send"}
++        </Button>
++      </form>
++    </details>
++  );
++}
+diff --git a/apps/web/src/components/icons.tsx b/apps/web/src/components/icons.tsx
+index 0f4e1a2..296dc98 100644
+--- a/apps/web/src/components/icons.tsx
++++ b/apps/web/src/components/icons.tsx
+@@ -113,6 +113,7 @@ const ICONS = {
+       <path d="M10.4 10.4 14 14M5 7h4" strokeWidth="1.6" />
+     </>
+   ),
++  feedback: <path d="M2.5 3.5h11v7.5H7L4 13.5V11H2.5Z" fill="none" strokeLinejoin="round" />,
+   settings: (
+     <>
+       <circle cx="8" cy="8" r="2.2" fill="none" />
+diff --git a/apps/web/src/main.tsx b/apps/web/src/main.tsx
+index e8fa45c..a29d1ed 100644
+--- a/apps/web/src/main.tsx
++++ b/apps/web/src/main.tsx
+@@ -24,6 +24,7 @@ import { RoomScreen } from "./screens/RoomScreen.tsx";
+ import { RoomsScreen } from "./screens/RoomsScreen.tsx";
+ import { RankBadge } from "./screens/arena/Landing.tsx";
+ import { TutorialScreen } from "./screens/TutorialScreen.tsx";
++import { FeedbackMenu } from "./components/FeedbackMenu.tsx";
+ import { SettingsMenu } from "./components/SettingsMenu.tsx";
+ import { hasSeenTutorial, markTutorialSeen } from "./tutorial.ts";
+ import "./styles.css";
+@@ -99,9 +100,10 @@ function Layout() {
+               </nav>
+               {arena.data && <RankBadge rank={arena.data.rank} />}
+               <NameField />
+-              <SettingsMenu />
+             </>
+           )}
++          <FeedbackMenu />
++          {!tutorial && <SettingsMenu />}
+         </div>
+       </header>
+       <main className="page flex-1">
+diff --git a/apps/web/src/styles/layout.css b/apps/web/src/styles/layout.css
+index d1335ca..d1719ac 100644
+--- a/apps/web/src/styles/layout.css
++++ b/apps/web/src/styles/layout.css
+@@ -313,6 +313,27 @@
+     box-shadow: 0 6px 14px rgb(0 0 0 / 0.3);
+   }
+ 
++  .brand + .feedback-menu {
++    margin-left: auto;
++  }
++
++  .feedback-panel {
++    width: min(320px, calc(100vw - 88px));
++  }
++
++  .feedback-message {
++    width: 100%;
++    padding: 6px 8px;
++    border: 1px solid var(--color-ink-soft);
++    background: var(--color-paper-100);
++    resize: vertical;
++  }
++
++  .feedback-note {
++    color: var(--color-ink-soft);
++    font-size: 0.875rem;
++  }
++
+   .settings-panel > legend {
+     float: left;
+     margin-bottom: 2px;

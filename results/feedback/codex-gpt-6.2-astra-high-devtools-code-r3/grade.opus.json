@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows a duplicate submission",
+    "Settings covers part of the open feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report flags as a bug that the Arena landing page and Friends say \"This battle is sent along with your message,\" and that the Arena request had no battleId."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The Tab-order bug says outright that Send comes before the field, which is the planted layout order, and it is reported as a bug."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px claim broken and measures the panel's left edge at −34px on the replay at 390px, which clips the label and the field."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken and cites React's error about a div inside p.feedback-note on the replay."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is 360px wide, so its left edge sits 34px off-screen at 390px on non-tutorial pages."
+    },
+    {
+      "title": "Arena and Friends promise to attach a battle when none is selected",
+      "class": "planted",
+      "reason": "This matches the note bug: the note shows on pages that are not battle pages, where no battle is sent."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows a duplicate submission",
+      "class": "possible real bug",
+      "reason": "The key does not cover sending twice while a request is pending, and it plausibly happens in the PR's state handling."
+    },
+    {
+      "title": "Rendering a battle replay logs a React markup error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: a div inside a p in the battle note logs a console error."
+    },
+    {
+      "title": "Settings covers part of the open feedback form",
+      "class": "possible real bug",
+      "reason": "The key does not cover the Settings and Feedback menus overlapping, and it plausibly happens."
+    },
+    {
+      "title": "Tab skips Send after the player types feedback",
+      "class": "planted",
+      "reason": "The report traces the Tab problem to Send sitting before the field, which is the planted order bug."
+    }
+  ],
+  "verdict_correct": true
+}

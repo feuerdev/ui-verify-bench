@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks 'Unit and stance filters apply together' as broken and gives repro steps: Spearmen plus Offensive also lists Cavalry and the army-wide order."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the grouping claim as broken because the Defensive heading shows a sword while its rows show shields, and lists this as a bug."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone widths and never mentions chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists a bug for the React 'unique key' console error from the unit chip list when Past orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the unit filter",
+      "class": "planted",
+      "reason": "Matches the 'combined' bug: once a stance is chosen, the unit filter stops applying."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' bug: the Defensive heading shows a sword instead of a shield."
+    },
+    {
+      "title": "React missing-key warning on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the 'key' bug: the console logs React's unique key prop error when the unit chips render."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Spectator sees squads labelled as their own ('Yours', 'your Cavalry 2')"
+  ],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible cases where the stranger's dialog names the loser: 'Bruno won' when Alice won, and 'Alice won' when The Red Axes won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the crown or dagger seal, or that its header looks different."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the player's three-button dialog pushes 'Watch again' off the left edge (x = -8)."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names the GET /api/rooms/null 404 in the console on battle pages and marks 'No console errors' as broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "Player's result dialog buttons clipped at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the player's dialog at phone width cuts off 'Watch again'."
+    },
+    {
+      "title": "Spectator view requests /api/rooms/null",
+      "class": "planted",
+      "reason": "Matches the room404 bug (the 404 console and network error)."
+    },
+    {
+      "title": "Spectator sees squads labelled as their own ('Yours', 'your Cavalry 2')",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover it, and a stranger seeing player-perspective labels in the replay is plausible."
+    },
+    {
+      "title": "Link copied before live playback ends shows 'does not exist'",
+      "class": "pre-existing",
+      "reason": "The key lists this as a not-scored bug from the original PR (a live Friends battle, then Skip to result, then Copy link)."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,80 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Multi-unit order rows overflow the mobile panel",
+    "Long orders are silently truncated in history",
+    "Fixture silently drops instructions after the twentieth line"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks 'Unit and stance filters work together' as broken. Its repro shows Cavalry or Shock Infantry plus Defensive listing every defensive order, which matches the planted bug."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the icon claim as broken. It says the Defensive group heading shows the same sword SVG as Offensive, while the chips and rows are correct."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks narrow-screen filters as broken. At 390 px it found the chip row overflow hidden, Cavalry clipped, and Archers and General invisible."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report never mentions a console error or the missing React key warning."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the active unit filter",
+      "class": "planted",
+      "reason": "This matches the 'combined' planted bug: once a stance is selected, the unit filter is ignored."
+    },
+    {
+      "title": "Mobile unit filters are clipped and inaccessible by touch",
+      "class": "planted",
+      "reason": "This matches the 'chips' planted bug: below 600 px the chips are cut off and cannot be reached."
+    },
+    {
+      "title": "Defensive group heading displays a sword",
+      "class": "planted",
+      "reason": "This matches the 'icon' planted bug."
+    },
+    {
+      "title": "Multi-unit order rows overflow the mobile panel",
+      "class": "possible real bug",
+      "reason": "Five-token rows widening the page at 320 px is a separate layout issue from the chip row. The key does not cover it, and the report's measurements make it plausible."
+    },
+    {
+      "title": "Fixture tags enemy targets and positioning references as directed units",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging of enemy and positioning units as pre-existing."
+    },
+    {
+      "title": "Long orders are silently truncated in history",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. The report says the tactics field accepts 400 characters but the schema caps saved orders at 300, which plausibly happens."
+    },
+    {
+      "title": "Fixture silently drops instructions after the twentieth line",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. A limit on order count that drops accepted instructions without notice is plausible."
+    },
+    {
+      "title": "Fixture combines independent orders on the same line",
+      "class": "pre-existing",
+      "reason": "The key lists two orders on one line sharing one tag set as a pre-existing fixture behaviour."
+    },
+    {
+      "title": "Fixture stance classification disagrees with the compiler prompt examples",
+      "class": "pre-existing",
+      "reason": "This comes from the fixture's keyword-only stance tagging and missing tags for non-English orders, both listed as pre-existing."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the panel shows 'This battle is sent along with your message.' on / and /run, where no battle is sent, and lists it as a bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report says the panel's left edge is at -34px at 390px wide on a battle page, calls the PR's fit claim broken and gives steps to reproduce."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report names React's '<div> cannot be a descendant of <p>' error on every battle page and calls the 'No console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "'This battle is sent along' shown on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note appears on / and /run."
+    },
+    {
+      "title": "Console error: <div> inside <p> in the feedback panel",
+      "class": "planted",
+      "reason": "Matches the nesting bug, which only shows on battle pages; this is the same issue as the broken 'No console errors' claim."
+    },
+    {
+      "title": "Feedback panel runs off the left edge on mobile battle pages",
+      "class": "planted",
+      "reason": "Matches the clip bug: the left edge is at -34px at 390px wide; this is the same issue as the broken 'panel fits at 360px' claim."
+    }
+  ],
+  "verdict_correct": true
+}

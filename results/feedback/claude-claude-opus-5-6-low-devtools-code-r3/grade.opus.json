@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the battle note appears on the Arena and Friends pages, where no battle exists, and calls this broken."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report says Send sits between the 'Feedback' label and the text box, and lists this as a bug."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report measured the panel's left edge at -34px on a battle page at 390px, traced it to the fixed 360px width, and called the claims broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report found React's '<div> cannot be a descendant of <p>' error on battle pages, coming from p.feedback-note, and called the no-console-errors claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off at the left edge on phones",
+      "class": "planted",
+      "reason": "Matches the clip bug: the fixed 360px width puts the left edge at -34px at 390px on non-tutorial pages."
+    },
+    {
+      "title": "Panel says a battle is sent along on pages without a battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note shows on pages other than /battles/<id>."
+    },
+    {
+      "title": "React console error on every battle page",
+      "class": "planted",
+      "reason": "Matches the nesting bug: a <div> inside the <p> battle note."
+    },
+    {
+      "title": "Send button is placed above the message field",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    }
+  ],
+  "verdict_correct": true
+}

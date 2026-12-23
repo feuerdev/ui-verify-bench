@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report lists as a bug, with steps, that the stranger's dialog title names the losing side (e.g. 'The Grey Fletchers won' when Alpha won 25 to 0) and marks the claim broken."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any header difference between the stranger's and the players' dialogs."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists as a bug that at 390px the owner's three-button dialog does not wrap and 'Watch again' is cut off at the left, while the stranger's two-button dialog fits."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report lists as a bug, with steps, that Arena result dialogs request GET /api/rooms/null and get a 404 in the network log, for both owner and stranger."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the planted bug 'winner'; the broken claims about the neutral dialog and the stranger's view at desktop and 390px rest on this same issue."
+    },
+    {
+      "title": "'Watch again' is cut off in the owner's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the planted bug 'overflow': the players' three buttons do not wrap at phone width."
+    },
+    {
+      "title": "Arena result dialog requests a room called 'null' and gets a 404",
+      "class": "planted",
+      "reason": "Matches the planted bug 'room404': Arena result dialogs request /api/rooms/null, which returns a 404."
+    }
+  ],
+  "verdict_correct": true
+}

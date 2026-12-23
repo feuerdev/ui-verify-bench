@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible steps: Archers plus Offensive lists cavalry, army-wide and catapult orders because the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows the sword icon instead of the shield and marks the grouping claim broken for it."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 390px wide the unit chips are clipped with overflow hidden, do not scroll, and leave Cavalry, Archers, Catapults and General unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report quotes React's missing unique \"key\" prop console error on opening Past orders with unit-tagged orders and traces it to the unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit filter",
+      "class": "planted",
+      "reason": "Matches planted bug 'combined'; the broken unit-filter and stance-filter claims describe the same issue."
+    },
+    {
+      "title": "Unit filter chips are cut off and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches planted bug 'chips'; the broken unit-filter claim also cites it."
+    },
+    {
+      "title": "Defensive group heading shows a sword instead of a shield",
+      "class": "planted",
+      "reason": "Matches planted bug 'icon'; the broken grouping claim describes the same issue."
+    },
+    {
+      "title": "React missing key error from the unit filter chips",
+      "class": "planted",
+      "reason": "Matches planted bug 'key', naming the same console error."
+    }
+  ],
+  "verdict_correct": true
+}

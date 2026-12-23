@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report observes the battle note on a battle page, where it is correct, and gives no example of it appearing on a non-battle page."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report gives no evidence that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the layout broken and measures the battle page panel starting 64 px off the left edge at a 360 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the exact div-inside-p error in the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel extends beyond the viewport at 360px",
+      "class": "planted",
+      "reason": "The battle page measurement reproduces the planted left-edge clipping at phone width, and the tutorial measurement is part of the same overflow report."
+    },
+    {
+      "title": "Feedback form triggers a hydration error",
+      "class": "planted",
+      "reason": "The React diagnostic and component trace match the planted invalid nesting in the battle feedback note."
+    }
+  ],
+  "verdict_correct": true
+}

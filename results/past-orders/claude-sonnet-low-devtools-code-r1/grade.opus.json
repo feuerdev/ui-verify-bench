@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "Bug 1 and the broken stance-filter claim show that Cavalry plus Defensive lists other units' defensive orders, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "Bug 2 and the grouping claim, marked broken, say the Defensive heading shows a sword instead of a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "Bug 3 says the unit chips are clipped and can't be reached at 360px, with General fully off-screen, and gives steps to reproduce."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "Bug 4 reports React's missing \"key\" prop console error when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit filter chips clipped and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the chips bug."
+    },
+    {
+      "title": "Missing React key on unit chips",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    },
+    {
+      "title": "Fixture heuristic mis-tags inflected verbs and 'our' allies",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging (allies named for positioning get tagged, some phrasings get no stance) as pre-existing and not scored."
+    }
+  ],
+  "verdict_correct": true
+}

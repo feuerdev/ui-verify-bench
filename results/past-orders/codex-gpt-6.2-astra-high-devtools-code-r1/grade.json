@@ -1,0 +1,85 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reusing a long order loses its final instructions",
+    "Repeated lines can push a distinct order out of history",
+    "Legacy-only history omits the advertised General chip"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and reproduces it by selecting Cavalry and Defensive, which returns defensive orders for other units."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the heading icon broken and shows that Defensive renders the same sword as Offensive."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks chip reachability broken and identifies four fully hidden chips at a 375-pixel viewport."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report identifies React's missing-key error when opening Past Orders with unit-tagged history and traces it to the unit-filter button."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit",
+      "class": "planted",
+      "reason": "Selecting both filters returns every order for the selected stance, including orders for other units."
+    },
+    {
+      "title": "Mobile layout clips unit filters",
+      "class": "planted",
+      "reason": "At 375 pixels, the chip row overflows its container and several chips, including General, are unreachable."
+    },
+    {
+      "title": "Defensive group heading uses the offensive sword",
+      "class": "planted",
+      "reason": "The Defensive heading renders a sword while the defensive rows render shields."
+    },
+    {
+      "title": "Reusing a long order loses its final instructions",
+      "class": "possible real bug",
+      "reason": "The fixture saved and restored only 300 characters of an accepted 370-character order, a truncation case outside the key."
+    },
+    {
+      "title": "Fixture tags referenced units as recipients and misses directed units",
+      "class": "pre-existing",
+      "reason": "The fixture's keyword and lead-position rules explain the enemy and positioning tags and the missed catapult tag after a time clause."
+    },
+    {
+      "title": "Fixture stance tags disagree with the prompt's worked example",
+      "class": "pre-existing",
+      "reason": "The fixture's keyword tagging can misclassify English phrasings and leaves the German order untagged."
+    },
+    {
+      "title": "Fixture treats a whole line as one order, including when skipping it",
+      "class": "pre-existing",
+      "reason": "The reported merge and same-line weather skip arise from the fixture's line-level order handling and weather skipping."
+    },
+    {
+      "title": "Repeated lines can push a distinct order out of history",
+      "class": "possible real bug",
+      "reason": "The compile signature included the final distinct order, but the compile response and history omitted it after 20 duplicate lines, a case outside the key."
+    },
+    {
+      "title": "Legacy-only history omits the advertised General chip",
+      "class": "possible real bug",
+      "reason": "The report observes that the entire unit filter row is absent with exclusively text-only history and that General appears once a tagged entry exists."
+    },
+    {
+      "title": "Opening unit filters emits a React key error",
+      "class": "planted",
+      "reason": "Opening unit-tagged Past Orders emits React's unique-key error in both Arena and Friends."
+    }
+  ],
+  "verdict_correct": true
+}

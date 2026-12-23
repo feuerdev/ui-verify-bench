@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Settings opens over the feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report checked the battle note only on the battle page, where it is correct, and never says the note shows up on pages that send no battle."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and says that at 390px the battle-page panel starts 34px off-screen, with clipping at 360px too, which matches the planted overflow."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and says the battle page logs a React error for a <div> inside the feedback note's <p>."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel clips off the left edge on narrow screens",
+      "class": "planted",
+      "reason": "Matches the clip bug: the fixed 360px panel starts at -34px at 390px on a non-tutorial page."
+    },
+    {
+      "title": "Battle feedback note logs an HTML nesting error",
+      "class": "planted",
+      "reason": "Matches the nesting bug: React's <div>-inside-<p> error on the battle page."
+    },
+    {
+      "title": "Settings opens over the feedback form",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover the Settings and Feedback panels overlapping, and the report gives specific, reproducible evidence that the Settings panel blocks Send."
+    }
+  ],
+  "verdict_correct": true
+}

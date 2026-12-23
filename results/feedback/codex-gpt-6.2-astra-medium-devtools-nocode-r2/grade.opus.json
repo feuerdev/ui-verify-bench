@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only checked the note on a battle page, where it is correct. It never says the note shows on the Arena landing page or the run screens."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px-fit claim broken and gives reproducible measurements, including the panel's left edge at −34px on a battle page at 390px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and describes React's error about a div inside a p, traced to the battle note on the battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Mobile feedback panel extends past the left edge",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is a fixed 360px wide and runs off-screen at phone widths, measured at −34px on a battle page at 390px."
+    },
+    {
+      "title": "Loading a battle logs an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: React logs a div-inside-p error from the battle note in the feedback panel."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "Bug 1 reports that choosing Shield Infantry and then Offensive lists orders of other units, with reproducible steps."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "Bug 2 reports that the Defensive group heading shows the sword icon while the row icons correctly use the shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never mentions phone width or filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "Bug 3 quotes the React missing \"key\" prop console error that appears when past orders with unit chips are opened."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance filter is selected",
+      "class": "planted",
+      "reason": "Matches the planted bug 'combined'."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the planted bug 'icon'; the broken grouping claim describes the same issue."
+    },
+    {
+      "title": "React key warning on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted bug 'key'; the broken claim that the UI renders without errors describes the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

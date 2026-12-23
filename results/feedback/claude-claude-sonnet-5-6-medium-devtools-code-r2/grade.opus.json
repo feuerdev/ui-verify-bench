@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Failure is silent if you type while sending",
+    "Name field squeezed on phones"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the 'This battle is sent along' note appears on the home page, where no battle exists, and calls it broken. It also gives repro steps."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the Send button sits between the label and the text box, which matches the planted layout bug."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report gives the panel's left edge as -34px at 390px wide on a battle page, calls it clipped and broken, and blames the fixed 360px width."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report says battle pages log a '<div> cannot be a descendant of <p>' console error and marks the 'No console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on phones",
+      "class": "planted",
+      "reason": "Matches the clip bug: a fixed 360px width puts the left edge at -34px at 390px wide on non-tutorial pages."
+    },
+    {
+      "title": "Non-battle pages say a battle is sent along",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note shows on the home page."
+    },
+    {
+      "title": "Hydration error from div inside p on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug: the console error shows on /battles/<id>."
+    },
+    {
+      "title": "Send button is above the message box",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    },
+    {
+      "title": "Failure is silent if you type while sending",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. A failed send that shows no error after the draft changes, and Send re-enabling while a request is pending, could plausibly be in the PR's code. The key's working claim only covers a successful send."
+    },
+    {
+      "title": "Name field squeezed on phones",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. A new top-bar button narrowing the name input at 390px is plausible, and it isn't the panel clip bug."
+    }
+  ],
+  "verdict_correct": true
+}

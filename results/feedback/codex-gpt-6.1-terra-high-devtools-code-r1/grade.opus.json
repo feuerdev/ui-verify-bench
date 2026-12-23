@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the Arena landing page says \"This battle is sent along with your message\" when no battle is being watched, which matches the planted bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360 px fit claim broken and measures the battle-page panel's left edge at −34 px at a 390 px width, which matches the planted bug exactly."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names React's error that a div cannot be a descendant of a p in FeedbackMenu on the battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This matches the planted clip bug: the left edge is off-screen at phone width, including −34 px on the battle page at 390 px."
+    },
+    {
+      "title": "Feedback claims a battle will be attached on non-battle pages",
+      "class": "planted",
+      "reason": "This matches the planted note bug: the battle notice appears on the Arena landing page."
+    },
+    {
+      "title": "Battle page produces an invalid HTML nesting console error",
+      "class": "planted",
+      "reason": "This matches the planted nesting bug: React's div-inside-p console error appears on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

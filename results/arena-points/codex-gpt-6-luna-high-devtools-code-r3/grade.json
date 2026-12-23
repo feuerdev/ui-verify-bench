@@ -1,0 +1,21 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Pinned Points card closes when buying Recruiting Post"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Pinned Points card closes when buying Recruiting Post",
+      "class": "possible real bug",
+      "reason": "The key covers number updates while the card is open and leaves keyboard-pinned behavior during a purchase unspecified. The report observed that the card closed and showed the updated +40 interest when reopened."
+    }
+  ],
+  "verdict_correct": true
+}

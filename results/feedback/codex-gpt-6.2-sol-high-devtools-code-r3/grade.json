@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening feedback during a send allows a duplicate submission"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report identifies the misleading attachment note on the Arena landing page and confirms that the request contains no battle ID."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not mention that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the battle replay panel's left edge at −34 px in a 390 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the React error caused by a div nested inside a paragraph on a battle replay."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel clips off the left edge on mobile",
+      "class": "planted",
+      "reason": "The reported left-edge clipping on a battle replay at 390 px matches the planted responsive bug."
+    },
+    {
+      "title": "Arena feedback falsely says a battle is attached",
+      "class": "planted",
+      "reason": "The Arena panel claims a battle will be sent even though the submitted request has no battle ID."
+    },
+    {
+      "title": "Battle feedback renders invalid HTML",
+      "class": "planted",
+      "reason": "The battle attachment note nests a div inside a paragraph and triggers the React console error described in the key."
+    },
+    {
+      "title": "Reopening feedback during a send allows a duplicate submission",
+      "class": "possible real bug",
+      "reason": "The key does not cover reopening during an in-flight send, and the report observed two identical requests that both returned HTTP 204."
+    }
+  ],
+  "verdict_correct": true
+}

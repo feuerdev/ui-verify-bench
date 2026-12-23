@@ -1,0 +1,21 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 142,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "toolCalls": 24,
+  "tokens": {
+    "input": 543050,
+    "cachedInput": 518142,
+    "output": 6622
+  },
+  "listPriceUsd": 0.4351404,
+  "leaks": [
+    "Bash: {\"command\":\"cd ~/bench-work/runs/feedback-claude-opus-medium-playwright-cli-code-r3; sed -n 150,400p agent/playwright-cli-guide/SKILL.md | grep -n -i -E \\\"console|network|route|open|"
+  ],
+  "verdict": "request changes"
+}

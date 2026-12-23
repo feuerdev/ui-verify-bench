@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 1,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "500-point fixture shows a 25 interest cap instead of 50",
+      "class": "false positive",
+      "reason": "The key lists as working that at 500 points without items the card shows +250 income, +50 interest, up to 50. The report saw different numbers, which most likely came from its own run setup, not from a defect in the PR."
+    }
+  ],
+  "verdict_correct": false
+}

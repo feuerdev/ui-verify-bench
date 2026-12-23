@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Orders longer than 300 characters are cut off in Past orders"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls the unit filter broken once a stance is picked, with reproducible steps (Archers then Offensive lists all offensive orders)."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report states as a bug that the Defensive group heading shows the sword icon instead of a shield, while chips and rows are correct."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 390px the chip row neither wraps nor scrolls and that Cavalry, Archers, Catapults and General are cut off and unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report quotes React's missing unique \"key\" prop console error on opening Past orders and attributes it to the unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Choosing a stance ignores the selected unit filter",
+      "class": "planted",
+      "reason": "Matches the planted bug 'combined'; the broken unit filter and stance filter claims describe the same issue."
+    },
+    {
+      "title": "Defensive group heading shows a sword instead of a shield",
+      "class": "planted",
+      "reason": "Matches the planted bug 'icon'; the broken stance icon claim describes the same issue."
+    },
+    {
+      "title": "Unit filter chips are cut off and unreachable on phone widths",
+      "class": "planted",
+      "reason": "Matches the planted bug 'chips'; the broken unit filter claim also mentions it."
+    },
+    {
+      "title": "Orders longer than 300 characters are cut off in Past orders",
+      "class": "possible real bug",
+      "reason": "The key does not list truncation of long orders, and the report gives concrete evidence (374 characters saved as 299, plus a 300-character schema cap), so it plausibly happens even though it sits near the working claim that orders are saved."
+    },
+    {
+      "title": "React missing key error from the unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted bug 'key'."
+    }
+  ],
+  "verdict_correct": true
+}

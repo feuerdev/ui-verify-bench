@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report observes the battle-inclusion note only on a battle page, where it is accurate."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report mentions clipping of the Send label but never identifies that Send sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the viewport-fit claim broken and measures the battle panel's left edge at −34 px on a 390 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the div nested inside the feedback note's paragraph on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped at mobile widths",
+      "class": "planted",
+      "reason": "The battle panel extends past the left edge at 390 px, matching the planted responsive bug."
+    },
+    {
+      "title": "Battle feedback note triggers a console error",
+      "class": "planted",
+      "reason": "The battle page logs the specified invalid HTML nesting error from the feedback note."
+    },
+    {
+      "title": "Battle results interrupt an in-progress feedback draft",
+      "class": "pre-existing",
+      "reason": "The result dialog takes focus and covers the draft, and Escape restores access to the intact draft, matching the issue listed in the key."
+    }
+  ],
+  "verdict_correct": true
+}

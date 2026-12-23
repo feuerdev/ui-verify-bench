@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combine claim broken. It gives reproducible steps: Cavalry plus Defensive shows an Archers order, so the unit filter is dropped once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken and says the Defensive group heading renders the same sword SVG as the Offensive heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested phone or narrow widths and does not mention chips being cut off."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists as a bug the React 'Each child in a list should have a unique \"key\" prop' console error from the unit filter chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance filter is selected",
+      "class": "planted",
+      "reason": "This matches the combined bug: with a stance chosen, orders from other units show up."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "This matches the icon bug: the Defensive heading shows a sword instead of a shield."
+    },
+    {
+      "title": "React key warning on unit filter chips",
+      "class": "planted",
+      "reason": "This matches the key bug: a missing key prop error is logged when past orders open with unit chips."
+    }
+  ],
+  "verdict_correct": true
+}

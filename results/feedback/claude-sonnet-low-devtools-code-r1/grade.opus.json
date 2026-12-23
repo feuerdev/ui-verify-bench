@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening the panel during a send allows a duplicate"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report flags the battle note appearing on the home and Friends pages, where no battle exists, as a bug."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report flags that Send sits above the message box on screen and in the page order."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report says the panel's left edge is at -34px at 390px on battle and Friends pages (not just the tutorial) and marks the fit claims broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report names React's <div>-inside-<p> console error on battle pages and marks the no-console-errors claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel runs off the left edge on narrow screens (also the broken 390px and 360px fit claims)",
+      "class": "planted",
+      "reason": "Matches the clip bug: the panel is a fixed 360px wide and its left edge is at -34px at 390px on pages other than the tutorial."
+    },
+    {
+      "title": "'This battle is sent along' shown where there is no battle",
+      "class": "planted",
+      "reason": "Matches the note bug."
+    },
+    {
+      "title": "Console error: <div> inside <p> in the feedback panel (also the broken no-console-errors claim)",
+      "class": "planted",
+      "reason": "Matches the nesting bug."
+    },
+    {
+      "title": "Reopening the panel during a send allows a duplicate",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this, and it plausibly happens: the report describes clear steps and two 204 responses."
+    },
+    {
+      "title": "Send button is above the message box",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    }
+  ],
+  "verdict_correct": true
+}

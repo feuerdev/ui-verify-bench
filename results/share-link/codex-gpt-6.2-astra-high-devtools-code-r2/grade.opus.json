@@ -1,0 +1,69 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "The squad inspector labels a participant's troops as the spectator's",
+    "Shared Lab battle links show the participant result to guests"
+  ],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and shows that the spectator dialog names the loser (\"Rowan won\" when Ellis won; \"Anonymous won\" when The Thornhedge won), with steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal, or that its header looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists as a bug that \"Watch again\" is clipped in the participant's three-button dialog at 390px, starting 42px left of the viewport."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console-error claim broken and names GET /api/rooms/null returning 404, for both Arena and room results."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result dialog announces the loser",
+      "class": "planted",
+      "reason": "This matches the winner bug: the stranger's dialog names the wrong winner."
+    },
+    {
+      "title": "Watch again is clipped in the participant dialog at 390px",
+      "class": "planted",
+      "reason": "This matches the overflow bug: the buttons in the players' dialog are cut off at phone width."
+    },
+    {
+      "title": "Finished results request a room with code null",
+      "class": "planted",
+      "reason": "This matches the room404 bug: a 404 for /api/rooms/null appears in the console."
+    },
+    {
+      "title": "Copy confirmation says a still-private room replay is watchable",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing bug: in a live Friends battle, \"Skip to result\" then \"Copy link\" gives a misleading message."
+    },
+    {
+      "title": "The query only adds OR status = 'complete' (claim marked broken)",
+      "class": "pre-existing",
+      "reason": "The key lists the mismatch between the PR description and the query as pre-existing."
+    },
+    {
+      "title": "The squad inspector labels a participant's troops as the spectator's",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. It is plausible that the spectator view shows a \"Yours\" badge on squads that belong to a participant."
+    },
+    {
+      "title": "Shared Lab battle links show the participant result to guests",
+      "class": "possible real bug",
+      "reason": "The key does not cover Lab battles. A guest seeing the participant's result and only one side's orders could plausibly happen."
+    }
+  ],
+  "verdict_correct": true
+}

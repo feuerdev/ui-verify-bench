@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and shows that selecting Cavalry and Defensive displays defensive orders for other units."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the heading icon broken and confirms that the Defensive heading uses the Offensive sword SVG."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the mobile chip layout broken and shows that at 390 px, Archers is clipped and General is unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report identifies the missing React list-key error in the browser console when Past Orders opens with multiple unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance overrides the selected unit",
+      "class": "planted",
+      "reason": "Defensive orders for Archers and Shield Infantry appear while Cavalry and Defensive are both selected."
+    },
+    {
+      "title": "Unit filter chips are clipped on mobile",
+      "class": "planted",
+      "reason": "At 390 px, hidden overflow clips Archers and makes General unreachable."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "The Defensive heading uses the sword while the Defensive chip and order rows use the shield."
+    },
+    {
+      "title": "Unit chips trigger a React list-key error",
+      "class": "planted",
+      "reason": "Opening Past Orders with multiple unit chips logs React's missing-key diagnostic, and the mapped buttons lack a key."
+    }
+  ],
+  "verdict_correct": true
+}

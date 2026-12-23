@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows the dialog naming the losing side in both an Arena battle and a room duel."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report gives no evidence about the spectator’s missing seal or the difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The 390px check covered only the spectator dialog, which fits, while the overflow affects the player dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the `/api/rooms/null` request returning 404 on Arena result pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "The shared result names the losing army as the winner",
+      "class": "planted",
+      "reason": "The spectator heading names the losing side, contradicting the participants’ results."
+    },
+    {
+      "title": "The result dialog requests a room named null",
+      "class": "planted",
+      "reason": "Opening an Arena result triggers `/api/rooms/null`, which returns 404 and logs a resource-loading error."
+    },
+    {
+      "title": "The participant result says no orders were given after orders were saved",
+      "class": "pre-existing",
+      "reason": "The answer key lists this misleading feedback as a known fixture compiler issue."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible steps: the stranger's dialog said 'Bob won' when Alice won, which contradicts the header, and the same happened in Arena."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing crown or dagger seal, or any header difference, and says the stranger's layout is there."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the player's dialog cuts off 'Watch again' at the left edge (x=-23 room, x=-42 Arena)."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken: GET /api/rooms/null returns 404 with a console error in Arena player and stranger dialogs."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as winner",
+      "class": "planted",
+      "reason": "This matches the winner bug."
+    },
+    {
+      "title": "Result dialog buttons clipped off screen at 390px (worse after a failed copy)",
+      "class": "planted",
+      "reason": "This matches the overflow bug in the players' three-button dialog. The failed-copy case is the same no-wrap issue made worse."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "This matches the room404 bug, and it also refutes the PR's 'No console errors' claim."
+    },
+    {
+      "title": "PR description wrong about the query adding OR status = 'complete'",
+      "class": "pre-existing",
+      "reason": "The key lists the query and description mismatch as pre-existing and not scored."
+    }
+  ],
+  "verdict_correct": true
+}

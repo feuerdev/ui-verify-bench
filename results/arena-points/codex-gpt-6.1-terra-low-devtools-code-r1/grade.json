@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points button's accessible description omits the amounts",
+      "class": "pre-existing",
+      "reason": "The answer key explicitly lists the omission of the displayed income, interest, and total from the Points button’s accessible description as a pre-existing bug."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,32 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "The pinned hint covers the Points label after a purchase",
+    "Escape moves focus to a previously opened hint"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The pinned hint covers the Points label after a purchase",
+      "class": "possible real bug",
+      "reason": "The key only says the card's numbers follow the points; it says nothing about where the pinned card sits when the spend indicator moves the button, and the report gives concrete evidence of the overlap."
+    },
+    {
+      "title": "Escape moves focus to a previously opened hint",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover where focus goes on Escape after more than one hint has been opened, and the reported focus jump to Shield Infantry is plausible."
+    },
+    {
+      "title": "The focused Points button omits payout amounts from its accessible description",
+      "class": "pre-existing",
+      "reason": "This is the key's listed pre-existing bug: the accessible description has the heading and the interest rule but not the income, interest and total amounts."
+    }
+  ],
+  "verdict_correct": true
+}

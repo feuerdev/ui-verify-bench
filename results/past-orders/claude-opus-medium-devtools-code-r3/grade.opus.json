@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "Bug 1 shows that picking a stance drops the unit filter (Cavalry + Defensive listed a Spearmen order), gives reproduction steps, and marks the stance-filter claim broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "Bug 2 says the DEFENSIVE heading shows a sword instead of a shield, while the order rows and chips are right, and marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "Bug 3 says that at 390px the chip row doesn't wrap or scroll, so chips are cut off and can't be tapped, with clear steps."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "Bug 4 reports React's unique-key console error each time the panel opens and names the missing key on the unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the selected unit filter",
+      "class": "planted",
+      "reason": "Matches the 'combined' planted bug."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' planted bug."
+    },
+    {
+      "title": "Unit filter chips clipped and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the 'chips' planted bug."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the 'key' planted bug."
+    }
+  ],
+  "verdict_correct": true
+}

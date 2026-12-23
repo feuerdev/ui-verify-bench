@@ -1,0 +1,68 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Accepted tactics can silently lose text or entire orders in history"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and shows defensive orders for other units appearing with Cavalry and Defensive both selected."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the heading icons broken and shows that the Defensive heading uses a sword while its rows correctly use shields."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the chip claim broken and shows that several unit filters and General are clipped and unreachable at 390 pixels."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the missing React key as a bug and identifies opening Past orders with unit-tagged history as the trigger."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance drops the active unit filter",
+      "class": "planted",
+      "reason": "Selecting Cavalry and Defensive shows defensive orders for other units."
+    },
+    {
+      "title": "Mobile players cannot reach the trailing unit filters",
+      "class": "planted",
+      "reason": "At 390 pixels, the chip row clips several unit filters and General."
+    },
+    {
+      "title": "The Defensive group heading uses the offensive sword",
+      "class": "planted",
+      "reason": "Both group headings display swords even though the defensive rows display shields."
+    },
+    {
+      "title": "The fixture tags targets and positioning references as directed units",
+      "class": "pre-existing",
+      "reason": "The key explicitly lists keyword tagging of enemy units and positioning references as a known fixture limitation."
+    },
+    {
+      "title": "The fixture merges distinct orders on the same line",
+      "class": "pre-existing",
+      "reason": "The key explicitly lists the fixture's use of one tag set for multiple orders on the same line."
+    },
+    {
+      "title": "Accepted tactics can silently lose text or entire orders in history",
+      "class": "possible real bug",
+      "reason": "The reported 300-character truncation and omission of the 21st order are plausible limits outside the behaviors covered by the key."
+    },
+    {
+      "title": "Opening tagged history emits a React list-key error",
+      "class": "planted",
+      "reason": "Opening Past orders with unit chips produces React's missing unique key error."
+    }
+  ],
+  "verdict_correct": true
+}

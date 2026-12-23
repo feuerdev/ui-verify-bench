@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken that the panel says \"This battle is sent along with your message.\" on the Arena home page and /run, where no battle is sent, with reproducible steps."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and gives the panel's left edge as -34px at 390px wide on a battle page, cutting off the label and the field's start."
+    },
+    "nesting": {
+      "credit": 0.5,
+      "reason": "The report describes the invalid `<p><div>` nesting of the note on battle pages but says there were no console errors and marks that claim as working."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel says a battle is sent on non-battle, non-tutorial pages",
+      "class": "planted",
+      "reason": "It matches the planted bug \"note\": the battle note appears on the Arena page and /run, where no battle is sent."
+    },
+    {
+      "title": "Feedback panel is clipped off the left edge at 390px on battle pages",
+      "class": "planted",
+      "reason": "It matches the planted bug \"clip\", with the same -34px left edge at 390px; the broken claim \"Panel fits at 360px; works at 390px wide\" is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

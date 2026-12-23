@@ -1,0 +1,65 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send permits duplicate submissions",
+    "Settings obscures Feedback when both menus are open",
+    "The added feedback button crowds out the player name field on narrow screens"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks the battle-notice claim broken: the note shows on the Arena, Friends and tactics pages, while requests from those pages carried no battleId."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the battle panel's left edge at -34px at 390px, which matches the key exactly."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'no console errors' broken: React's error about a div inside a p appears on battle pages and comes from FeedbackMenu's feedback-note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel extends off-screen on mobile",
+      "class": "planted",
+      "reason": "This matches the clip bug: the 360px fixed panel has a negative left edge at phone widths, including -34px at 390px."
+    },
+    {
+      "title": "Feedback promises a battle attachment on non-battle pages",
+      "class": "planted",
+      "reason": "This matches the note bug: the note appears on pages where no battle is sent."
+    },
+    {
+      "title": "Battle pages produce a React HTML nesting error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: a div inside a p logs a console error on battle pages."
+    },
+    {
+      "title": "Reopening Feedback during a slow send permits duplicate submissions",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. The report saw two requests sent at the same time and both returned 204, so it plausibly happens."
+    },
+    {
+      "title": "Settings obscures Feedback when both menus are open",
+      "class": "possible real bug",
+      "reason": "The key does not cover overlapping menus. The report's hit testing backs this up, so it may be real."
+    },
+    {
+      "title": "The added feedback button crowds out the player name field on narrow screens",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. A new top-bar button could plausibly squeeze the Friends name field at 320–360px."
+    }
+  ],
+  "verdict_correct": true
+}

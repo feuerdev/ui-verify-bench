@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Typing during a pending send resets its state (double send, no confirmation, no error shown on failure)"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it as a bug: on the home and Friends pages, which are not battle pages, the panel says \"This battle is sent along with your message.\""
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report marks it as a bug: Send sits between the \"Feedback\" label and the message field, with steps to reproduce."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks it as broken: at 390px the panel's left edge is at x=-34 on the battle and Friends pages, cutting off the label and text, which contradicts the PR's claim that it fits."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks it as broken: React logs a `<div>` cannot be a descendant of `<p>` error on /battles/<id>, coming from the feedback panel."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on phones (also covers the broken 390px and 360px claims)",
+      "class": "planted",
+      "reason": "Matches the clip bug: at 390px the left edge is at -34px on pages other than the tutorial. The tutorial result at 360px follows from the same fixed 360px panel width."
+    },
+    {
+      "title": "Non-battle pages claim a battle is sent along",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note appears on the home and Friends pages."
+    },
+    {
+      "title": "Typing during a pending send resets its state (double send, no confirmation, no error shown on failure)",
+      "class": "possible real bug",
+      "reason": "The key does not cover behaviour during a pending send. The report saw two 204 responses for the same text, so the bug plausibly happens."
+    },
+    {
+      "title": "Invalid HTML in the battle note logs a console error (also covers the broken 'No console errors' claim)",
+      "class": "planted",
+      "reason": "Matches the nesting bug: the `<div>` inside `<p>` console error on battle pages."
+    },
+    {
+      "title": "Send button sits above the message field",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    }
+  ],
+  "verdict_correct": true
+}

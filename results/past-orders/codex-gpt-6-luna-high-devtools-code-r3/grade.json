@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combined filters broken and shows that selecting Shield Infantry and Offensive returns offensive orders from other units and General."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and identifies the sword icon on the Defensive group heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report gives no evidence of filter chips being cut off or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key warning when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance filter ignores the selected unit filter",
+      "class": "planted",
+      "reason": "Selecting Shield Infantry and Offensive returns offensive orders tagged for Archers, Cavalry, and General."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "With All stances selected, the Defensive heading displays the Offensive sword icon where a shield should appear."
+    }
+  ],
+  "verdict_correct": true
+}

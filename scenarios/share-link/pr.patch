@@ -1,0 +1,307 @@
+diff --git a/apps/server/src/app.ts b/apps/server/src/app.ts
+index da217f1..7b95d4b 100644
+--- a/apps/server/src/app.ts
++++ b/apps/server/src/app.ts
+@@ -13,7 +13,7 @@ import {
+   validateRoster,
+   type Rules,
+ } from "@autobattler/engine";
+-import { and, desc, eq, or } from "drizzle-orm";
++import { desc, eq } from "drizzle-orm";
+ import { Hono, type Context } from "hono";
+ import { z } from "zod";
+ import { createMiddleware } from "hono/factory";
+@@ -94,12 +94,14 @@ function viewerArmyOf(row: BattleRow, playerId: string): 0 | 1 {
+ type BattleWithRoom = { battle: BattleRow; roomCode: string | null };
+ 
+ function battleDetail({ battle: row, roomCode }: BattleWithRoom, playerId: string, now: Date) {
++  const spectator = row.player0Id !== playerId && row.player1Id !== playerId;
+   const viewerArmy = viewerArmyOf(row, playerId);
+   const ownSide = row.sides[viewerArmy];
+   return {
+     id: row.id,
+-    runId: row.runId,
++    runId: spectator ? null : row.runId,
+     status: row.status,
++    spectator,
+     viewerArmy,
+     sides: row.sides.map((side) =>
+       side.kind === "npc"
+@@ -108,8 +110,8 @@ function battleDetail({ battle: row, roomCode }: BattleWithRoom, playerId: strin
+           ? { kind: side.kind, name: side.name, tier: side.tier, instructions: side.instructions }
+           : { kind: side.kind, name: side.name, instructions: side.instructions },
+     ),
+-    compileResult: ownSide.kind === "npc" ? null : ownSide.compileResult,
+-    roomCode,
++    compileResult: spectator || ownSide.kind === "npc" ? null : ownSide.compileResult,
++    roomCode: spectator ? null : roomCode,
+     round: row.round,
+     startsAt: row.startsAt,
+     engineVersion: row.engineVersion,
+@@ -124,8 +126,9 @@ function battleDetail({ battle: row, roomCode }: BattleWithRoom, playerId: strin
+   };
+ }
+ 
+-function participant(playerId: string) {
+-  return or(eq(battles.player0Id, playerId), eq(battles.player1Id, playerId));
++function playedOut(battle: BattleRow, at: Date): boolean {
++  if (battle.startsAt === null || battle.summary === null) return true;
++  return at.getTime() >= battle.startsAt.getTime() + battle.summary.seconds * 1000;
+ }
+ 
+ export function createApp(dependencies: AppDependencies) {
+@@ -160,8 +163,11 @@ export function createApp(dependencies: AppDependencies) {
+       .from(battles)
+       .leftJoin(rooms, eq(rooms.id, battles.roomId));
+   const findBattle = async (id: string, playerId: string): Promise<BattleWithRoom | undefined> => {
+-    const [row] = await battlesWithRoom().where(and(eq(battles.id, id), participant(playerId)));
+-    return row;
++    const [row] = await battlesWithRoom().where(eq(battles.id, id));
++    if (!row) return undefined;
++    const { battle } = row;
++    if (battle.player0Id === playerId || battle.player1Id === playerId) return row;
++    return battle.status === "complete" && playedOut(battle, now()) ? row : undefined;
+   };
+   const defaultPlan = async (ownerId: string): Promise<PlanRow> => {
+     return database.transaction(async (transaction) => {
+diff --git a/apps/server/src/battles.test.ts b/apps/server/src/battles.test.ts
+index f047a18..dbad7af 100644
+--- a/apps/server/src/battles.test.ts
++++ b/apps/server/src/battles.test.ts
+@@ -41,7 +41,7 @@ async function roomBattle() {
+ 
+ describe("battle access", () => {
+   test("both participants get the battle from their own side, nobody else does", async () => {
+-    const { alice, bob, carol, battleId, code, finished } = await roomBattle();
++    const { alice, bob, carol, battleId, code, finished, clock } = await roomBattle();
+     const seen = async (as: Call) => (await as("GET", `/battles/${battleId}`)).json;
+     const forAlice = await seen(alice);
+     expect(forAlice).toMatchObject({ viewerArmy: 0, roomCode: code, round: 1 });
+@@ -49,7 +49,18 @@ describe("battle access", () => {
+     expect(await seen(bob)).toMatchObject({ viewerArmy: 1, roomCode: code, round: 1 });
+     expect((await carol("GET", `/battles/${battleId}`)).status).toBe(404);
+ 
+-    expect((await finished(battleId, bob)).status).toBe("complete");
++    const played = await finished(battleId, bob);
++    expect(played.status).toBe("complete");
++    expect((await carol("GET", `/battles/${battleId}`)).status).toBe(404);
++    clock.advance(Date.parse(played.startsAt) - Date.parse(played.serverNow));
++    clock.advance(played.summary.seconds * 1000);
++    expect(await seen(carol)).toMatchObject({
++      runId: null,
++      spectator: true,
++      roomCode: null,
++      compileResult: null,
++    });
++    expect(await seen(alice)).toMatchObject({ spectator: false, roomCode: code });
+   });
+ });
+ 
+diff --git a/apps/server/src/identity.test.ts b/apps/server/src/identity.test.ts
+index 3a01678..2c0bcd7 100644
+--- a/apps/server/src/identity.test.ts
++++ b/apps/server/src/identity.test.ts
+@@ -88,7 +88,7 @@ describe("guest identity", () => {
+ });
+ 
+ describe("army ownership", () => {
+-  test("guests have separate armies and battles stay private", async () => {
++  test("guests have separate armies and only watch others' finished battles", async () => {
+     const { call, guest, finished, readyRun, fight } = await createTestApp();
+     const mine = (await call("GET", "/army")).json;
+     await readyRun();
+@@ -99,7 +99,9 @@ describe("army ownership", () => {
+     expect(theirs.id).not.toBe(mine.id);
+     await other("PUT", "/army", { ...theirs, instructions: "Hold." });
+     expect((await call("GET", "/army")).json.instructions).toBe(mine.instructions);
+-    expect((await other("GET", `/battles/${battle.id}`)).status).toBe(404);
++    const watched = await other("GET", `/battles/${battle.id}`);
++    expect(watched.json).toMatchObject({ spectator: true, compileResult: null });
++    expect(watched.text).not.toContain(mine.id);
+     expect((await other("POST", `/battles/${battle.id}/replay`)).status).toBe(404);
+     for (const method of ["GET", "POST", "PUT", "DELETE"]) {
+       expect((await call(method, `/plans/${mine.id}`)).status).toBe(404);
+diff --git a/apps/web/src/lab.ts b/apps/web/src/lab.ts
+index c13cf43..d4742be 100644
+--- a/apps/web/src/lab.ts
++++ b/apps/web/src/lab.ts
+@@ -202,6 +202,7 @@ export function labDetail(battle: LabBattle, inputs: BattleInputs): BattleDetail
+     id: LAB_BATTLE_ID,
+     runId: null,
+     status: "complete",
++    spectator: false,
+     viewerArmy: 0,
+     sides: [side(0), side(1)],
+     compileResult: null,
+diff --git a/apps/web/src/playback/sides.ts b/apps/web/src/playback/sides.ts
+index ca00a8c..bdb5ad6 100644
+--- a/apps/web/src/playback/sides.ts
++++ b/apps/web/src/playback/sides.ts
+@@ -4,32 +4,47 @@ import type { BattleDetail } from "../api.ts";
+ export type Sides = {
+   viewer: 0 | 1;
+   opponent: 0 | 1;
++  spectator: boolean;
+   armyNames: [string, string];
++  viewerName: string;
+   opponentName: string;
+ };
+ 
+-export function sidesOf(battle: Pick<BattleDetail, "sides" | "viewerArmy">): Sides {
++type Side = BattleDetail["sides"][number];
++
++function generalName(side: Side, spectator: boolean): string {
++  return side.kind === "npc"
++    ? (side.name ?? "The Mercenaries")
++    : (side.name ?? (side.kind === "ghost" || spectator ? "Anonymous" : "Your opponent"));
++}
++
++function armyName(side: Side, spectator: boolean): string {
++  return side.kind === "npc"
++    ? (side.name ?? "Mercenaries")
++    : `${generalName(side, spectator)}'s army`;
++}
++
++export function sidesOf(battle: Pick<BattleDetail, "sides" | "viewerArmy" | "spectator">): Sides {
+   const viewer = battle.viewerArmy;
+   const opponent = viewer === 0 ? 1 : 0;
+-  const side = battle.sides[opponent];
+-  const opponentName =
+-    side.kind === "npc"
+-      ? (side.name ?? "The Mercenaries")
+-      : (side.name ?? (side.kind === "ghost" ? "Anonymous" : "Your opponent"));
+-  const opponentArmy =
+-    side.kind === "npc" ? (side.name ?? "Mercenaries") : `${opponentName}'s army`;
++  const { spectator } = battle;
++  const viewerSide = battle.sides[viewer];
++  const opponentArmy = armyName(battle.sides[opponent], spectator);
++  const viewerArmy = spectator ? armyName(viewerSide, true) : "Your army";
+   const armyNames: [string, string] =
+-    viewer === 0 ? ["Your army", opponentArmy] : [opponentArmy, "Your army"];
++    viewer === 0 ? [viewerArmy, opponentArmy] : [opponentArmy, viewerArmy];
+   return {
+     viewer,
+     opponent,
++    spectator,
+     armyNames,
+-    opponentName,
++    viewerName: spectator ? generalName(viewerSide, true) : "You",
++    opponentName: generalName(battle.sides[opponent], spectator),
+   };
+ }
+ 
+ export function resultText(result: BattleResult, sides: Sides): string {
+-  const who = result.winner === sides.viewer ? "You won" : `${sides.opponentName} won`;
++  const who = `${result.winner === sides.viewer ? sides.viewerName : sides.opponentName} won`;
+   if (result.phase === "overtime") return `${who} in overtime`;
+   if (result.phase === "tiebreak") return `${who} on a tiebreak`;
+   return who;
+diff --git a/apps/web/src/screens/battle/Continue.tsx b/apps/web/src/screens/battle/Continue.tsx
+index 31dfa13..4153552 100644
+--- a/apps/web/src/screens/battle/Continue.tsx
++++ b/apps/web/src/screens/battle/Continue.tsx
+@@ -34,6 +34,14 @@ export function Continue({
+       </Link>
+     );
+   }
++  if (battle.spectator) {
++    return (
++      <Link to="/" className={className}>
++        {back}
++        Play Two Generals
++      </Link>
++    );
++  }
+   if (battle.roomCode) {
+     return (
+       <Link to="/r/$code" params={{ code: battle.roomCode }} className={className}>
+diff --git a/apps/web/src/screens/battle/Result.tsx b/apps/web/src/screens/battle/Result.tsx
+index 4e750a1..c84a8f4 100644
+--- a/apps/web/src/screens/battle/Result.tsx
++++ b/apps/web/src/screens/battle/Result.tsx
+@@ -32,12 +32,12 @@ function ownWords(battle: BattleDetail): string | null {
+   return side.kind === "npc" ? null : side.instructions;
+ }
+ 
+-function OpponentWords({ battle, sides }: { battle: BattleDetail; sides: Sides }) {
+-  const side = battle.sides[sides.opponent];
++function GeneralWords({ battle, army, name }: { battle: BattleDetail; army: 0 | 1; name: string }) {
++  const side = battle.sides[army];
+   if (side.instructions === undefined) return null;
+   return (
+     <div className="opponent-words">
+-      <h3 className="stat-label">{sides.opponentName} wrote</h3>
++      <h3 className="stat-label">{name} wrote</h3>
+       <blockquote data-testid="opponent-words" className="whitespace-pre-wrap">
+         {side.instructions === ""
+           ? "Nothing. The army fought with the default orders."
+@@ -93,7 +93,11 @@ export function ResultDialog({
+   if (!result && closed) setClosed(false);
+   const won = result?.winner === sides.viewer;
+   if (!result || diverged) return null;
+-  const title = won ? "Victory" : "Defeat";
++  const title = sides.spectator
++    ? `${won ? sides.viewerName : sides.opponentName} won`
++    : won
++      ? "Victory"
++      : "Defeat";
+   return (
+     <Dialog open={!closed} label={title} onClose={() => setClosed(true)}>
+       <div data-testid="result-dialog" className="result-dialog">
+@@ -102,9 +106,15 @@ export function ResultDialog({
+           {title}
+         </h2>
+       </div>
+-      <Says who="pip">{pipVerdict(result, battle, player, sides)}</Says>
+-      <OpponentWords battle={battle} sides={sides} />
+-      {battle.runId && <ArenaRecord battle={battle} sides={sides} rules={rules} />}
++      {sides.spectator ? (
++        <GeneralWords battle={battle} army={sides.viewer} name={sides.viewerName} />
++      ) : (
++        <Says who="pip">{pipVerdict(result, battle, player, sides)}</Says>
++      )}
++      <GeneralWords battle={battle} army={sides.opponent} name={sides.opponentName} />
++      {battle.runId && !sides.spectator && (
++        <ArenaRecord battle={battle} sides={sides} rules={rules} />
++      )}
+       {battle.roomCode && <RoomScore battle={battle} code={battle.roomCode} sides={sides} />}
+       <div className="dialog-actions">
+         <Button
+@@ -117,12 +127,37 @@ export function ResultDialog({
+           <Icon name="replay" />
+           Watch again
+         </Button>
++        {!sides.spectator && <CopyBattleLink />}
+         <Continue battle={battle} className="stamp-button primary px-3" />
+       </div>
+     </Dialog>
+   );
+ }
+ 
++function CopyBattleLink() {
++  const [copied, setCopied] = useState<boolean | null>(false);
++  return (
++    <>
++      <Button
++        className="px-3"
++        onClick={() =>
++          void navigator.clipboard.writeText(window.location.href).then(
++            () => setCopied(true),
++            () => setCopied(null),
++          )
++        }
++      >
++        <Icon name={copied ? "check" : "copy"} />
++        {copied ? "Copied" : "Copy link"}
++      </Button>
++      <span role="status" className={copied === null ? "reason" : "sr-only"}>
++        {copied === null && "Could not copy. Copy the address from your browser."}
++        {copied && "Link copied. Anyone with it can watch this battle."}
++      </span>
++    </>
++  );
++}
++
+ export function RoomScore({
+   battle,
+   code,

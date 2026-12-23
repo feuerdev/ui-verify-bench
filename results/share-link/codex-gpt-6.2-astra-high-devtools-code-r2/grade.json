@@ -1,0 +1,69 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "The squad inspector labels a participant’s troops as the spectator’s",
+    "Shared Lab battle links show the participant result to guests"
+  ],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows the dialog naming the loser in both Arena and room battles."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report gives no evidence that the spectator dialog is missing its seal or that its header layout differs from the participant’s."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report explicitly identifies the clipped Watch again button in the participant’s Arena result dialog at 390 px."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and identifies the GET /api/rooms/null request returning 404 on Arena results."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result dialog announces the loser",
+      "class": "planted",
+      "reason": "The spectator dialog names the losing army in both reported battles."
+    },
+    {
+      "title": "Watch again is clipped in the participant dialog at 390px",
+      "class": "planted",
+      "reason": "At phone width, the participant’s three-button dialog clips the icon and the start of the Watch again label."
+    },
+    {
+      "title": "Finished results request a room with code null",
+      "class": "planted",
+      "reason": "The reported Arena request to /api/rooms/null returns the planted 404 and produces a console error."
+    },
+    {
+      "title": "Copy confirmation says a still-private room replay is watchable",
+      "class": "pre-existing",
+      "reason": "The key documents the misleading copy confirmation during live Friends playback, when a guest opening the link still receives a 404."
+    },
+    {
+      "title": "The squad inspector labels a participant’s troops as the spectator’s",
+      "class": "possible real bug",
+      "reason": "The report shows a plausible spectator labeling defect in the squad inspector, which the key does not cover."
+    },
+    {
+      "title": "Shared Lab battle links show the participant result to guests",
+      "class": "possible real bug",
+      "reason": "The report describes a plausible Lab-specific issue involving participant wording and missing Blue orders, a flow the key does not cover."
+    },
+    {
+      "title": "The query only adds OR status = 'complete'",
+      "class": "pre-existing",
+      "reason": "The key documents the PR description mismatch because findBattle checks participation, completion and elapsed playback in application code."
+    }
+  ],
+  "verdict_correct": true
+}

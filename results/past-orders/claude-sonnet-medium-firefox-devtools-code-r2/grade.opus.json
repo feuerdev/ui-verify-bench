@@ -1,0 +1,63 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Order over 300 characters saved truncated (fixture compiler)"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives steps showing Archers plus Defensive, and Cavalry plus Offensive, list other units' orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report states the Defensive group heading shows a sword instead of a shield, with steps to reproduce."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 390px the Cavalry, Archers and General chips are clipped or off-screen in an overflow-hidden row, and calls it broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report quotes React's missing unique \"key\" prop error, logged when Past orders opens with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the planted bug 'combined'; the broken stance filter claim describes the same issue."
+    },
+    {
+      "title": "Unit filter chips unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the planted bug 'chips'; the broken unit filter chips claim cites the same cut-off."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the planted bug 'icon'; the broken grouping claim describes the same issue."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted bug 'key'."
+    },
+    {
+      "title": "Order over 300 characters saved truncated (fixture compiler)",
+      "class": "possible real bug",
+      "reason": "The key does not cover truncation of long orders, and the report observed a 360-character order saved at 299 characters and traced it to a slice in fixture.ts."
+    },
+    {
+      "title": "Fixture stance heuristic mislabels or misses common orders",
+      "class": "pre-existing",
+      "reason": "The key lists the fixture's keyword-only tagging, including phrasings that get no stance, as a pre-existing limitation that is not scored."
+    }
+  ],
+  "verdict_correct": true
+}

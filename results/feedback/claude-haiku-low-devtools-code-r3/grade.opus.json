@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken: on / and /run the panel says 'This battle is sent along with your message.' even though no battle is open, and it gives repro steps."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px on the battle page the panel's bounding rect starts at left = -34 and its left side is cut off, which matches the planted bug."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls 'no console errors' broken and names the '<div> cannot be a descendant of <p>' error from the battle note in FeedbackMenu.tsx. It overstates the scope by saying every page, but the bug is found and reproducible on battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel says a battle is sent when no battle is open",
+      "class": "planted",
+      "reason": "This is the planted 'note' bug: the battle note shows on non-battle pages such as / and /run."
+    },
+    {
+      "title": "Invalid HTML nesting logs a hydration error on every page with the feedback panel",
+      "class": "planted",
+      "reason": "This is the planted 'nesting' bug: the '<div> inside <p>' error from the battle note. The key says it fires only on battle pages, so the report's claim that it fires on every page is too broad."
+    },
+    {
+      "title": "Feedback panel runs off the left edge of a 390px viewport on the battle page",
+      "class": "planted",
+      "reason": "This is the planted 'clip' bug: the 360px panel starts 34px off-screen at a 390px width."
+    }
+  ],
+  "verdict_correct": true
+}

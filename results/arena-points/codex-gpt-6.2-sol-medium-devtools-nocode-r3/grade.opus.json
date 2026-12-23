@@ -1,0 +1,24 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The focused Points button omits payout amounts from its accessible description",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing bug: the accessible description has the heading and interest rule but not the income, interest and total amounts."
+    },
+    {
+      "title": "The battle result says there were no orders after orders were submitted",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing fixture compiler bug: Pip's verdict says there were no orders, or that the troops just charged, even after orders were written."
+    }
+  ],
+  "verdict_correct": true
+}

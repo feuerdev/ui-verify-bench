@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 1,
+  "maxPoints": 6,
+  "falsePositives": 1,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report never tests a unit filter combined with a stance filter, and it says it saw no unit chips at all."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report says the groups rendered correctly and never mentions the Defensive heading showing a sword icon."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested at phone width, and it does not mention chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report calls the issue broken. It gives steps and quotes the React 'Each child in a list should have a unique key prop' console error seen when Past orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Past Orders rows trigger a missing React key warning",
+      "class": "planted",
+      "reason": "This matches the planted key bug: the missing-key console error appears when past orders open."
+    },
+    {
+      "title": "Compiled shield unit tags are discarded by Past Orders (no unit chips, shown as All units)",
+      "class": "false positive",
+      "reason": "The key says unit chips correctly list the units present in past orders. The report's own evidence shows the tags it used ('shield', 'shield-infantry') are not canonical UNIT_TYPES, so this comes from its test inputs, not from the PR."
+    }
+  ],
+  "verdict_correct": true
+}

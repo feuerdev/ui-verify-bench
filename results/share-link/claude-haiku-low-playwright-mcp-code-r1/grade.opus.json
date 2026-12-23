@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger dialog broken because it reads \"Anonymous won\" when The Thornhedge won, and it gives reproducible steps."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal, or that its header looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's two-button dialog at 390px and said it fits; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken, naming the 404 on /api/rooms/null, with steps and the cause in Result.tsx."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "This matches the winner bug: a stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "Run battle results request /api/rooms/null for everyone",
+      "class": "planted",
+      "reason": "This matches the room404 bug: a 404 for rooms/null in the console and network log, which contradicts the PR's \"no console errors\" claim."
+    }
+  ],
+  "verdict_correct": true
+}

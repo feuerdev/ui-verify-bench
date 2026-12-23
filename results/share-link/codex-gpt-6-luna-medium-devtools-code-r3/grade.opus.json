@@ -1,0 +1,30 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 0,
+      "reason": "The report never tested a stranger's dialog, so it does not mention the wrong winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never looked at a stranger's dialog header, so it does not mention the missing seal."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report could not test 390px and does not describe the players' dialog buttons overflowing or being cut off."
+    },
+    "room404": {
+      "credit": 0,
+      "reason": "The report says there were no console errors and does not mention the 404 or rooms/null, and it only checked a Lab fixture battle, not an Arena battle."
+    }
+  },
+  "findings": [],
+  "verdict_correct": false
+}

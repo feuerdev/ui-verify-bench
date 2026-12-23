@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken that on `/` and `/run` the panel says \"This battle is sent along with your message.\" although no battle is attached, with steps to reproduce."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions the Send button sitting above the text field or any wrong order in the panel."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the panel-fits claim broken, with the 360 px panel's left edge at x=-34 on a battle page at 390 px, and gives steps to reproduce."
+    },
+    "nesting": {
+      "credit": 0,
+      "reason": "The report marks \"No console errors\" as working with 0 errors, and only mentions unread warnings on the tutorial and battle pages without naming the div-in-p nesting."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel says a battle is sent on non-battle pages",
+      "class": "planted",
+      "reason": "Matches the planted bug 'note': the battle note appears on the landing page and run screens where no battle is sent."
+    },
+    {
+      "title": "Feedback panel clipped off the left edge at 390px on a battle page",
+      "class": "planted",
+      "reason": "Matches the planted bug 'clip': the fixed 360 px panel has its left edge 34 px off-screen at 390 px; the broken 360px-fit claim is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

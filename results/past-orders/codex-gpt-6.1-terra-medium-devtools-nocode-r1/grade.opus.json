@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the filter claim broken and gives reproducible steps: with a unit chip selected (Archers or General), choosing Defensive still lists orders from other units."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions that the Defensive group heading shows a sword icon; it calls the icons correct."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests or mentions filter chips being cut off at phone width."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report never mentions the missing-key console error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance bypasses the unit filter",
+      "class": "planted",
+      "reason": "Matches the 'combined' bug: once a stance is selected, the unit filter is ignored. This is the same issue as the report's broken filter claim."
+    },
+    {
+      "title": "Fixture tags the protected ally as a directed unit (and the related broken tagging claims)",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging of units named only for positioning as a known, unscored problem."
+    }
+  ],
+  "verdict_correct": true
+}

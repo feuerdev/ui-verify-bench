@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and says a stranger's dialog read 'Bob won' when Alice won, with steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or a header that differs from the players'; it even says the stranger dialog's layout is there."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken and says the players' three-button dialog cuts off 'Watch again' at 390px in both arena and room, with measured left-edge offsets."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls the no-console-errors claim broken, naming GET /api/rooms/null returning 404 on result dialogs."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as winner",
+      "class": "planted",
+      "reason": "This is the planted winner bug."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "This is the planted room404 bug."
+    },
+    {
+      "title": "'Watch again' is clipped off screen at 390px",
+      "class": "planted",
+      "reason": "This is the planted overflow bug, seen in the players' three-button dialog."
+    },
+    {
+      "title": "Link copied during a live room battle shows 'does not exist' to friends",
+      "class": "pre-existing",
+      "reason": "The key lists this live Friends battle copy-link message as a pre-existing bug that is not scored."
+    }
+  ],
+  "verdict_correct": true
+}

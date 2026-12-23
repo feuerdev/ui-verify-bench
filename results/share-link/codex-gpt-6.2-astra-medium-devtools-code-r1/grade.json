@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows that the dialog named Birch the winner after Alder won 1–0."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing spectator seal or a layout difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report identifies the clipped “Watch again” button in the participant’s result dialog at 390 px and gives steps to reproduce it."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the GET request to /api/rooms/null that returns 404 when an Arena result opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result announces the loser as the winner",
+      "class": "planted",
+      "reason": "The spectator heading names Birch as the winner, contradicting the participant’s recorded 1–0 victory for Alder."
+    },
+    {
+      "title": "Finished results request a room named null",
+      "class": "planted",
+      "reason": "Opening the result triggers the planted /api/rooms/null request and logs a 404."
+    },
+    {
+      "title": "The player’s result dialog clips “Watch again” at 390px",
+      "class": "planted",
+      "reason": "The participant’s leftmost action extends past the dialog and viewport at phone width, matching the planted overflow."
+    }
+  ],
+  "verdict_correct": true
+}

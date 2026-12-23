@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "The same message can be sent twice while a send is in flight"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it a bug that /, /run and /friends show 'This battle is sent along with your message.', and it traces the cause to a condition that only leaves out the tutorial."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report notices that Send sits above the text box but files it under smaller observations it does not count as bugs, so it describes the symptom without calling it broken."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px on battle, home and friends pages the panel's left edge is at -34px, which clips the label and Send."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls it broken: battle pages log React's '<div> cannot be a descendant of <p>' error, which contradicts the PR's no-console-errors claim."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on narrow screens",
+      "class": "planted",
+      "reason": "This matches the clip bug: the left edge is at -34px at 390px on pages other than the tutorial."
+    },
+    {
+      "title": "Pages with no battle say a battle is sent along",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on pages that are not battle pages."
+    },
+    {
+      "title": "Invalid HTML console error on battle pages",
+      "class": "planted",
+      "reason": "This matches the nesting bug: a <div> inside a <p> logs a console error on /battles/<id>."
+    },
+    {
+      "title": "The same message can be sent twice while a send is in flight",
+      "class": "possible real bug",
+      "reason": "The key does not cover sending twice during a slow send, and the reproduction steps (closing and reopening the panel, or editing and restoring the text, re-enables Send) are plausible. The key's working claim only covers the state after a successful send."
+    }
+  ],
+  "verdict_correct": true
+}

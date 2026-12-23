@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows that the guest dialog said “Anonymous won” even though The Iron Lances won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report gives no evidence about the spectator dialog’s seal or how its header compares with the player’s."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only describes an unverified resize of the guest view and does not report clipped buttons in the player’s dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and describes a null-room request returning 404 in both Arena result views."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as winner",
+      "class": "planted",
+      "reason": "The guest dialog names Anonymous as the winner while the player’s result and the battle response identify The Iron Lances as the winner."
+    },
+    {
+      "title": "Arena results request a room with a null code",
+      "class": "planted",
+      "reason": "The null-room request returns 404 in both Arena result views and causes the console error reported in the broken claim."
+    }
+  ],
+  "verdict_correct": true
+}

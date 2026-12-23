@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Closing and reopening during a slow send allows a duplicate",
+    "Feedback and Settings panels stay open on top of each other"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it as a bug: the Arena page (/) shows 'This battle is sent along with your message.' It also traces the cause to the condition in FeedbackMenu.tsx."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists a bug where the panel goes label, Send, then message box, instead of the expected label, box, Send."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks it broken: on a battle page at 390px the panel's left edge is at -34px, which cuts off the label and the start of the lines. This matches the key exactly."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the 'No console errors' claim broken and lists a bug: every /battles/<id> load logs '<div> cannot be a descendant of <p>'."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on narrow screens",
+      "class": "planted",
+      "reason": "Matches the clip bug: -34px at 390px on a battle page, and it also overflows at 360px."
+    },
+    {
+      "title": "'This battle is sent along' shows on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the note appears on the Arena page."
+    },
+    {
+      "title": "Console error from a div inside a p",
+      "class": "planted",
+      "reason": "Matches the nesting bug on battle pages. It is the same issue as the broken 'No console errors' claim, so it is listed once."
+    },
+    {
+      "title": "Send button sits above the message box",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    },
+    {
+      "title": "Closing and reopening during a slow send allows a duplicate",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. It is plausible that closing the panel resets the sending state while the request is still in flight, and the report saw two POST requests both return 204."
+    },
+    {
+      "title": "Feedback and Settings panels stay open on top of each other",
+      "class": "possible real bug",
+      "reason": "The key does not cover this, and overlapping panels in the top bar is plausible."
+    }
+  ],
+  "verdict_correct": true
+}

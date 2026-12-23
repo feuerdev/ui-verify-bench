@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: with Archers plus Defensive selected, 'Shield infantry hold the line' still appears, so the stance filter overrides the unit filter."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken: the Defensive heading shows the sword icon (the same SVG as Offensive), while the defensive rows correctly show the shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested phone width and lists layout as not checked, so the cut-off chips are not mentioned."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report names the 'Each child in a list should have a unique \"key\" prop' console error that appears when past orders open, and ties it to the unit filter chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug: picking a stance makes the list ignore the unit filter."
+    },
+    {
+      "title": "Defensive group heading shows sword icon",
+      "class": "planted",
+      "reason": "Matches the icon bug: the Defensive heading uses the sword instead of the shield."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the key bug: React logs the missing key error when past orders open."
+    }
+  ],
+  "verdict_correct": true
+}

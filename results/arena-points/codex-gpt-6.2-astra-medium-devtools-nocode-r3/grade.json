@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The Points button’s accessible description omits the battle payout",
+      "class": "pre-existing",
+      "reason": "The key identifies the omission of income, interest, and total from the Points button’s accessible description as a pre-existing bug in the original PR."
+    }
+  ],
+  "verdict_correct": true
+}

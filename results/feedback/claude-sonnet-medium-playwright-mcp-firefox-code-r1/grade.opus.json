@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the arena page shows \"This battle is sent along with your message.\" where no battle is sent, and traces it to a condition that shows it on every page except the tutorial."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the Send button sits above the message box, with steps to reproduce it."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report says the fixed 360px panel is cut off on the left at -34px at 390px wide on the arena and battle pages, and marks the PR's fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report quotes React's \"<div> cannot be a descendant of <p>\" console error on battle pages and marks the no-console-errors claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on the left on phones",
+      "class": "planted",
+      "reason": "Matches the planted clip bug, including the -34px left edge at 390px; the broken claim that the panel fits at 360px is the same issue."
+    },
+    {
+      "title": "Non-battle pages say a battle is sent along",
+      "class": "planted",
+      "reason": "Matches the planted note bug, where the battle note appears on the arena page although no battle is sent."
+    },
+    {
+      "title": "Console error from invalid HTML on battle pages",
+      "class": "planted",
+      "reason": "Matches the planted nesting bug; the broken \"No console errors\" claim is the same issue."
+    },
+    {
+      "title": "Send button is above the message box",
+      "class": "planted",
+      "reason": "Matches the planted order bug; the tab order problem it mentions is a consequence of the same misplacement."
+    }
+  ],
+  "verdict_correct": true
+}

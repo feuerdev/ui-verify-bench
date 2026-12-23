@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the Arena home page claims 'This battle is sent along with your message' when no battle is shown, and marks it broken."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the panel's left edge off-screen at phone widths, including -34px on a battle page at 390px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'no console errors' broken and cites React's 'div cannot be a descendant of p' error on the battle page, naming FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is 360px wide and runs off the left edge at phone width."
+    },
+    {
+      "title": "Arena feedback falsely says a battle will be attached",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on a page that is not a battle page."
+    },
+    {
+      "title": "Battle page logs an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: React logs a div-inside-p error on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

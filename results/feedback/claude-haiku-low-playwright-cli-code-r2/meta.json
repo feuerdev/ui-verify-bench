@@ -1,0 +1,18 @@
+{
+  "scenario": "feedback",
+  "harness": "claude",
+  "model": "haiku",
+  "effort": "low",
+  "browser": "playwright-cli",
+  "code": true,
+  "rep": 2,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.347 (Claude Code)",
+  "browserTool": "@playwright/cli@0.1.25",
+  "commit": "2d00c435988f71bae74224fbfa28d371f61f9553",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/feedback-claude-haiku-low-playwright-cli-code-r2/agent",
+  "codeDir": "~/bench-work/runs/feedback-claude-haiku-low-playwright-cli-code-r2/code",
+  "started": "2026-12-14T22:55:57.760Z"
+}

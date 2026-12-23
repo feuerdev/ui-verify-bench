@@ -1,0 +1,69 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Legacy-only history hides All and General",
+    "Neutral-only filter results lose the Other heading"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says that with Cavalry and Defensive both selected, the list shows defensive Archer and army-wide orders, which means the unit filter is ignored. It calls this broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword instead of a shield and calls it broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at a 390 px viewport the strip can't scroll, Shock Infantry is cut off, and later chips including General are hidden. It calls this broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists as a bug the React error that a child from TacticsField lacks a unique key, seen when tagged history opens, and points to the unit-chip loop."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance overrides the unit filter",
+      "class": "planted",
+      "reason": "Matches the planted 'combined' bug: the unit filter is ignored once a stance is selected."
+    },
+    {
+      "title": "Mobile clips the unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted 'chips' bug: at phone width the chips are cut off, the strip can't scroll, and General can't be reached."
+    },
+    {
+      "title": "Defensive group header shows a sword",
+      "class": "planted",
+      "reason": "Matches the planted 'icon' bug."
+    },
+    {
+      "title": "Opening tagged history emits a React list-key error",
+      "class": "planted",
+      "reason": "Matches the planted 'key' console error."
+    },
+    {
+      "title": "Legacy-only history hides All and General",
+      "class": "possible real bug",
+      "reason": "The key's working claim covers legacy entries shown under All and General in general. It does not cover a history that holds only legacy entries, where the chip row may not render at all, which plausibly happens."
+    },
+    {
+      "title": "Neutral-only filter results lose the Other heading",
+      "class": "possible real bug",
+      "reason": "The key says grouping works with All stances, but it does not cover the case where only neutral orders remain. Dropping the heading when there is a single group is plausible behaviour and is not shown to be impossible."
+    },
+    {
+      "title": "Fixture tags the target of a cavalry order as a directed unit",
+      "class": "pre-existing",
+      "reason": "The fixture tags units by keyword only, so enemy and target units get tagged too. The key lists this as pre-existing and not scored."
+    }
+  ],
+  "verdict_correct": true
+}

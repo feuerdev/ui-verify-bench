@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The focused Points button omits payout amounts from its accessible description",
+      "class": "pre-existing",
+      "reason": "The key identifies the same omission of the visible income, interest, and total amounts in the original PR. The report's broken claim describes the same issue, so it counts once and yields zero false positives."
+    }
+  ],
+  "verdict_correct": true
+}

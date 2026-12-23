@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger claim broken and says the guest dialog named the loser as the winner in both an Arena and a room battle, with steps someone could follow."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the guest dialog is missing the crown or dagger seal, or that its header differs from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the guest dialog at 390px and said its buttons fit; it never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the 404 request to /api/rooms/null that appears when the result opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the losing side as winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the loser while the players' own result is correct."
+    },
+    {
+      "title": "Opening a result requests a nonexistent room",
+      "class": "planted",
+      "reason": "Matches the room404 bug: a 404 for /api/rooms/null is logged in the console and network log."
+    }
+  ],
+  "verdict_correct": true
+}

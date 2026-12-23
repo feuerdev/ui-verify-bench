@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report flags it as a bug: the Arena landing page at / says \"This battle is sent along with your message.\" even though no battle exists."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px-fit claim broken and says the replay panel at 390px extends 34px past the left edge, which matches the planted overflow."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken, citing React's div-inside-p error from the feedback notice on the battle replay."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel clips off-screen on narrow viewports",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is 360px wide at every width, so at 390px its left edge sits 34px off-screen on non-tutorial pages. The 360px tutorial clipping the report also measured comes from the same fixed width."
+    },
+    {
+      "title": "Arena landing page says feedback includes a battle",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note shows on pages that are not battle pages."
+    },
+    {
+      "title": "Battle feedback notice triggers a React console error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: a <div> inside a <p> logs a console error on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

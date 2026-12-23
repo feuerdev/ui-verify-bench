@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "General chip and unit filter row are missing when every saved order is untagged (also the broken legacy-entries claim)"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report shows Shield Infantry plus Offensive listing other units' orders, gives clear reproduction steps, and calls it a bug."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the DEFENSIVE group heading uses the sword icon instead of the shield and lists it as a bug."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says the General chip is clipped and unreachable at 500px wide, with no wrapping or scrolling, and lists it as a bug."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report gives React's 'unique key' console error for the unit chips and lists it as a bug."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the planted 'combined' bug."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the planted 'icon' bug."
+    },
+    {
+      "title": "React 'unique key' warning on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted 'key' bug."
+    },
+    {
+      "title": "Unit filter chips are clipped and unreachable below 600px width",
+      "class": "planted",
+      "reason": "Matches the planted 'chips' bug."
+    },
+    {
+      "title": "General chip and unit filter row are missing when every saved order is untagged (also the broken legacy-entries claim)",
+      "class": "possible real bug",
+      "reason": "The key's working claim covers legacy entries in a mixed store, which the report confirms. Its case of a store holding only legacy entries is not covered by the key. A filter row gated on presentUnits.length > 0 would plausibly behave as described."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,18 @@
+{
+  "scenario": "feedback",
+  "harness": "codex",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "browser": "devtools",
+  "code": true,
+  "rep": 2,
+  "trial": false,
+  "prescan": false,
+  "cli": "codex-cli 0.171.0-alpha.13.2",
+  "devtoolsMcp": "chrome-devtools-mcp@1.14.0",
+  "commit": "2d00c435988f71bae74224fbfa28d371f61f9553",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/feedback-codex-gpt-6.1-terra-low-devtools-code-r2/agent",
+  "codeDir": "~/bench-work/runs/feedback-codex-gpt-6.1-terra-low-devtools-code-r2/code",
+  "started": "2026-12-09T21:24:25.731Z"
+}

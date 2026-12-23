@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: the panel shows 'This battle is sent along with your message' on / and /run, but the request carries only the message and path."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists as a bug that Send sits above the text box, which matches the planted order bug."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360 px claim broken and measures the left edge at -34px on a battle page at 390px wide, which matches the key exactly."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and quotes the '<div> cannot be a descendant of <p>' error from the feedback note on battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on the left on phone widths",
+      "class": "planted",
+      "reason": "This matches the clip bug: the 360 px panel overflows the left edge, at -34px when the screen is 390px wide."
+    },
+    {
+      "title": "'This battle is sent along' shown on pages with no battle",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on / and /run."
+    },
+    {
+      "title": "Hydration console error from the feedback note on battle pages",
+      "class": "planted",
+      "reason": "This matches the nesting bug: React logs a <div> inside <p> error on battle pages."
+    },
+    {
+      "title": "Send button is placed above the message box",
+      "class": "planted",
+      "reason": "This matches the order bug: Send sits above the field."
+    }
+  ],
+  "verdict_correct": true
+}

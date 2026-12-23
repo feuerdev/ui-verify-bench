@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report lists it as a bug with repro steps: after choosing Cavalry+Defensive or Archers+Offensive, the list shows every order with that stance and ignores the unit filter. The related claim is marked broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: the Defensive group heading shows the sword icon, while the Defensive chip and the order rows correctly show the shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: at 390px the unit chip row does not wrap and hides its overflow, so 'Archers' is half hidden and 'General' cannot be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: opening Past orders logs React's 'Each child in a list should have a unique \"key\" prop' error from TacticsField."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is selected",
+      "class": "planted",
+      "reason": "Matches the 'combined' bug, and the broken stance-filter claim describes the same issue."
+    },
+    {
+      "title": "Defensive group heading shows a sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' bug."
+    },
+    {
+      "title": "Unit filter chips cut off and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the 'chips' bug."
+    },
+    {
+      "title": "React missing key warning in TacticsField",
+      "class": "planted",
+      "reason": "Matches the 'key' bug."
+    }
+  ],
+  "verdict_correct": true
+}

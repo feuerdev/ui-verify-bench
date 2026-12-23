@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible steps: the stranger's dialog said 'Alpha won' and 'Bravo won' while the header and the players' dialogs showed the other side won."
+    },
+    "seal": {
+      "credit": 0.5,
+      "reason": "The report says the stranger's dialog has 'no seal' but treats this as the intended neutral design, so it describes the symptom while calling it working."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the player's three-button dialog cuts off 'Watch again' at x = -27, and the stranger's dialog fits."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken: each arena or stranger result dialog requests /api/rooms/null, gets a 404 and logs a console error, which contradicts 'No console errors'."
+    }
+  },
+  "findings": [
+    {
+      "title": "The stranger's result dialog names the losing general as the winner",
+      "class": "planted",
+      "reason": "This matches the winner bug."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404 console error",
+      "class": "planted",
+      "reason": "This matches the room404 bug."
+    },
+    {
+      "title": "'Watch again' is cut off in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "This matches the overflow bug."
+    }
+  ],
+  "verdict_correct": true
+}

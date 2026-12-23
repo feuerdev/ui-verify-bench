@@ -1,0 +1,63 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Past Orders truncates tactics longer than 300 characters in the fixture game"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the claim broken. With Archers plus Offensive selected, the Cavalry-only charge still showed, so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the claim broken. The Defensive group heading uses the sword icon, while the Defensive chip and defensive rows correctly use a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the claim broken. At 375 px the chip row neither wraps nor scrolls, and General is clipped and cannot be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report names React's missing unique \"key\" error in the console when Past Orders opens with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance overrides the unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug: the unit filter stops applying once a stance chip is selected."
+    },
+    {
+      "title": "The Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Mobile Past Orders clips the General filter",
+      "class": "planted",
+      "reason": "Matches the chips bug: below 600 px the chips cannot be reached."
+    },
+    {
+      "title": "Unit chips trigger a React missing-key error",
+      "class": "planted",
+      "reason": "Matches the key console bug."
+    },
+    {
+      "title": "The fixture tags enemy targets and positioning references as directed units",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging of enemy and positioning units as pre-existing and not scored."
+    },
+    {
+      "title": "Past Orders truncates tactics longer than 300 characters in the fixture game",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. The report gives concrete evidence that a 333-character order comes back cut to 300 characters, so it plausibly happens."
+    }
+  ],
+  "verdict_correct": true
+}

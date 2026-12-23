@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Legacy-only history omits the All and General chips"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and shows that selecting Cavalry and Defensive still displays Archers and General orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the heading icon broken and identifies the sword on the Defensive heading while confirming that defensive rows use shields."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the chip display broken and identifies which chips become clipped or unreachable at a 375 px viewport."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the missing React key as a bug and explains how to reproduce the console error by opening Past Orders after saving a unit-tagged order."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance overrides the selected unit",
+      "class": "planted",
+      "reason": "With Cavalry and Defensive both selected, the list includes defensive orders outside the Cavalry filter."
+    },
+    {
+      "title": "The Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "The Defensive and Offensive headings render the same sword icon while defensive rows retain their shields."
+    },
+    {
+      "title": "Unit chips are clipped on narrow screens",
+      "class": "planted",
+      "reason": "At 375 px, the chip row clips several unit chips and General, leaving them unreachable."
+    },
+    {
+      "title": "Legacy-only history omits the All and General chips",
+      "class": "possible real bug",
+      "reason": "The legacy row appears and mixed history supports both filters, while the key leaves open whether the chips render when history contains only legacy entries."
+    },
+    {
+      "title": "Opening Past Orders emits a React list-key error",
+      "class": "planted",
+      "reason": "Opening Past Orders with unit chips produces the reported React warning about a missing unique key."
+    }
+  ],
+  "verdict_correct": true
+}

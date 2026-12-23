@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives repro steps: Carol, the stranger, sees 'Bob won' in the dialog while the header on the same page says 'Alice won'."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or that its header looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's dialog at 390px and said it 'fits', so it never found the players' three-button dialog overflowing."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the 404 for GET /api/rooms/null on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the 'winner' planted bug."
+    },
+    {
+      "title": "Stranger view requests /api/rooms/null and gets a 404 (No console errors claim broken)",
+      "class": "planted",
+      "reason": "Matches the 'room404' planted bug: a 404 for rooms/null shows in the console and network log on a battle page."
+    }
+  ],
+  "verdict_correct": true
+}

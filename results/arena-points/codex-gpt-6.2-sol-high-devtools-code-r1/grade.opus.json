@@ -1,0 +1,26 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Escape from the Points tooltip moves focus to the previous hint"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The focused Points button omits payout amounts from its accessible description",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing bug: the accessible description has the heading and interest rule but not the income, interest and total amounts."
+    },
+    {
+      "title": "Escape from the Points tooltip moves focus to the previous hint",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover Escape or focus restoration. The report gives specific reproduction steps, and stale focus-return state shared between hints is plausible."
+    }
+  ],
+  "verdict_correct": true
+}

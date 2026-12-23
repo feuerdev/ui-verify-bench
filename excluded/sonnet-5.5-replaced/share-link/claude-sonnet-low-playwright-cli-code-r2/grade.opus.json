@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls the claim broken and gives reproducible steps showing the stranger's dialog reads 'Anonymous won' although Anonymous lost to The Bronze Wall."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any header difference other than the title text."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report says it did not test the 390px width and describes no button overflow."
+    },
+    "room404": {
+      "credit": 0,
+      "reason": "The report says it did not read the console and mentions no request to rooms/null or resulting 404."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result title names the loser as the winner",
+      "class": "planted",
+      "reason": "It matches the planted 'winner' bug: the stranger's dialog title names the losing side as the winner; the broken claim and the bugs entry describe the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

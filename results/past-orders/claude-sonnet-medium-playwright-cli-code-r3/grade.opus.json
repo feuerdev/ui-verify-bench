@@ -1,0 +1,69 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Web typecheck fails (TS2322 at plan.tsx:101)",
+    "Prettier check fails on apps/server/src/battles.test.ts"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken: with Cavalry plus Defensive selected, the list shows Archers and Shield Infantry orders, so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls it broken: the Defensive group heading shows a sword instead of a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 375px the chips sit in one row with overflow hidden, so Archers and General are cut off and can't be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The bugs list includes React's missing-key error logged when Past orders opens, naming the unit filter chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores unit filter",
+      "class": "planted",
+      "reason": "Matches the 'combined' bug."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' bug."
+    },
+    {
+      "title": "Unit chips clipped and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the 'chips' bug."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the 'key' bug."
+    },
+    {
+      "title": "Web typecheck fails (TS2322 at plan.tsx:101)",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover it. The report gives a concrete file, line and error code in web code the PR touches, so the failure plausibly happens."
+    },
+    {
+      "title": "Prettier check fails on apps/server/src/battles.test.ts",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover it. It's a plausible, specific formatting failure in a file from the PR."
+    },
+    {
+      "title": "Fixture tagger misses inflected verbs",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging, where some phrasings get no stance, as pre-existing."
+    }
+  ],
+  "verdict_correct": true
+}

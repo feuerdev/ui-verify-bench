@@ -1,0 +1,13 @@
+.DS_Store
+prescan/
+trials/
+queue/*.log
+queue/*.out
+results/runs.json
+results/report.html
+results/*/*/*
+!results/*/*/report.md
+!results/*/*/grade.json
+!results/*/*/grade.opus.json
+!results/*/*/metrics.json
+!results/*/*/meta.json

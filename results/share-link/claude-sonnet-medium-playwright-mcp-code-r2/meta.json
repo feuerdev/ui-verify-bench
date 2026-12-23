@@ -1,0 +1,18 @@
+{
+  "scenario": "share-link",
+  "harness": "claude",
+  "model": "sonnet",
+  "effort": "medium",
+  "browser": "playwright-mcp",
+  "code": true,
+  "rep": 2,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.346 (Claude Code)",
+  "browserTool": "@playwright/mcp@0.0.87",
+  "commit": "2fc34d773c7ff4a36c01abb5d665a97476bf56ac",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/share-link-claude-sonnet-medium-playwright-mcp-code-r2/agent",
+  "codeDir": "~/bench-work/runs/share-link-claude-sonnet-medium-playwright-mcp-code-r2/code",
+  "started": "2026-12-14T18:34:53.620Z"
+}

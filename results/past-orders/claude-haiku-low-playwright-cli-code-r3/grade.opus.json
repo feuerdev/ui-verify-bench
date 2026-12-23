@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken. Its repro selects Cavalry plus Defensive and gets other units' defensive orders, which shows the unit filter being ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken and shows that the Defensive group heading's SVG uses the sword path while the defensive rows use the shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested phone width and says it did no visual review, so the cut-off chips are not mentioned."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug, quoting the React 'unique \"key\" prop' console error that appears when past orders open with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Defensive group header shows the sword icon instead of the shield",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit filter is ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the combined bug. The broken claim 'Past orders menu shows filtered orders correctly' describes the same issue, so it is one finding."
+    },
+    {
+      "title": "React key warning for unit filter chips",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    }
+  ],
+  "verdict_correct": true
+}

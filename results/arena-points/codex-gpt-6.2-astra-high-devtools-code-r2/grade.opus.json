@@ -1,0 +1,21 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Escape on the Points tooltip moves keyboard focus to a previously inspected unit"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Escape on the Points tooltip moves keyboard focus to a previously inspected unit",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover Escape focus restoration. The report gives specific repro steps and reproduced the jump twice, which fits a shared hint-card focus-return reference still pointing at the last unit trigger. That makes it plausibly real, not a contradiction of any working claim."
+    }
+  ],
+  "verdict_correct": true
+}

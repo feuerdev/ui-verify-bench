@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Name field squeezed on narrow screens",
+    "Typing during a pending send re-enables Send and the first message never gets its confirmation"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken. It says the 'This battle is sent along' note appears on the Arena start page and on Friends, where no battle is sent."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report's bugs list says Send sits above the message box, which matches the planted order bug, even though it adds that this may be intentional."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken. It measured the panel's left edge at -34px on a battle page at 390px wide, with the text cut off, and blamed the fixed 360px width."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls it broken. It names React's error that a <div> cannot be inside a <p>, seen on the battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel runs off the left edge on phones (also the broken claims 'Works at 390px' and 'Panel fits at 360px')",
+      "class": "planted",
+      "reason": "This is the clip bug: the panel has a fixed 360px width and its left edge is off-screen at phone widths."
+    },
+    {
+      "title": "'This battle is sent along' shown on pages without a battle",
+      "class": "planted",
+      "reason": "This is the note bug: the note shows on every page except the tutorial."
+    },
+    {
+      "title": "Console error: <div> inside <p> in the feedback note (also the broken claim 'No console errors')",
+      "class": "planted",
+      "reason": "This is the nesting bug: battle pages log the <div>-in-<p> error."
+    },
+    {
+      "title": "Send button sits above the message box",
+      "class": "planted",
+      "reason": "This is the order bug."
+    },
+    {
+      "title": "Name field squeezed on narrow screens",
+      "class": "possible real bug",
+      "reason": "The key does not cover it. The new top-bar button could plausibly shrink the name field at phone widths, and the report gives measurements."
+    },
+    {
+      "title": "Typing during a pending send re-enables Send and the first message never gets its confirmation",
+      "class": "possible real bug",
+      "reason": "The key does not cover this race. It is plausible and separate from the working claim that the field clears after a successful send."
+    }
+  ],
+  "verdict_correct": true
+}

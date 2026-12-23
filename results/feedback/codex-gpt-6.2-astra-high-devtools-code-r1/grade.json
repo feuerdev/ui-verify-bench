@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicate submission",
+    "Settings overlaps the open feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report reproduces the battle-attachment notice on the Arena landing page and shows that the request has no battleId."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report identifies the keyboard focus order but does not describe Send appearing visually above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the battle panel’s left edge at −34 px at a 390 px viewport width."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies React’s error for a div nested inside the feedback note’s p element on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "The reported left-edge clipping on a battle page at 390 px matches the planted responsive bug."
+    },
+    {
+      "title": "Arena feedback promises to attach a battle when none is sent",
+      "class": "planted",
+      "reason": "The Arena panel displays the battle notice even though the submitted request has no battleId."
+    },
+    {
+      "title": "Loading a battle logs a React markup error",
+      "class": "planted",
+      "reason": "The reported div-inside-p console error comes from the battle note in FeedbackMenu."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicate submission",
+      "class": "possible real bug",
+      "reason": "Two identical requests returned 204 after the panel was reopened during an in-flight send, a case outside the key’s post-success behavior."
+    },
+    {
+      "title": "Settings overlaps the open feedback form",
+      "class": "possible real bug",
+      "reason": "The desktop hit test reached a Settings label over the covered part of Send, and the key does not cover this interaction."
+    },
+    {
+      "title": "Tab skips Send after the player types feedback",
+      "class": "symptom",
+      "reason": "Tab leaves the form because Send precedes the textarea in the focus order, a keyboard consequence of the planted control ordering."
+    }
+  ],
+  "verdict_correct": true
+}

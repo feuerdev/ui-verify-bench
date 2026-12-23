@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report saw the battle note only on a battle page, where it is correct, and never says it appears on non-battle pages."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the 360px-fit claim broken and says the panel is 360px wide and cut off at the left edge, including -34px at 390px on a battle page."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls 'no console errors' broken and cites the div-inside-p error from the feedback note on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "Matches the clip bug: the 360px-wide panel overflows the left edge at phone widths."
+    },
+    {
+      "title": "Invalid feedback note markup triggers a hydration warning",
+      "class": "planted",
+      "reason": "Matches the nesting bug: a div inside a p in the battle note logs a console error on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

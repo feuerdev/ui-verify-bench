@@ -1,0 +1,59 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicates",
+    "Settings covers part of the feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the Arena landing page at / shows \"This battle is sent along with your message.\" even though the request had no battle ID, and it lists this as a bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and says the battle-page panel's left edge is at −34px at 390px, so the label and controls are cut off."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and says React logs a div inside a p from FeedbackMenu on the battle route."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This matches the clip bug: the 360px panel overflows the left edge, at −34px on the battle page at 390px."
+    },
+    {
+      "title": "Battle feedback markup logs a React error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: a div inside a p in FeedbackMenu on battle pages."
+    },
+    {
+      "title": "Arena feedback falsely promises a battle attachment",
+      "class": "planted",
+      "reason": "This matches the note bug: the note appears on the landing page, where no battle is sent."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicates",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. The report gives specific reproduction steps and two recorded 204 submissions, so it plausibly happens."
+    },
+    {
+      "title": "Settings covers part of the feedback form",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. Two top-bar panels that stay open and overlap is plausible behaviour."
+    }
+  ],
+  "verdict_correct": true
+}

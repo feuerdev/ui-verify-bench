@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken: after going from the battle page to /run, the panel still said 'This battle is sent along with your message.', but the request it sent had no battleId."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's elements are in the wrong order."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks it broken: on the battle page at 390px the panel's left edge is at -34px and the label is cut off, with the 360px case also given."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks it broken: every /battles/<id> page logs the React error 'In HTML, <div> cannot be a descendant of <p>', traced to p.feedback-note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Invalid <div> inside <p> in the feedback note causes a console error on battle pages",
+      "class": "planted",
+      "reason": "This is the planted nesting bug."
+    },
+    {
+      "title": "Feedback panel runs off the left edge on narrow screens",
+      "class": "planted",
+      "reason": "This is the planted clip bug: -34px at 390px on a battle page."
+    },
+    {
+      "title": "'This battle is sent along' note stays after leaving the battle page",
+      "class": "planted",
+      "reason": "This is the planted note bug: the note shows on /run, where no battle is sent."
+    }
+  ],
+  "verdict_correct": true
+}

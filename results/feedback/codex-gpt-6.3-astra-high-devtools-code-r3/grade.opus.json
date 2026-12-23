@@ -1,0 +1,65 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send permits duplicate submissions",
+    "Editing during a failed send silently loses the failure notification",
+    "Settings overlaps the feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists as a bug that Arena, Friends and the tactics screen all show 'This battle is sent along with your message.' even though no battle is sent, which matches the planted note bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the panel broken and measures it starting 34px off-screen on a battle page at 390px, with visible clipping at the left edge."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls 'No console errors' broken because React logs a div-inside-p nesting error from FeedbackMenu on battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel extends off-screen on mobile",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is 360px wide at every width, so on a battle page at 390px its left edge is 34px off-screen."
+    },
+    {
+      "title": "Feedback promises a battle attachment on pages without a battle",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on pages where no battle is sent."
+    },
+    {
+      "title": "Battle pages generate a React console error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: a div inside p.feedback-note triggers a React console error on battle pages."
+    },
+    {
+      "title": "Reopening Feedback during a slow send permits duplicate submissions",
+      "class": "possible real bug",
+      "reason": "The key does not cover this, and the report backs it with two identical pending POST requests, so it plausibly happens."
+    },
+    {
+      "title": "Editing during a failed send silently loses the failure notification",
+      "class": "possible real bug",
+      "reason": "The key does not cover error handling during a failed send, and the report contrasts it with the untouched-draft case, which does show the retry message."
+    },
+    {
+      "title": "Settings overlaps the feedback form",
+      "class": "possible real bug",
+      "reason": "The key does not cover the Settings and Feedback panels overlapping, and it is plausible that both stay open and overlap."
+    }
+  ],
+  "verdict_correct": true
+}

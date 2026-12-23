@@ -1,0 +1,59 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback allows duplicate pending submissions",
+    "Settings obscures the feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists a bug saying the Arena, Friends and run preparation screens claim \"This battle is sent along with your message\", and an Arena submission was sent with no battleId."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions the Send button sitting above the text field or any problem with the panel's order."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px-fit claim broken and measures the battle panel at -34px at 390px wide, with the controls clipped."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names React's error about a div inside a p from FeedbackMenu on battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel extends off-screen on narrow phones",
+      "class": "planted",
+      "reason": "This is the clip bug: the 360px panel runs off the left edge at phone widths, including -34px at 390px. The tutorial overflow at 360px follows from the same fixed width."
+    },
+    {
+      "title": "Non-battle screens falsely promise to attach a battle",
+      "class": "planted",
+      "reason": "This is the note bug: the battle note appears on pages that are not battle pages."
+    },
+    {
+      "title": "Battle feedback markup triggers a React console error",
+      "class": "planted",
+      "reason": "This is the nesting bug: React's div-inside-p error appears on battle pages."
+    },
+    {
+      "title": "Reopening Feedback allows duplicate pending submissions",
+      "class": "possible real bug",
+      "reason": "The key does not cover this, and the report gives concrete steps with two identical requests both returning 204, so it plausibly happens."
+    },
+    {
+      "title": "Settings obscures the feedback form",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. The report backs it with hit-testing evidence, and the bug is plausible."
+    }
+  ],
+  "verdict_correct": true
+}

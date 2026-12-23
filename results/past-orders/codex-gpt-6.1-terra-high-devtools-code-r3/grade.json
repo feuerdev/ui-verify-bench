@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Unit filter row disappears when all saved orders are general"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks filtering broken and shows how selecting Archers and Offensive displays cavalry and army-wide orders."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the heading icons broken and identifies the sword on the Defensive group heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report describes the unit filter row disappearing when only general orders remain and gives no evidence of chips being clipped at phone width."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention a React warning about a missing list key."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the unit filter",
+      "class": "planted",
+      "reason": "With Archers still selected, choosing Offensive shows offensive orders for other units and the whole army."
+    },
+    {
+      "title": "Defensive group heading displays a sword",
+      "class": "planted",
+      "reason": "The Defensive heading uses the same sword icon as the Offensive heading."
+    },
+    {
+      "title": "Unit filter row disappears when all saved orders are general",
+      "class": "possible real bug",
+      "reason": "The report gives a plausible reproduction after forgetting the last unit-specific order, an edge case the key does not explicitly address."
+    }
+  ],
+  "verdict_correct": true
+}

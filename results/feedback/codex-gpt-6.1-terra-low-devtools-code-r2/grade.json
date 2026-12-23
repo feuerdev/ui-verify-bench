@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report identifies the incorrect battle attachment note and explains how to reproduce it on the Arena landing page."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the layout broken and measures the battle panel's left edge at x=-34 in a 390 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies React's error about a div nested inside a p on a battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel extends off-screen on narrow viewports",
+      "class": "planted",
+      "reason": "Both broken viewport claims describe the same left-edge clipping reported in the bug list, including the battle-page measurements at 390 px and 360 px and the tutorial measurement at 360 px."
+    },
+    {
+      "title": "Feedback claims a battle will be attached on the Arena page",
+      "class": "planted",
+      "reason": "The Arena landing page displays the battle attachment note even though feedback submitted there has no battle to attach."
+    },
+    {
+      "title": "Battle pages emit a React DOM nesting error",
+      "class": "planted",
+      "reason": "The bug list and the broken console claim both identify the same div-inside-p error from the feedback note on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

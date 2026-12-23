@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Failed send is silent after typing a new draft"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken that 'This battle is sent along with your message.' shows on /, /run and /friends, where there is no battle, and gives steps to reproduce it."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists as a bug that Send sits above the message box, between the 'Feedback' label and the textarea."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the phone layout broken, measuring the panel's left edge at -34px at 390px wide on the battle, run, friends and home pages, with the content clipped."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report lists the 'In HTML, <div> cannot be a descendant of <p>' console error on /battles/<id> and traces it to the battle note block."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is off-screen on phones",
+      "class": "planted",
+      "reason": "Matches clip: the 360px wide panel runs off the left edge at 390px and 360px; the broken claims about 390px and 360px describe the same issue."
+    },
+    {
+      "title": "'This battle is sent along' shows with no battle",
+      "class": "planted",
+      "reason": "Matches note: the battle note appears on pages where no battle is sent."
+    },
+    {
+      "title": "Invalid HTML console error on battle pages",
+      "class": "planted",
+      "reason": "Matches nesting: the <div> inside <p> error is logged on battle pages; the broken 'No console errors' claim is the same issue."
+    },
+    {
+      "title": "Send button is above the message box",
+      "class": "planted",
+      "reason": "Matches order: Send sits between the 'Feedback' label and the text field."
+    },
+    {
+      "title": "Failed send is silent after typing a new draft",
+      "class": "possible real bug",
+      "reason": "The key does not cover a send that fails after a newer draft is typed, and the report gives specific, plausible steps and a result that nothing in the key contradicts."
+    }
+  ],
+  "verdict_correct": true
+}

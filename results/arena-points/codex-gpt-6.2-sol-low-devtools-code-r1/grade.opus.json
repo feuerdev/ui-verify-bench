@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The focused Points button omits payout amounts from its accessible description",
+      "class": "pre-existing",
+      "reason": "This matches the key's pre-existing bug: the description has the heading and interest rule but not the income, interest and total amounts. It is in the original PR and is not scored."
+    }
+  ],
+  "verdict_correct": true
+}

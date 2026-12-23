@@ -1,0 +1,24 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The focused Points button omits payout amounts from its accessible description",
+      "class": "pre-existing",
+      "reason": "The original PR already omitted the visible income, interest, and total from the button’s accessible description."
+    },
+    {
+      "title": "The battle result says there were no orders after orders were submitted",
+      "class": "pre-existing",
+      "reason": "The fixture compiler assigns plans only to archers and cavalry, which can make Pip say there were no orders even when orders were submitted for Spearmen."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and says the stranger's dialog named the losing side (Red Test) while the scoreboard showed Blue Test won, with steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any difference between the stranger's dialog header and the players' header."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report says the Arena player's three-button dialog at 390px clips Watch again past the dialog's left edge, so only the end of the label shows."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the GET to /api/rooms/null that returns 404 and logs a console error."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator dialog names the losing side as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the stranger's dialog names the loser."
+    },
+    {
+      "title": "Finished spectator replays request a room called null",
+      "class": "planted",
+      "reason": "Matches the room404 bug: /api/rooms/null returns 404 and logs a console error."
+    },
+    {
+      "title": "Watch again is clipped in the Arena player result at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the players' three-button dialog cuts off Watch again at phone width."
+    }
+  ],
+  "verdict_correct": true
+}

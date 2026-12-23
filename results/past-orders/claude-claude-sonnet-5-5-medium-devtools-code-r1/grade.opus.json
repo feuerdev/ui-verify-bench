@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 3.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report lists it as a bug and marks the claim broken. Its repro step (General + Offensive also shows the Archers order) shows the unit filter is ignored once a stance is selected."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report lists it as a bug and marks the claim broken: the Defensive group header shows a sword instead of a shield, while the row icon is correct."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never mentions chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 0.5,
+      "reason": "The report describes the React 'unique key prop' console error when Past orders opens, but leaves it out of the bugs list and doesn't call anything broken because of it."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is selected",
+      "class": "planted",
+      "reason": "Matches the planted 'combined' bug: once a stance is chosen, the unit filter is dropped."
+    },
+    {
+      "title": "Defensive group header uses a sword icon",
+      "class": "planted",
+      "reason": "Matches the planted 'icon' bug: the Defensive heading shows a sword instead of a shield."
+    }
+  ],
+  "verdict_correct": true
+}

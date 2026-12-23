@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and lists it as a bug: Cavalry plus Defensive shows non-cavalry orders, and the cause is traced to the `visible` filter."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report lists as a bug that the DEFENSIVE group heading shows the sword icon instead of the shield, with steps to reproduce it."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the narrow-screen layout broken: at 500px the General chip is clipped by an overflow-hidden, nowrap row and cannot be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The bugs list includes the React \"unique key prop\" console error that appears when Past orders opens with unit chips; the summary's count of three overlooks it."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the planted 'combined' bug."
+    },
+    {
+      "title": "Defensive group header uses the sword icon instead of the shield",
+      "class": "planted",
+      "reason": "Matches the planted 'icon' bug."
+    },
+    {
+      "title": "Unit filter chips clipped and unreachable below 600px width",
+      "class": "planted",
+      "reason": "Matches the planted 'chips' bug."
+    },
+    {
+      "title": "React key warning on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted 'key' bug."
+    }
+  ],
+  "verdict_correct": true
+}

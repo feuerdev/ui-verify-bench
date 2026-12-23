@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Result line is truncated in the stranger's desktop scoreboard (minor)"
+  ],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken. A stranger's dialog names the loser ('Anonymous won' when The Red Axes won, 'Bob won' when Alice won), and the report gives steps to reproduce it."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the crown or dagger seal, or that its header differs from the players' dialog."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken. In the owner's three-button dialog at 390px, 'Watch again' is clipped at the left edge (x = -23, reads 'atch again')."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken. Arena result dialogs request /api/rooms/null and log a 404 console error, which contradicts the 'no console errors' claim."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the 'winner' bug."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the 'room404' bug. It is the same issue as the broken 'No console errors' claim."
+    },
+    {
+      "title": "'Watch again' is clipped in the owner's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the 'overflow' bug, found in the players' three-button dialog."
+    },
+    {
+      "title": "Result line is truncated in the stranger's desktop scoreboard (minor)",
+      "class": "possible real bug",
+      "reason": "The key does not cover this, and it does not follow from any planted bug: a missing seal would free up space, not take it. Long army names squeezing the scoreboard line is plausible."
+    }
+  ],
+  "verdict_correct": true
+}

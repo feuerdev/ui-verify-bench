@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report observes the expected note on a battle page and gives no example of the note appearing where no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not describe the Send button sitting above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the fit claim broken and measures the battle panel's left edge at −34 px in a 390 px viewport."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies React's error about a div inside a p in the battle feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "The battle panel extends past the left edge of the viewport at both 360 px and 390 px."
+    },
+    {
+      "title": "Battle feedback note produces a React console error",
+      "class": "planted",
+      "reason": "React reports invalid div-inside-p nesting in the feedback note on a battle page."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls the stranger's dialog broken because it says \"Anonymous won\" when The Thornhedge won, with reproducible steps and the inverted title code."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or a header that differs from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "Only the stranger's dialog was checked at 390px and reported as fitting; the players' three-button dialog was not checked at phone width."
+    },
+    "room404": {
+      "credit": 0,
+      "reason": "The report says the console was not read and mentions neither a 404 nor rooms/null."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug: the stranger's title names the loser while the scoreboard and heading name the real winner."
+    },
+    {
+      "title": "Stranger can open an arena battle while the owner is still watching it",
+      "class": "pre-existing",
+      "reason": "The key lists this as not scored: Arena battles have no start time, so a stranger with the link can watch as soon as the server finishes the battle."
+    }
+  ],
+  "verdict_correct": true
+}

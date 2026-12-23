@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "A failed send is silent if you keep typing",
+    "New button squeezes the name field on phones"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it a bug that the Arena page (/) shows 'This battle is sent along with your message.' even though no battle is sent."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists as a bug that Send sits above the text box, in the order heading, Send, text box."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the panel broken at phone width, with its left edge at -34px at 390px on a battle page, which matches the key exactly."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls 'No console errors' broken because battle pages log React's error about a <div> inside a <p> in the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on phones (also the broken claims about fitting at 390px and 360px)",
+      "class": "planted",
+      "reason": "Matches the clip bug: the panel is 360px wide and its left edge is -34px at 390px."
+    },
+    {
+      "title": "'This battle is sent along' shows where there is no battle",
+      "class": "planted",
+      "reason": "Matches the note bug."
+    },
+    {
+      "title": "Console error on battle pages (also the broken 'No console errors' claim)",
+      "class": "planted",
+      "reason": "Matches the nesting bug: a <div> inside a <p>."
+    },
+    {
+      "title": "A failed send is silent if you keep typing",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover a failed send during typing, and the report gives plausible reproduction steps (429 with no error shown)."
+    },
+    {
+      "title": "New button squeezes the name field on phones",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover the top-bar name field being squeezed, and the report gives measurements that make it plausible."
+    },
+    {
+      "title": "Send button sits above the text box",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    }
+  ],
+  "verdict_correct": true
+}

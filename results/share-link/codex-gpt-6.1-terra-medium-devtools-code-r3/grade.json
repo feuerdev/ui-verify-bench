@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator winner claim broken and shows that the guest saw Bob won after Bob's own result showed Defeat."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention a missing spectator seal or a difference between the spectator and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report did not verify the replay at 390 px and gives no evidence that the player dialog's buttons are clipped at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim broken and identifies the `/api/rooms/null` request returning 404 on an Arena replay."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as the winner",
+      "class": "planted",
+      "reason": "The spectator dialog names Bob as the winner even though Bob's own result shows Defeat and Alice leads 1–0."
+    },
+    {
+      "title": "Result requests a nonexistent room for spectator replays",
+      "class": "planted",
+      "reason": "The Arena replay produces the planted `/api/rooms/null` request and 404 console error."
+    }
+  ],
+  "verdict_correct": true
+}

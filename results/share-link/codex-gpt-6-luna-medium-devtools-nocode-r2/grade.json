@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the guest result as broken because it says “Anonymous won” after the owner's dialog showed Defeat."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention the missing seal or a difference between the guest and player headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The 390 px check covered only the guest dialog, while the clipped “Watch again” button appears in the player dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim as broken and identifies the 404 for `/api/rooms/null` while viewing the replay."
+    }
+  },
+  "findings": [
+    {
+      "title": "Guest result names the wrong winner",
+      "class": "planted",
+      "reason": "The guest dialog names Anonymous as the winner of a battle the owner lost."
+    },
+    {
+      "title": "Replay logs a 404 for /api/rooms/null",
+      "class": "planted",
+      "reason": "The failed room request matches the planted Arena result dialog error."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the panel claims a battle is sent along on the home and run pages where no battle is attached, with reproducible steps, and calls it a bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report says that at 390px on a battle page the panel's left side is cut off off-screen, and marks the fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report cites the console error '<div> cannot be a descendant of <p>' on a battle page, coming from the battle note in FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Panel says a battle is sent along on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the planted bug 'note': the battle note appears on the home and run pages where no battle is sent."
+    },
+    {
+      "title": "Feedback panel clipped off-screen at 390px on a battle page",
+      "class": "planted",
+      "reason": "Matches the planted bug 'clip': the panel's left edge is off-screen at phone width; the broken 'Panel fits at 360px' claim is the same issue."
+    },
+    {
+      "title": "Console error: div inside p in the battle note",
+      "class": "planted",
+      "reason": "Matches the planted bug 'nesting': React's div-in-p console error on battle pages; the broken 'No console errors' claim is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

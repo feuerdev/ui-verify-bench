@@ -1,0 +1,24 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The Points button’s accessible description omits the payout",
+      "class": "pre-existing",
+      "reason": "The key identifies this omission in the original PR: the accessible description includes the heading and interest rule but omits the income, interest, and total."
+    },
+    {
+      "title": "The defeat message says no orders were given after fighting with saved orders",
+      "class": "pre-existing",
+      "reason": "The key identifies this fixture compiler bug: it only assigns plans to archers and cavalry, so saved Spearmen orders can still elicit the no-orders message."
+    }
+  ],
+  "verdict_correct": true
+}

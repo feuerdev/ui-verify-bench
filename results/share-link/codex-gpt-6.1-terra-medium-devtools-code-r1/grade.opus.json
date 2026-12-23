@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and says the spectator dialog named the losing side as the winner in both the arena and friend battles, with steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any difference between the stranger's and the players' dialog headers."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and says that at 390px the participant's dialog clips the left edge of \"Watch again\"."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the 404 request to /api/rooms/null on battle result pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "Spectator result requests a null room",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug: a 404 for /api/rooms/null in the console and network log."
+    },
+    {
+      "title": "Participant result action is clipped on a narrow screen",
+      "class": "planted",
+      "reason": "Matches the planted overflow bug: the players' three-button dialog at 390px cuts off \"Watch again\"."
+    }
+  ],
+  "verdict_correct": true
+}

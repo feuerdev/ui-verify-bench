@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "General chip and unit filter row disappear when no order has unit tags (legacy/General claims marked broken)"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: with Cavalry selected, choosing Defensive lists the shield and spearmen orders, so the unit filter is dropped once a stance is active."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken: the DEFENSIVE group heading shows the sword icon, while the chip and row icons are correct."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390px the unit chip row overflows with flex-wrap nowrap and overflow hidden, so Archers and General are clipped and cannot be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report marks it broken: opening Past orders with several unit types logs React's 'Each child in a list should have a unique \"key\" prop' error from the unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the unit filter",
+      "class": "planted",
+      "reason": "Matches the 'combined' planted bug."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' planted bug."
+    },
+    {
+      "title": "Unit filter chips are clipped and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the 'chips' planted bug."
+    },
+    {
+      "title": "React key warning from the unit filter chips",
+      "class": "planted",
+      "reason": "Matches the 'key' planted bug."
+    },
+    {
+      "title": "General chip and unit filter row disappear when no order has unit tags (legacy/General claims marked broken)",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. Its working claim about legacy entries under All and General probably assumed mixed data. The report's evidence shows the chip row is gated on presentUnits.length > 0, so with only untagged orders no General chip appears, which plausibly happens."
+    }
+  ],
+  "verdict_correct": true
+}

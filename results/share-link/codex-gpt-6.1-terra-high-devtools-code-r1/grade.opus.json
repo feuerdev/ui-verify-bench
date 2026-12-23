@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger dialog claim broken and says the spectator dialog named the losing side (Anonymous, Bob) as the winner, with steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the crown or dagger seal, or that its header looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the spectator dialog at 390px, which still fits, and never reports the players' three-button dialog overflowing or cutting off 'Watch again'."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the 404 for /api/rooms/null on arena and room result dialogs."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as winner",
+      "class": "planted",
+      "reason": "This matches the planted 'winner' bug: the stranger's dialog names the loser as the winner, which contradicts what the players saw."
+    },
+    {
+      "title": "Result dialog requests a nonexistent null room (/api/rooms/null 404)",
+      "class": "planted",
+      "reason": "This matches the planted 'room404' bug, the 404 console error for /api/rooms/null on result dialogs."
+    }
+  ],
+  "verdict_correct": true
+}

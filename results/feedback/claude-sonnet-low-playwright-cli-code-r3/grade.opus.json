@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Send re-enables while a send is still pending",
+    "Feedback and Settings panels overlap"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken: the home and Friends pages show 'This battle is sent along with your message.', and the condition shows the note on every page except the tutorial."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The bugs list says the order is label, Send, text field, so Send sits above the field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px on the home and battle pages the panel's left edge is at -34px, which clips the label and field, against the PR's 'fits at 360px'."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken, quoting React's '<div> cannot be a descendant of <p>' error on the battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel cut off on narrow screens",
+      "class": "planted",
+      "reason": "Matches the clip bug: a fixed 360px width puts the left edge at -34px at 390px wide on non-tutorial pages."
+    },
+    {
+      "title": "Pages without a battle say a battle is sent along",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note shows on pages that are not battle pages."
+    },
+    {
+      "title": "Invalid HTML console error on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug, the <div> inside <p> console error on /battles/<id>."
+    },
+    {
+      "title": "Send button placed above the message box",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    },
+    {
+      "title": "Send re-enables while a send is still pending",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. Typing during a pending send re-enabling the button could plausibly allow a double submit."
+    },
+    {
+      "title": "Feedback and Settings panels overlap",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this, and two panels overlapping at once could plausibly happen."
+    }
+  ],
+  "verdict_correct": true
+}

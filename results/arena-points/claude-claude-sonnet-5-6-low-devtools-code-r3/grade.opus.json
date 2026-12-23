@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points hint's accessible description leaves out the income and interest numbers",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing bug from the original PR: the Points button's accessible description has the heading and interest rule but not the income, interest and total amounts."
+    }
+  ],
+  "verdict_correct": true
+}

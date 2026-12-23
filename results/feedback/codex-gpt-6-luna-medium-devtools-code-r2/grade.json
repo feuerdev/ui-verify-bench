@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report discusses the note on a battle page but never identifies the misleading note on a page where no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not mention that Send appears above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the panel fit as broken and measures its left edge at −34 px on a battle page at 390 px wide."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim as broken and identifies a div inside a p in the battle feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel overflows narrow viewports",
+      "class": "planted",
+      "reason": "The bug entry and both broken fit claims describe the same left-edge overflow, including the keyed battle-page behavior at 390 px."
+    },
+    {
+      "title": "Invalid HTML nesting in the battle feedback note",
+      "class": "planted",
+      "reason": "The bug entry and the broken console claim both identify the same div-inside-p console error on a battle page."
+    }
+  ],
+  "verdict_correct": true
+}

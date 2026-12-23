@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken: the panel says 'This battle is sent along with your message.' on / and /run, where no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks it broken with numbers: at phone width (360px) on a battle page the panel's left edge is at -64px and the left side is cut off, which fits a fixed 360px panel."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and names the error on every battle page: '<div> cannot be a descendant of <p>', from FeedbackMenu's feedback-note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off at the left edge at 360px",
+      "class": "planted",
+      "reason": "This is the clip bug: the panel overflows at the left edge at phone width on non-tutorial pages."
+    },
+    {
+      "title": "Battle note shows on pages with no battle open",
+      "class": "planted",
+      "reason": "This is the note bug: the battle note appears on / and /run, where no battle is sent."
+    },
+    {
+      "title": "Console error on every battle page: <div> inside <p>",
+      "class": "planted",
+      "reason": "This is the nesting bug: the console error appears on battle pages and comes from the feedback note."
+    }
+  ],
+  "verdict_correct": true
+}

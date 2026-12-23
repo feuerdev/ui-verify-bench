@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible cases: the stranger's dialog says 'Anonymous won' or 'Alba won' while the page header names the real winner."
+    },
+    "seal": {
+      "credit": 0.5,
+      "reason": "The report notes the stranger's dialog has 'no seal' but lists this under 'What works' and never calls it a bug, so it describes the symptom while calling the claim working."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken and shows that at 390px the participants' three-button dialog pushes 'Watch again' off the left edge (-42px and -23px), while the stranger's dialog still fits."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names GET /api/rooms/null returning 404 with a console error on the arena result, and marks 'No console errors' as broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger result dialog names the losing side as the winner",
+      "class": "planted",
+      "reason": "Matches the planted 'winner' bug; the broken neutral-dialog claim describes the same issue."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null for arena battles and for strangers",
+      "class": "planted",
+      "reason": "Matches the planted 'room404' bug; the broken 'No console errors' claim describes the same issue."
+    },
+    {
+      "title": "Result dialog buttons overflow off-screen at 390px for participants",
+      "class": "planted",
+      "reason": "Matches the planted 'overflow' bug; the broken 'Works at desktop and 390px' claim describes the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

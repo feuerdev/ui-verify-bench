@@ -1,0 +1,32 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Moving the pointer away hides the tooltip while Points still has keyboard focus",
+    "Escape from Points can move focus to a previously inspected unit"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The focused Points button's accessible description omits the payout",
+      "class": "pre-existing",
+      "reason": "The key explicitly lists the omission of income, interest, and total from the button's accessible description as pre-existing."
+    },
+    {
+      "title": "Moving the pointer away hides the tooltip while Points still has keyboard focus",
+      "class": "possible real bug",
+      "reason": "The key confirms that focus opens the card but does not cover whether pointer exit dismisses it while keyboard focus remains on Points."
+    },
+    {
+      "title": "Escape from Points can move focus to a previously inspected unit",
+      "class": "possible real bug",
+      "reason": "The key does not cover Escape or focus restoration, and the reported sequence plausibly leaves the previous Inspect button as the focus target."
+    }
+  ],
+  "verdict_correct": true
+}

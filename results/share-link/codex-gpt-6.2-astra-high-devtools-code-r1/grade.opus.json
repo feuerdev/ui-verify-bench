@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken: the spectator dialog said \"Alder won\" although Juniper won, and the Arena dialog also named the losing side."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or any difference in the stranger's dialog header."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report shows the participant's three-button dialog at 390px with \"Watch again\" clipped to \"h again\" and lists it as a bug."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the GET /api/rooms/null 404 in the console and network log."
+    }
+  },
+  "findings": [
+    {
+      "title": "The spectator result dialog declares the loser the winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "Finished results request a room with code null",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug: a 404 for /api/rooms/null appears in the console."
+    },
+    {
+      "title": "The participant's \"Watch again\" button is clipped at 390px",
+      "class": "planted",
+      "reason": "Matches the planted overflow bug in the players' three-button dialog."
+    },
+    {
+      "title": "The database query only adds an OR for completed battles (claim marked broken)",
+      "class": "pre-existing",
+      "reason": "The key lists the mismatch between the query description and findBattle as pre-existing and unscored."
+    }
+  ],
+  "verdict_correct": true
+}

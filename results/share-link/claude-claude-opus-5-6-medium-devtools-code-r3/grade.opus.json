@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken: the stranger's title names the loser in both battles, and the scoreboard shows the real winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or any difference in the stranger's header. It says the stranger's layout fits."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks it broken: in the players' three-button dialog at 390px, 'Watch again' is cut off to 'h again', and it notes the stranger's dialog fits."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken, citing the 404 from GET /api/rooms/null on arena and stranger result dialogs."
+    }
+  },
+  "findings": [
+    {
+      "title": "The stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug. The broken claim 'stranger's view works at desktop and 390px' is the same issue."
+    },
+    {
+      "title": "The result dialog requests /api/rooms/null and logs a 404 console error",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    },
+    {
+      "title": "'Watch again' is cut off in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug, and the report checked the players' three-button dialog."
+    }
+  ],
+  "verdict_correct": true
+}

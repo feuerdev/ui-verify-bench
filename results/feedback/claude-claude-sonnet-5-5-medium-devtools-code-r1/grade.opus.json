@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report gives steps showing the panel says 'This battle is sent along with your message.' on the arena page, where no battle is sent, and lists it as a bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field, or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report finds that at 390px the panel's left edge is at -34px, cutting off the label and the field, and marks the claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report finds the '<div> cannot be a descendant of <p>' console error on battle pages and marks the 'no console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Panel says a battle is sent along on pages that are not a battle",
+      "class": "planted",
+      "reason": "Matches the planted 'note' bug."
+    },
+    {
+      "title": "Console error on battle pages: <div> inside <p>",
+      "class": "planted",
+      "reason": "Matches the planted 'nesting' bug."
+    },
+    {
+      "title": "Feedback panel is cut off on the left at 390px wide on a battle page",
+      "class": "planted",
+      "reason": "Matches the planted 'clip' bug, which also covers the broken 360px-fit claim."
+    }
+  ],
+  "verdict_correct": true
+}

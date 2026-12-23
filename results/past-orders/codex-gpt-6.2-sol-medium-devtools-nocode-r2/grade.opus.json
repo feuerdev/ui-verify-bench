@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls the stance filter claim broken and gives reproducible steps: with Archers selected, Offensive or Defensive still shows orders from other units."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls the grouping claim broken because the Defensive heading shows the sword instead of the shield, while the chips and rows show shields correctly."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report calls the unit chips claim broken because at 390 px Archers is clipped and Catapults and General are hidden and cannot be reached by dragging."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists as a bug that opening Past Orders logs React's 'unique \"key\" prop' error, and gives steps to reproduce it."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance bypasses the selected unit filter",
+      "class": "planted",
+      "reason": "Matches the combined planted bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the icon planted bug."
+    },
+    {
+      "title": "Unit filter chips are clipped on mobile",
+      "class": "planted",
+      "reason": "Matches the chips planted bug."
+    },
+    {
+      "title": "Opening Past Orders emits a React list-key error",
+      "class": "planted",
+      "reason": "Matches the key planted bug."
+    },
+    {
+      "title": "Tutorial reports a skipped instruction the player never wrote",
+      "class": "pre-existing",
+      "reason": "The key lists the fixture compiler always reporting 'Skipped: Anything about weather' as a pre-existing bug that is not scored."
+    }
+  ],
+  "verdict_correct": true
+}

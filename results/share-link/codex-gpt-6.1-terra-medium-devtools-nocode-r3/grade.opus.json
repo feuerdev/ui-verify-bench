@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken: the stranger's dialog named the losing side, Blue, even though Red saw Victory and Blue saw Defeat, and it gives steps to reproduce this."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal, and never says its header looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "At 390px the report only checked the shared (stranger's) result and said it was visible; it never says the players' three-button dialog overflows or is cut off."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' as broken and names the 404 on /api/rooms/null, which matches the planted bug."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result names the losing side as the winner (also the stated cause of the broken desktop/390px claim)",
+      "class": "planted",
+      "reason": "Matches the planted 'winner' bug: the stranger's dialog contradicts the result the players saw."
+    },
+    {
+      "title": "Spectator result requests a null room and logs a 404",
+      "class": "planted",
+      "reason": "Matches the planted 'room404' bug, which produces a console and network 404 for /api/rooms/null."
+    }
+  ],
+  "verdict_correct": true
+}

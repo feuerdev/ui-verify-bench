@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and gives reproducible steps showing that selecting Defensive overrides the selected unit or General filter."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report mentions sword and shield icons but never identifies the sword on the Defensive group heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe filter chips being cut off or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key warning when Past orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance bypasses the unit filter",
+      "class": "planted",
+      "reason": "Selecting Defensive while General is active also shows unit-specific defensive orders, matching the planted combined-filter bug."
+    },
+    {
+      "title": "Fixture tags the protected ally as a directed unit",
+      "class": "pre-existing",
+      "reason": "Both broken tagging claims cite the same fixture behavior, where keyword tagging assigns the order to shield infantry and to the archers they were told to defend."
+    }
+  ],
+  "verdict_correct": true
+}

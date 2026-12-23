@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Points button's screen reader description omits all numbers",
+      "class": "pre-existing",
+      "reason": "The key lists as pre-existing and unscored that the accessible description has the heading and interest rule but not the income, interest and total amounts."
+    }
+  ],
+  "verdict_correct": true
+}

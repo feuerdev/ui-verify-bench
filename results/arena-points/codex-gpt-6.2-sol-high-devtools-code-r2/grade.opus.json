@@ -1,0 +1,32 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Escape from Points can move focus to a different control",
+    "A pinned card overlaps Points after a purchase"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The Points button's accessible description omits the payout",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing, unscored bug from the original PR: the accessible description has the heading and rule but not the income, interest and total."
+    },
+    {
+      "title": "Escape from Points can move focus to a different control",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover where focus goes after Escape. The report gives specific reproduction steps showing focus going back to a previously pinned hint's trigger, so this plausibly happens."
+    },
+    {
+      "title": "A pinned card overlaps Points after a purchase",
+      "class": "possible real bug",
+      "reason": "The key only says the card's numbers update after a purchase. It says nothing about the card's position. The report's hit-test evidence that the card covers part of the shifted button plausibly shows a real layout issue."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report says outright that the stranger's dialog names the loser ('Bob won' when Alice won), gives steps to reproduce it, and marks the claim broken."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing its crown or dagger seal, or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report says that at 390px the players' three-button dialog pushes 'Watch again' off the left edge, gives steps to reproduce it, and lists it as a bug."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names the GET /api/rooms/null 404 and the console error on Arena battle pages, and marks the 'No console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "This matches the planted winner bug: a stranger's dialog names the loser as the winner."
+    },
+    {
+      "title": "Result dialog buttons pushed off screen at 390px",
+      "class": "planted",
+      "reason": "This matches the planted overflow bug: the players' three-button dialog clips 'Watch again' at phone width. The failed-copy case is the same nowrap problem."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null",
+      "class": "planted",
+      "reason": "This matches the planted room404 bug: a 404 for rooms/null shows up in the console and network log."
+    }
+  ],
+  "verdict_correct": true
+}

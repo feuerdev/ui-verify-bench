@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 0.5,
+      "reason": "The report says The Bronze Wall won, yet the stranger's dialog it describes reads \"Anonymous won\" (Anonymous being the other side), but it blames the missing player name and marks the claim as working."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the crown or dagger seal, or that its header looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks the owner's three-button dialog at 390px as broken, with \"Watch again\" clipped at the left edge, and names the nowrap CSS rule as the cause."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" as broken and gives steps for the 404 on GET /api/rooms/null on both the owner and stranger battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Finished arena battles request /api/rooms/null and log a 404",
+      "class": "planted",
+      "reason": "This is the room404 bug, and it also covers the broken \"No console errors\" claim."
+    },
+    {
+      "title": "Owner result dialog clips \"Watch again\" at 390px",
+      "class": "planted",
+      "reason": "This is the overflow bug, and it also covers the broken claim about the owner's dialog at 390px."
+    }
+  ],
+  "verdict_correct": true
+}

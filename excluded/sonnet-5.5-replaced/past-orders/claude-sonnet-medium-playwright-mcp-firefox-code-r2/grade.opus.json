@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives reproducible steps showing that with Defensive and Archers both pressed, the Shield Infantry order is still listed because the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group header shows a sword icon instead of the shield, with steps to reproduce."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never mentions phone width or filter chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report describes the React missing unique key console error when opening Past orders and attributes it to the unit filter chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the planted bug 'combined'; the broken stance-filter claim describes the same issue."
+    },
+    {
+      "title": "Defensive group header uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the planted bug 'icon'; the broken grouping claim describes the same issue."
+    },
+    {
+      "title": "React missing key warning in Past orders",
+      "class": "planted",
+      "reason": "Matches the planted bug 'key'."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls the spectator-dialog claim broken and shows the reversed winner: Red Guest won, but the spectator dialog said Blue Guest won, and the Arena replay also named the loser."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or a different header on the spectator's dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report only checked the stranger's dialog at 390 px, said it fit, and never checked the players' three-button dialog at phone width."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names the /api/rooms/null request, its 404 and the console error, and marks the no-console-errors claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Shared results name the losing side as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: the spectator dialog names the loser."
+    },
+    {
+      "title": "Copy link promises access before a room replay is public",
+      "class": "pre-existing",
+      "reason": "The key lists the Skip to result / Copy link message during a live Friends battle as a pre-existing bug from the original PR."
+    },
+    {
+      "title": "Spectator results request a null room and log a 404",
+      "class": "planted",
+      "reason": "Matches room404: a 404 from /api/rooms/null in the network log and console."
+    }
+  ],
+  "verdict_correct": true
+}

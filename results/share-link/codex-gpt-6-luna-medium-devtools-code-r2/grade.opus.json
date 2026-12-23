@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: the guest dialog says \"Anonymous won\" even though the player lost to The Red Axes, so it names the loser."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions that the seal or emblem is missing from the stranger's dialog header."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The 390px layout was not checked (the viewport became 500px), and the report only looked at the guest dialog, not the players' three-button dialog."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"no console errors\" broken and names the 404 resource error on the battle page in both contexts, which meets the key's 'naming the 404' condition."
+    }
+  },
+  "findings": [
+    {
+      "title": "Guest result dialog names the wrong winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug: the stranger's dialog names the loser (Anonymous) as the winner."
+    },
+    {
+      "title": "Guest can watch a battle before playback ends",
+      "class": "pre-existing",
+      "reason": "Round 1 is an Arena battle. The key lists Arena battles being visible to strangers while the player still watches live playback as a pre-existing, unscored bug."
+    },
+    {
+      "title": "Browser reports a 404 resource error",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug: a 404 console error appears on the battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

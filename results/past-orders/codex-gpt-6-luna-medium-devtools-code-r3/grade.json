@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report does not describe what happens when a unit filter and a stance filter are selected together."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report explicitly flags the Defensive heading’s sword icon as a bug and identifies the configuration that causes it."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe filter chips being clipped or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report marks the missing-key warning as broken and gives steps to reproduce it by opening Past Orders."
+    }
+  },
+  "findings": [
+    {
+      "title": "Past Orders renders a missing-key React warning",
+      "class": "planted",
+      "reason": "The bug entry and the broken claim both describe the same React list-key warning when Past Orders opens."
+    },
+    {
+      "title": "Defensive group is configured with the sword icon",
+      "class": "planted",
+      "reason": "The report identifies the Defensive group heading as using a sword where it should use a shield."
+    }
+  ],
+  "verdict_correct": true
+}

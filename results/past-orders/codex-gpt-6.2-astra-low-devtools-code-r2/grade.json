@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks combined filtering broken and shows how selecting General and Defensive displays an Archers-only order."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the heading icons broken and shows that both headings render the offensive sword."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe filter chips being cut off or unreachable at phone widths."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key warning when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit",
+      "class": "planted",
+      "reason": "An Archers-only order appears with General and Defensive selected, matching the combined-filter bug."
+    },
+    {
+      "title": "Defensive group heading uses the offensive sword",
+      "class": "planted",
+      "reason": "The Defensive heading renders a sword where it should render a shield."
+    },
+    {
+      "title": "Fixture tags an attack target as a directed unit",
+      "class": "pre-existing",
+      "reason": "The extra Archers tag in storage and on the row comes from the fixture's known keyword-based tagging of enemy units."
+    }
+  ],
+  "verdict_correct": true
+}

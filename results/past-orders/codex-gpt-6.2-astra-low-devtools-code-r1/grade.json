@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks filtering broken and gives steps showing that selecting Offensive while General is active returns a cavalry order."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the heading icons broken and confirms that both the Offensive and Defensive headings display swords."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report gives reproducible steps at a 500 CSS-pixel viewport and identifies four chips clipped by the filter row."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report gives steps for opening populated Past Orders and quotes the React warning about the missing unique key prop."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance discards the active unit filter",
+      "class": "planted",
+      "reason": "Selecting Offensive while General is active shows a cavalry order that fails the unit filter."
+    },
+    {
+      "title": "Later unit chips are clipped on narrow screens",
+      "class": "planted",
+      "reason": "At 500 CSS pixels, the filter row hides overflow and clips Cavalry, Archers, Catapults, and General."
+    },
+    {
+      "title": "The Defensive group heading uses the offensive sword",
+      "class": "planted",
+      "reason": "The Defensive heading uses a sword where it should use a shield."
+    },
+    {
+      "title": "Fixture tags the protected squad as a recipient of the order",
+      "class": "pre-existing",
+      "reason": "The fixture's keyword tagging can include units mentioned in an order even when the order is directed at another unit."
+    },
+    {
+      "title": "Opening populated Past Orders emits a React key warning",
+      "class": "planted",
+      "reason": "Opening Past Orders with unit chips triggers React's missing unique key warning."
+    }
+  ],
+  "verdict_correct": true
+}

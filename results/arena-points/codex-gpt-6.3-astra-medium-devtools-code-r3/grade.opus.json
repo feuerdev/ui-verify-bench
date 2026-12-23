@@ -1,0 +1,26 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Escape on the Points tooltip can move keyboard focus to a previously pinned unit"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Escape on the Points tooltip can move keyboard focus to a previously pinned unit",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover focus restoration on Escape. The report gives specific repro steps in both directions, so this plausibly happens and isn't contradicted by any working claim."
+    },
+    {
+      "title": "The Points button's accessible description omits the payout amounts",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing, unscored bug: the description has the heading and interest rule but not the income, interest and total amounts."
+    }
+  ],
+  "verdict_correct": true
+}

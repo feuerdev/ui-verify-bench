@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 0,
+      "reason": "The report never combines a unit filter with a stance filter. It says no unit chips appeared, so it could not have tested the combination."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report mentions only an Offensive heading and says it never saw a Defensive group, so it does not catch the sword icon on the Defensive heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests a phone-width viewport and never mentions chips being cut off."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report never mentions a console error or a missing key prop."
+    }
+  },
+  "findings": [
+    {
+      "title": "Compiled order loses its directed unit (no unit tags, shown as 'All units', army-wide order merged into same row)",
+      "class": "pre-existing",
+      "reason": "This comes from the fixture's keyword-only tagging. The key lists this as not scored: two orders on one line share one tag set, and the fixture tags only by keyword. It does not show the real compiler's behaviour."
+    },
+    {
+      "title": "Defensive stance classified as offensive when the same instructions include an attack",
+      "class": "pre-existing",
+      "reason": "Both sentences were tagged as one order with one shared tag set. The key lists this as a pre-existing fixture tagging limitation."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 4,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Legacy-only history omits the All and General chips"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the stance filter claim broken and gives steps: with Archers and Offensive both selected, offensive orders from Cavalry still show up, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the grouping claim broken and says the Defensive heading uses the same sword icon as Offensive, while the chip and rows correctly show the shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never says any chips are cut off or can't be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists a bug saying React logs a missing unique key warning for the unit-chip list when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance bypasses the selected unit filter",
+      "class": "planted",
+      "reason": "This matches the combined bug: with Archers plus Offensive selected, other units' offensive orders appear."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "This matches the icon bug: the Defensive heading uses the sword instead of the shield."
+    },
+    {
+      "title": "The fixture tags an enemy target as an allied unit",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging, which also tags enemy units, as a pre-existing bug that isn't scored."
+    },
+    {
+      "title": "Legacy-only history omits the All and General chips",
+      "class": "possible real bug",
+      "reason": "The key's working claims only test mixed history. When history holds only text-only legacy entries, the chip row may well not render, and no planted bug explains that, since the narrow-width clipping would still leave All visible."
+    },
+    {
+      "title": "Unit chips trigger a React missing-key warning",
+      "class": "planted",
+      "reason": "This matches the key bug: the console shows the missing unique key error when Past Orders opens."
+    }
+  ],
+  "verdict_correct": true
+}

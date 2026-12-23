@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls the combined filters broken, with reproducible steps showing that General plus Offensive still lists an order tagged Shield and Archers."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls the Defensive group heading broken because it shows the same sword icon as the Offensive heading instead of the shield."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The narrow layout was marked not checked because the window would not resize, and no cut-off or unreachable chips were described."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report never mentions a console error or a missing React key."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance filter is selected",
+      "class": "planted",
+      "reason": "Matches the planted bug 'combined'; the broken claim that unit and stance filters combine is the same issue."
+    },
+    {
+      "title": "Defensive group heading shows the sword icon instead of the shield",
+      "class": "planted",
+      "reason": "Matches the planted bug 'icon'; the broken claim about the Defensive group icon is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

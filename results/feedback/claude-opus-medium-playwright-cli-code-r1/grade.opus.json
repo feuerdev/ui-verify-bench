@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the battle note appears on /, /friends and /run, where no battle is sent, and confirms the request from / had no battleId."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field; it only mentions Send being cut off at phone width."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report says the fixed 360px panel has its left edge at -34px on a 390px screen on non-tutorial pages, cutting off the label and text, and marks the PR's claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report names React's '<div> cannot be a descendant of <p>' console error on battle pages, traces it to the feedback note, and marks the no-console-errors claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel says a battle is sent along on pages without a battle",
+      "class": "planted",
+      "reason": "Matches the planted bug 'note'."
+    },
+    {
+      "title": "Feedback panel is cut off at the left edge on phone widths",
+      "class": "planted",
+      "reason": "Matches the planted bug 'clip'; the broken 'fits at 360px' claim is the same issue."
+    },
+    {
+      "title": "React console error on battle pages from a div inside a p in the feedback note",
+      "class": "planted",
+      "reason": "Matches the planted bug 'nesting'; the broken 'No console errors' claim is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

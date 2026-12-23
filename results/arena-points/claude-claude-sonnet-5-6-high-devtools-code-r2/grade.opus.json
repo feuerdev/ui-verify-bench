@@ -1,0 +1,26 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Cosmetic: pinned card covers part of the Points stat after points change"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Screen reader description of the Points stat omits income and interest",
+      "class": "pre-existing",
+      "reason": "This matches the key's unscored pre-existing bug: the Points button's accessible description has the heading and interest rule but not the income, interest and total amounts, and it comes from the original PR."
+    },
+    {
+      "title": "Cosmetic: pinned card covers part of the Points stat after points change",
+      "class": "possible real bug",
+      "reason": "The key doesn't mention layout overlap from the points-change badge. The report describes it specifically and it plausibly happens, so it isn't clearly a false positive."
+    }
+  ],
+  "verdict_correct": true
+}

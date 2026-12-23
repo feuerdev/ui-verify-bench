@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only checked the note on a battle page, where it is correct, and never says the note shows up on non-battle pages such as the Arena landing page or the run screens."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 'fits at 360px' claim broken and says the panel's left edge is off-screen and clipped on a battle page at phone width, which is reproducible."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'no console errors' broken and quotes the React error that a div cannot be a descendant of a p on the battle page."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped at 360px",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is a fixed 360 px wide, so its left edge goes off-screen at phone widths on non-tutorial pages."
+    },
+    {
+      "title": "Battle feedback markup causes a React hydration error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: a div inside a p logs a console error on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

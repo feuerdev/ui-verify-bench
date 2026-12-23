@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Stale 'Thanks' confirmation persists across navigation"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives steps: on /, /run and /run?step=tactics the panel says 'This battle is sent along with your message.' even though no battle is attached."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 0,
+      "reason": "The report only checked a window about 500px wide, called the narrow-screen claim working and never saw the panel cut off at the left edge at 390px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and quotes the '<div> cannot be a descendant of <p>' error on /battles/<id>, tracing it to the feedback-note paragraph."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel claims a battle is attached on non-battle pages",
+      "class": "planted",
+      "reason": "Matches the planted 'note' bug."
+    },
+    {
+      "title": "React console error from <div> inside <p> on battle pages",
+      "class": "planted",
+      "reason": "Matches the planted 'nesting' bug."
+    },
+    {
+      "title": "Stale 'Thanks' confirmation persists across navigation",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. A confirmation that only resets when the panel is toggled or the text changes could plausibly stay visible after navigating, and that doesn't contradict the key's claim that sending shows the confirmation."
+    }
+  ],
+  "verdict_correct": true
+}

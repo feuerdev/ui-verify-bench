@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator result as broken and shows the dialog naming the losing side in both Arena and room battles."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report does not mention the missing spectator seal or any difference in the dialog headers."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The 390 px check covered only the spectator dialog, whose two buttons fit."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the console claim as broken and identifies the 404 from /api/rooms/null when opening the result."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the losing side as winner",
+      "class": "planted",
+      "reason": "The spectator dialog names the loser as the winner, contradicting the result shown to the player."
+    },
+    {
+      "title": "Opening a result requests a nonexistent room",
+      "class": "planted",
+      "reason": "Opening the result triggers a request to /api/rooms/null that returns 404 and logs a console error."
+    }
+  ],
+  "verdict_correct": true
+}

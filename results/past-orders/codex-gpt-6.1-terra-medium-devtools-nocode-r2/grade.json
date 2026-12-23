@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combined filters broken and gives two reproducible examples where selecting a stance admits orders outside the selected unit filter."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report leaves icon appearance unchecked and does not identify the sword on the Defensive heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not describe any filter chips being cut off or unreachable at phone width."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention React's missing-key warning when Past Orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit and stance filters do not combine",
+      "class": "planted",
+      "reason": "With General and Offensive selected, cavalry orders appear, showing that the stance selection overrides the unit filter."
+    },
+    {
+      "title": "Fixture tags referenced allies as directed units",
+      "class": "pre-existing",
+      "reason": "The key identifies keyword-based tagging of referenced units as an existing fixture limitation."
+    },
+    {
+      "title": "Fixture combines separate sentences into one misleading order",
+      "class": "pre-existing",
+      "reason": "The key identifies a shared tag set for multiple orders written on one line as an existing fixture limitation."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken: on /rooms, which has no battle, the panel says 'This battle is sent along with your message.' It gives steps to reproduce and names the condition in the code that causes it."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 0,
+      "reason": "The report says it did not test at 360 or 390 px, and it never mentions the panel overflowing or being cut off."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' as broken because of React's '<div> cannot be a descendant of <p>' error on /battles/<id>."
+    }
+  },
+  "findings": [
+    {
+      "title": "Note says 'This battle is sent along' on pages with no battle",
+      "class": "planted",
+      "reason": "Matches the planted 'note' bug."
+    },
+    {
+      "title": "Invalid <div> inside <p> in the feedback note causes a React console error",
+      "class": "planted",
+      "reason": "Matches the planted 'nesting' bug. The report's broken verdict on 'No console errors' is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

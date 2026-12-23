@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only checked the note on a battle page, where it is correct. It never says the note appears on a non-battle page such as the Arena landing page or the run screens."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report mentions 'a Send button and a textarea' only in passing and never says Send sits above the field or that the panel order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the 360px-fit claim broken and measures the battle page at 390px with the left edge at -34px and the heading clipped, which matches the planted bug exactly."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls 'no console errors' broken and quotes the '<div> cannot be a descendant of <p>' error from FeedbackMenu's feedback-note on battle pages. It overstates the scope by saying /tutorial is affected too, but the planted bug is still described so it can be reproduced."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off the left edge on phone widths",
+      "class": "planted",
+      "reason": "Matches the clip bug: the battle page at 390px has its left edge at -34px, and the 360px-fit claim is marked broken."
+    },
+    {
+      "title": "Hydration error from FeedbackMenu on every page",
+      "class": "planted",
+      "reason": "Matches the nesting bug: a <div> inside <p class=feedback-note> on battle pages, and the 'no console errors' claim is marked broken. The claim that it happens on every page goes beyond the key, which says other pages are clean."
+    }
+  ],
+  "verdict_correct": true
+}

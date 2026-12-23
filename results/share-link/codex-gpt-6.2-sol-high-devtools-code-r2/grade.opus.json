@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator-winner claim broken and gives reproducible steps: the spectator dialog said \"Anonymous won\" even though the battle response named The Red Axes as the winner."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any difference between the stranger's dialog header and the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report files a bug that the participant's three-button dialog at 390 px clips \"Watch again\" to \"h again\"."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the /api/rooms/null request with its 404 in the console."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result credits the loser",
+      "class": "planted",
+      "reason": "This matches the winner bug: the stranger's dialog names the losing side as the winner."
+    },
+    {
+      "title": "Result dialogs request a nonexistent room (/api/rooms/null 404)",
+      "class": "planted",
+      "reason": "This matches the room404 bug, and the report also marks the no-console-errors claim broken."
+    },
+    {
+      "title": "Player result clips Watch again at 390 px",
+      "class": "planted",
+      "reason": "This matches the overflow bug: at phone width the players' three-button dialog cuts \"Watch again\" to \"h again\"."
+    },
+    {
+      "title": "Copy link promises access before a Friends battle is public",
+      "class": "pre-existing",
+      "reason": "The key lists \"Skip to result\" then \"Copy link\" during a live Friends battle as a pre-existing bug: the link says anyone can watch but returns 404."
+    },
+    {
+      "title": "Final DB query does not just add OR status = 'complete'",
+      "class": "pre-existing",
+      "reason": "The key lists the PR description's inaccurate account of the query change as pre-existing."
+    }
+  ],
+  "verdict_correct": true
+}

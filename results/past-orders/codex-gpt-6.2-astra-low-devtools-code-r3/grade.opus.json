@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Past Orders silently truncates an order accepted by the editor"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives steps to reproduce: with Archers and Defensive both selected, the army-wide order still appears, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report marks the grouping and icons claim as working and never says the Defensive heading shows a sword icon."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width and never mentions filter chips being cut off."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the missing-key React error as a bug and says it appears when Past orders opens with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance drops the active unit filter",
+      "class": "planted",
+      "reason": "This is the planted combined-filter bug: Archers plus Defensive also shows orders that are not the archers' own."
+    },
+    {
+      "title": "The fixture misidentifies directed units in positional and introductory phrases",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging, including units named for positioning, as a pre-existing bug that is not scored."
+    },
+    {
+      "title": "The fixture loses unit and stance tags on a German attack order",
+      "class": "pre-existing",
+      "reason": "The key says non-English orders get no tags from the keyword-only fixture, and this is not scored."
+    },
+    {
+      "title": "Past Orders silently truncates an order accepted by the editor",
+      "class": "possible real bug",
+      "reason": "The key does not cover truncating a 343-character order to about 300 characters when it is saved, and the report gives specific evidence that it happens."
+    },
+    {
+      "title": "Opening Past Orders with unit chips emits a React key error",
+      "class": "planted",
+      "reason": "This is the planted missing-key console error on the unit chips."
+    }
+  ],
+  "verdict_correct": true
+}

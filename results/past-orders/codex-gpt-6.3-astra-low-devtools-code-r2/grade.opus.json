@@ -1,0 +1,48 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Past orders silently truncate valid orders at 300 characters"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combined filter claim broken and gives reproducible steps: with Cavalry plus Defensive or Offensive selected, orders from other units appear."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report says the sword and shield icons work and never mentions the Defensive group heading showing a sword."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not mention chips being cut off or unreachable at phone width."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention a console error about a missing React key prop."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the active unit filter",
+      "class": "planted",
+      "reason": "This matches the combined bug: with a stance chosen, the unit filter is ignored."
+    },
+    {
+      "title": "Past orders silently truncate valid orders at 300 characters",
+      "class": "possible real bug",
+      "reason": "The key does not cover truncation at 300 characters. The report gives concrete evidence that the editor accepts 400 characters while saved orders are cut to 300, although the cause may be fixture-specific."
+    },
+    {
+      "title": "Fixture tags allies mentioned only for positioning",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging of units named for positioning as a pre-existing, unscored issue."
+    }
+  ],
+  "verdict_correct": true
+}

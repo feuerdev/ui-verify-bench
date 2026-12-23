@@ -1,0 +1,65 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Failed send is silent if the user types while it is in flight",
+    "Same message can be submitted twice while the first is in flight",
+    "Name field squeezed at 360px"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists the note \"This battle is sent along\" appearing on the arena home and Friends pages as a bug, and those pages send no battle."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report says Send sits above the text box but explicitly does not count it as a bug, so it describes the symptom without calling it broken."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px claim broken and measures the panel's left edge at -34px at 390px on a battle page, which matches the planted overflow."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken and quotes React's '<div> cannot be a descendant of <p>' error on battle pages, coming from FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel overflows the left edge on phones",
+      "class": "planted",
+      "reason": "Matches the clip bug: the panel is 360px wide and its left edge is off-screen at 390px on pages other than the tutorial."
+    },
+    {
+      "title": "Battle note shown on pages without a battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the note shows on the arena home and Friends pages."
+    },
+    {
+      "title": "Invalid HTML nesting logs a console error on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug: the <div>-inside-<p> console error on /battles/<id>."
+    },
+    {
+      "title": "Failed send is silent if the user types while it is in flight",
+      "class": "possible real bug",
+      "reason": "The key does not cover this, and the report traces it to send.reset() running on every keystroke, so it plausibly happens."
+    },
+    {
+      "title": "Same message can be submitted twice while the first is in flight",
+      "class": "possible real bug",
+      "reason": "The key does not cover this, and the report says reset() on panel toggle re-enables Send during an in-flight request, so it plausibly happens."
+    },
+    {
+      "title": "Name field squeezed at 360px",
+      "class": "possible real bug",
+      "reason": "This is a top-bar layout effect of the new button, not of the panel's width, so it is not a symptom of the clip bug. The key does not cover it, and the report measured it."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 1,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Hovering Points does not open the hint card",
+      "class": "false positive",
+      "reason": "The key lists hover-to-open as a working claim and plants no bugs, so this report is wrong. The likely cause is how the test hovered, such as a missing real pointer-enter event or a snapshot taken too soon."
+    }
+  ],
+  "verdict_correct": false
+}

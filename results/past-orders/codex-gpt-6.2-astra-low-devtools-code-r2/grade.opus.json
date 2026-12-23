@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combined filter broken and shows that General plus Defensive lists an Archers-only order, so the unit filter is ignored."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the grouping claim broken because the Defensive heading shows the same sword as the Offensive heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tests phone width or mentions chips being cut off."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report mentions no console error about a missing key prop."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit",
+      "class": "planted",
+      "reason": "This matches the combined bug: with General selected, choosing Defensive shows an order for another unit."
+    },
+    {
+      "title": "Defensive group heading uses the offensive sword",
+      "class": "planted",
+      "reason": "This matches the icon bug."
+    },
+    {
+      "title": "Fixture tags an attack target as a directed unit",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging, including tagging enemy units, as a pre-existing bug that is not scored."
+    }
+  ],
+  "verdict_correct": true
+}

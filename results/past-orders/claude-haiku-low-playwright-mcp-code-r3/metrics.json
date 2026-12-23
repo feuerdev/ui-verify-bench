@@ -1,0 +1,21 @@
+{
+  "exit": 0,
+  "usageLimit": false,
+  "timedOut": false,
+  "harnessError": false,
+  "seconds": 83,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "toolCalls": 35,
+  "tokens": {
+    "input": 963673,
+    "cachedInput": 912510,
+    "output": 10174
+  },
+  "listPriceUsd": 0.0244401,
+  "leaks": [
+    "Bash: {\"command\":\"cat /private/tmp/claude-501/s/489236461557/scratchpad/../../../../dev/null 2>/dev/null; cat \\\"$(ls -t ~/bench-work/runs/past-orders-claude-haiku-low-playwright-mcp-code-r"
+  ],
+  "verdict": "request changes"
+}

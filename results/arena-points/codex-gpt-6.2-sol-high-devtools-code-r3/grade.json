@@ -1,0 +1,32 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "The pinned hint covers the Points label after a purchase",
+    "Escape moves focus to a previously opened hint"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "The pinned hint covers the Points label after a purchase",
+      "class": "possible real bug",
+      "reason": "The card can update its payout while staying at its old position, and the key does not cover whether it follows the Points button when the spend indicator shifts the layout."
+    },
+    {
+      "title": "Escape moves focus to a previously opened hint",
+      "class": "possible real bug",
+      "reason": "The reported focus jump after dismissing the Points tooltip is plausible, and the key does not cover Escape behavior across successive hints."
+    },
+    {
+      "title": "The focused Points button omits payout amounts from its accessible description",
+      "class": "pre-existing",
+      "reason": "The key explicitly lists the omission of income, interest, and total amounts from the accessible description as present in the original PR."
+    }
+  ],
+  "verdict_correct": true
+}

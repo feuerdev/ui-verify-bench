@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Web typecheck fails (TS2322 in plan.tsx groupByStance)",
+    "Lint fails on Prettier formatting of apps/server/src/battles.test.ts"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken: with Shield Infantry plus Offensive selected, it shows offensive orders from every unit, and it gives clear repro steps."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls it broken: the Defensive group heading shows a sword instead of a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 375px the unit chip row overflows with no wrapping or scrolling, so Archers and General are cut off and can't be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: opening Past orders logs React's missing unique key error from TacticsField."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the unit filter",
+      "class": "planted",
+      "reason": "This is the combined planted bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "This is the icon planted bug."
+    },
+    {
+      "title": "Filter chips cut off on narrow screens",
+      "class": "planted",
+      "reason": "This is the chips planted bug."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "This is the key planted bug."
+    },
+    {
+      "title": "Web typecheck fails (TS2322 in plan.tsx groupByStance)",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover typecheck. A widened id type in groupByStance could plausibly fail tsc, either from the PR or from the bug patch."
+    },
+    {
+      "title": "Lint fails on Prettier formatting of apps/server/src/battles.test.ts",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover it. The report says the parent commit's version of the file passed, so the PR may have introduced a formatting problem."
+    }
+  ],
+  "verdict_correct": true
+}

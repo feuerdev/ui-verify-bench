@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken: the stranger's dialog said \"Anonymous won\" when the Bronze Wall won and the player saw \"Defeat\". It gives steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or that its header differs from the players' dialog."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "At 390px the report only checked the stranger's two-button dialog (\"both buttons were visible\"). It never saw the players' three buttons overflow."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks it broken: GET /api/rooms/null returned 404 in the console when the result dialog opened, for both owner and stranger."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the planted 'winner' bug."
+    },
+    {
+      "title": "Failed request to /api/rooms/null when the result dialog opens",
+      "class": "planted",
+      "reason": "Matches the planted 'room404' bug."
+    },
+    {
+      "title": "Arena battle viewable by strangers while the player's playback is still running",
+      "class": "pre-existing",
+      "reason": "The key lists this as a pre-existing bug: Arena battles have no start time, so strangers can watch them during live playback."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Settings covers part of the feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the Arena landing page and the /run shop both say \"This battle is sent along with your message.\" although no battle ID is sent, and lists it as a bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px claim broken and measures the battle page panel 34px off-screen at 390px, which matches the planted overflow."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken, citing React's div-inside-p error from FeedbackMenu on battle replays."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel clips off the left edge on mobile",
+      "class": "planted",
+      "reason": "Matches the clip bug: the battle page panel is 34px off-screen at 390px."
+    },
+    {
+      "title": "Battle pages log an invalid HTML nesting error",
+      "class": "planted",
+      "reason": "Matches the nesting bug: React's div-inside-p console error on battle pages."
+    },
+    {
+      "title": "Arena feedback falsely says a battle is attached",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note shows on non-battle pages where no battle is sent."
+    },
+    {
+      "title": "Settings covers part of the feedback form",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover Settings overlapping the open feedback panel on desktop, and it plausibly happens."
+    }
+  ],
+  "verdict_correct": true
+}

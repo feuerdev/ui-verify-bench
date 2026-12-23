@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the stranger-dialog claim broken and gives reproducible cases: 'Bob won' when Alice won, and 'Anonymous won' when The Red Axes won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions that the stranger's dialog is missing the seal, or that its header looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report lists a bug: on the participant's dialog at 390px, 'Watch again' is cut off at the left edge, with x coordinates and repro steps."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names the GET /api/rooms/null 404 console error on result dialogs and marks the 'No console errors' claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug. The broken claim about the stranger dialog's winner is the same issue."
+    },
+    {
+      "title": "'Watch again' clipped off screen at 390px on participant result dialog",
+      "class": "planted",
+      "reason": "Matches the planted overflow bug: the players' three-button dialog is cut off at phone width."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug. The broken 'No console errors' claim is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

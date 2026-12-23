@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says that pressing Cavalry and then Defensive lists other units' defensive orders, so the unit filter is ignored once a stance is chosen, and it marks this broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword while the rows under it show shields, and it marks this broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 375px General is hidden and Archers is cut off, with no wrap or scroll, and gives steps to reproduce."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report quotes React's missing \"key\" error that appears when past orders open with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter discards the selected unit filter",
+      "class": "planted",
+      "reason": "This matches the combined bug."
+    },
+    {
+      "title": "Unit filter chips clipped and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "This matches the chips bug."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "This matches the icon bug."
+    },
+    {
+      "title": "React missing key error in TacticsField",
+      "class": "planted",
+      "reason": "This matches the key bug."
+    }
+  ],
+  "verdict_correct": true
+}

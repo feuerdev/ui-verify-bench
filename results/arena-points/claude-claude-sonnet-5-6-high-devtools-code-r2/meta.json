@@ -1,0 +1,18 @@
+{
+  "scenario": "arena-points",
+  "harness": "claude",
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "browser": "devtools",
+  "code": true,
+  "rep": 2,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.355 (Claude Code)",
+  "browserTool": "chrome-devtools-mcp@1.14.0",
+  "commit": "8bc36ab1db715048b8f4089addd8e66f261c77a5",
+  "bugs": false,
+  "agentDir": "~/bench-work/runs/arena-points-claude-claude-sonnet-5-6-high-devtools-code-r2/agent",
+  "codeDir": "~/bench-work/runs/arena-points-claude-claude-sonnet-5-6-high-devtools-code-r2/code",
+  "started": "2026-12-22T12:05:10.617Z"
+}

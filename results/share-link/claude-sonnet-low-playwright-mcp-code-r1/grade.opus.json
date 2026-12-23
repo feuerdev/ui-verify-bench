@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 0,
+      "reason": "The report saw 'Anonymous won' and 'Alva won' in strangers' dialogs and called that claim working, without noticing the winner was wrong."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or that its header differs from the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls the players' three-button dialog broken at 390px and 320px, with 'Watch again' cut off at the left edge, and blames the nowrap rule."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls 'No console errors' broken because of a 404 for /api/rooms/null, and gives steps to reproduce it in Arena and stranger dialogs."
+    }
+  },
+  "findings": [
+    {
+      "title": "'Watch again' clipped off-screen in the result dialog on phones",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the players' three-button dialog does not wrap below 600px, so 'Watch again' is cut off."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null (404, console error)",
+      "class": "planted",
+      "reason": "Matches the room404 bug, which contradicts the PR's claim of no console errors."
+    }
+  ],
+  "verdict_correct": true
+}

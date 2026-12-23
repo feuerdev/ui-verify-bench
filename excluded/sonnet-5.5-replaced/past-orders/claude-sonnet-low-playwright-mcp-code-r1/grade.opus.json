@@ -1,0 +1,36 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 2.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the combined filter claim broken and gives reproducible steps: with General selected, clicking Defensive still lists the catapult order because the unit filter is dropped."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions a wrong icon on the Defensive group heading and says the groups and icons work."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not mention phone width or any chips being cut off or unreachable."
+    },
+    "key": {
+      "credit": 0.5,
+      "reason": "The report describes React's missing unique key error from TacticsField when the menu opens, but only as a minor console note: it says it found one real bug, omits this from the bugs list and marks no related claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter ignored when a stance filter is selected",
+      "class": "planted",
+      "reason": "It matches the planted 'combined' bug; the bugs entry and the broken claim 'Unit and stance filters combine' describe the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

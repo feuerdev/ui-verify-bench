@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report only checked the battle note on battle pages, where it is correct, and never noticed it showing on the Arena landing page or the run screens."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never mentions that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls the panel clipped at phone widths, measuring a -34px left edge on the battle page at 390px, and marks the fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the no-console-errors claim broken and names the div-inside-paragraph nesting error from the feedback note on battle pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped at mobile widths",
+      "class": "planted",
+      "reason": "This matches the clip bug: a fixed 360px panel overflows the left edge at 390px on the battle page, and also at 360px in the tutorial."
+    },
+    {
+      "title": "Battle feedback note triggers a console error",
+      "class": "planted",
+      "reason": "This matches the nesting bug: a div inside a p in the battle note logs a console error on battle pages."
+    },
+    {
+      "title": "Battle results interrupt an in-progress feedback draft",
+      "class": "pre-existing",
+      "reason": "The key lists this as pre-existing: the result dialog takes focus over the draft, and Escape brings the draft back."
+    }
+  ],
+  "verdict_correct": true
+}

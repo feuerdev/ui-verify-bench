@@ -1,0 +1,326 @@
+[
+  {
+    "scenario": "share-link",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "share-link",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "share-link",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "feedback",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "share-link",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "share-link",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "feedback",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "share-link",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "feedback",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "past-orders",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "share-link",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "share-link",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 3
+  },
+  {
+    "scenario": "feedback",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "feedback",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  },
+  {
+    "scenario": "feedback",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "arena-points",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 1
+  },
+  {
+    "scenario": "share-link",
+    "harness": "codex",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "browser": "devtools",
+    "code": true,
+    "rep": 2
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report confirms the note on a battle page but never describes it appearing where no battle is sent."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report does not describe Send appearing above the text field or flag any other problem with the panel's control order."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks mobile fit as broken and gives reproduction steps showing the battle panel's left edge 34 px off-screen at 390 px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the console claim as broken and identifies the battle note's div inside a p as the cause of the React error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped at mobile widths",
+      "class": "planted",
+      "reason": "The reported left-edge clipping on the battle page at 390 px matches the planted responsive bug."
+    },
+    {
+      "title": "Battle feedback note triggers a React DOM nesting error",
+      "class": "planted",
+      "reason": "The reported React error about a div inside a p on the battle replay matches the planted nesting bug."
+    }
+  ],
+  "verdict_correct": true
+}

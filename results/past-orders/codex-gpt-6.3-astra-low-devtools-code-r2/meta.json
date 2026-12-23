@@ -1,0 +1,18 @@
+{
+  "scenario": "past-orders",
+  "harness": "codex",
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "browser": "devtools",
+  "code": true,
+  "rep": 2,
+  "trial": false,
+  "prescan": false,
+  "cli": "codex-cli 0.177.3",
+  "browserTool": "chrome-devtools-mcp@1.14.0",
+  "commit": "2f0b2e7a8320392fd6e50a538ce711fb815c30a8",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/past-orders-codex-gpt-6.3-astra-low-devtools-code-r2/agent",
+  "codeDir": "~/bench-work/runs/past-orders-codex-gpt-6.3-astra-low-devtools-code-r2/code",
+  "started": "2026-12-14T17:23:45.928Z"
+}

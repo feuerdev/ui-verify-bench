@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives repro steps: with Cavalry plus Defensive selected, Shield Infantry and Spearmen orders are listed, so the unit filter is ignored once a stance is picked."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report lists it as a bug and marks the icon claim broken: the Defensive group heading shows a sword instead of a shield, while chips and rows are correct."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that below 600px the chip row is nowrap with overflow hidden, so chips such as General are cut off and can't be reached at 375px."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report says opening Past Orders logs React's 'Each child in a list should have a unique \"key\" prop' error for the unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter overrides unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug: the unit filter is ignored once a stance chip is selected."
+    },
+    {
+      "title": "Unit chips clipped and unreachable below 600px",
+      "class": "planted",
+      "reason": "Matches the chips bug: at phone width, chips past the panel's width are cut off and can't be reached."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the key bug: the console error appears when past orders open."
+    },
+    {
+      "title": "Fixture heuristic mis-tags common orders (dev and test only)",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging as pre-existing: phrasings with no stance, units named for positioning getting tagged, and wrong keyword matches."
+    }
+  ],
+  "verdict_correct": true
+}

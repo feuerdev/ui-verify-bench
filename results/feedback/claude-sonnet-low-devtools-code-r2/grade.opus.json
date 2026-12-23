@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Typing during a send re-enables Send and allows a second post"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists the 'This battle is sent along' note appearing on / and /run, where no battle exists, as a bug."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report noticed that Send sits above the text box but explicitly did not count it as a bug, so it gets half credit for describing the symptom."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report shows the panel's left edge at -34px at 390px wide on a battle page, with text clipped, and marks the 360px-fit claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report gives the React '<div> cannot be a descendant of <p>' error on battle pages and marks the no-console-errors claim broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel runs off the left edge on phone widths",
+      "class": "planted",
+      "reason": "This matches the clip bug: the panel is 360px wide, so its left edge is -34px at a 390px viewport on non-tutorial pages."
+    },
+    {
+      "title": "'This battle is sent along' shown where there is no battle",
+      "class": "planted",
+      "reason": "This matches the note bug: the note appears on non-battle pages."
+    },
+    {
+      "title": "Invalid HTML console error on battle pages",
+      "class": "planted",
+      "reason": "This matches the nesting bug: the battle note puts a <div> inside a <p>."
+    },
+    {
+      "title": "Typing during a send re-enables Send and allows a second post",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. It is plausible because onChange calls send.reset(), and the working claim only covers the state after a send succeeds."
+    }
+  ],
+  "verdict_correct": true
+}

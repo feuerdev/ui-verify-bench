@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks it broken and gives repro steps: the stranger's dialog read \"Anonymous won\" when The Siege Guild won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions the missing seal or any difference between the stranger's header and the players' header."
+    },
+    "overflow": {
+      "credit": 0,
+      "reason": "The report checked only the stranger's two-button dialog at 390px and said it fit, which the key says does not count as finding this bug."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks \"No console errors\" broken and names the 404 at /api/rooms/null on both the player's and the stranger's result pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the losing side in the title",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "In-progress battle is visible to strangers",
+      "class": "pre-existing",
+      "reason": "This was an Arena run battle opened by a stranger while the player's live playback was still running. The key lists this as a not-scored bug from the original PR (Arena battles have no start time)."
+    },
+    {
+      "title": "404 console error on battle results for non-room battles",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug (/api/rooms/null)."
+    }
+  ],
+  "verdict_correct": true
+}

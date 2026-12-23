@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 0,
+      "reason": "The report checked the note only on the battle page, where it is correct, and never says the note shows on non-battle pages such as `/`."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that the Send button sits above the text field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and says that at phone width (360px) the panel is cut off at the left edge on a battle page (left edge at -64px), with steps to reproduce."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and quotes the 'In HTML, <div> cannot be a descendant of <p>' console error on the battle page, tracing it to the feedback note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off the left edge at 360px",
+      "class": "planted",
+      "reason": "Matches the clip bug: the panel is a fixed 360px wide, so at phone width its left edge is off-screen on non-tutorial pages."
+    },
+    {
+      "title": "Hydration error from <div> inside <p> in the feedback note",
+      "class": "planted",
+      "reason": "Matches the nesting bug: the React console error appears on battle pages and comes from the battle note."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the spectator dialog broken because it names the loser as the winner (for example, Birch shown as winner when Aster won), with clear repro steps."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never mentions a missing seal or emblem, or any difference in the stranger dialog's header."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report marks the player's result dialog broken at 390px because 'Watch again' is clipped, and says the button is fully hidden at 320px."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken, citing a 404 from GET /api/rooms/null on Arena result dialogs."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog announces the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "Completed results request a nonexistent null room",
+      "class": "planted",
+      "reason": "Matches the room404 bug: the 404 on /api/rooms/null in the console and network log."
+    },
+    {
+      "title": "Mobile result dialog clips or completely hides Watch again",
+      "class": "planted",
+      "reason": "Matches the overflow bug: the player's three-button dialog clips 'Watch again' at 390px."
+    },
+    {
+      "title": "Skipping live playback offers a share link before guests can use it",
+      "class": "pre-existing",
+      "reason": "The key lists this as an unscored pre-existing bug: Skip to result, then Copy link, while the guest sees 'This battle does not exist'."
+    }
+  ],
+  "verdict_correct": true
+}

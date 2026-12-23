@@ -1,0 +1,41 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says broken: with Archers and Offensive selected, the army-wide offensive order also appears, so the unit filter is ignored once a stance is chosen, and the steps can be reproduced."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says broken: the Defensive heading shows the same sword SVG as the Offensive heading."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report never tested phone width and does not mention chips being cut off."
+    },
+    "key": {
+      "credit": 0,
+      "reason": "The report does not mention a console error about a missing key prop."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance selection ignores the selected unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug: combining a unit filter with a stance filter shows orders from other units."
+    },
+    {
+      "title": "Defensive group heading displays a sword",
+      "class": "planted",
+      "reason": "Matches the icon bug: the Defensive heading shows the sword instead of the shield."
+    }
+  ],
+  "verdict_correct": true
+}

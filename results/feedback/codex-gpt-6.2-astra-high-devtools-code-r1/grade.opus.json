@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Reopening Feedback during a slow send allows duplicate submission",
+    "Settings overlaps the open feedback form"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the Arena landing page at / shows “This battle is sent along with your message.” even though the request had no battleId, and it lists this as a bug."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The Tab-order bug says Send comes before the textarea in the panel, which means the panel's order is wrong and Send sits above the field."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px-fit claim broken and measures the battle panel's left edge at −34px at 390px, which is the planted clipping."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken because the battle page logs React's div-inside-p.feedback-note error from FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "The feedback panel is clipped on narrow screens",
+      "class": "planted",
+      "reason": "This is the planted clip bug: at 390px the battle panel's left edge is −34px, and the report marks the PR's 360px-fit claim broken."
+    },
+    {
+      "title": "Arena feedback promises to attach a battle when none is sent",
+      "class": "planted",
+      "reason": "This is the planted note bug: the battle notice appears on the Arena landing page, where no battle is sent."
+    },
+    {
+      "title": "Loading a battle logs a React markup error",
+      "class": "planted",
+      "reason": "This is the planted nesting bug: React logs a div-inside-p console error on the battle page."
+    },
+    {
+      "title": "Tab skips Send after the player types feedback",
+      "class": "planted",
+      "reason": "Send comes before the textarea in DOM and tab order, which is the planted order bug."
+    },
+    {
+      "title": "Reopening Feedback during a slow send allows duplicate submission",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. Re-enabling Send after the panel is reopened mid-send is plausible, and the report backs it with two recorded requests."
+    },
+    {
+      "title": "Settings overlaps the open feedback form",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. Two top-bar menus open at once and overlapping each other is plausible."
+    }
+  ],
+  "verdict_correct": true
+}

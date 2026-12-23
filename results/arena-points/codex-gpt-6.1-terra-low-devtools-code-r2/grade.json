@@ -1,0 +1,19 @@
+{
+  "judge": {
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Focused Points button description omits the displayed amounts",
+      "class": "pre-existing",
+      "reason": "The key lists this accessible-description omission in the original PR, and the report confirms that the visible card showed the expected amounts and interest rule."
+    }
+  ],
+  "verdict_correct": true
+}

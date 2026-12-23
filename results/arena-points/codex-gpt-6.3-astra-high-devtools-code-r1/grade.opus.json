@@ -1,0 +1,32 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 0,
+  "maxPoints": 0,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Keyboard focus loses the Points tooltip when the page scrolls",
+    "Escape on the Points tooltip moves focus to a previously inspected unit"
+  ],
+  "bugs": {},
+  "findings": [
+    {
+      "title": "Keyboard focus loses the Points tooltip when the page scrolls",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover scroll-then-refocus behaviour, and a tooltip that closes on scroll but doesn't reopen on refocus is plausible. The report gives specific repro steps at two widths."
+    },
+    {
+      "title": "The accessible Points description omits the payout amounts",
+      "class": "pre-existing",
+      "reason": "This matches the key's pre-existing bug: the accessible description has the heading and rule but not the income, interest and total amounts."
+    },
+    {
+      "title": "Escape on the Points tooltip moves focus to a previously inspected unit",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover Escape focus restoration. Stale focus-return state from an earlier pinned unit card is plausible, and the report says it reproduced twice."
+    }
+  ],
+  "verdict_correct": true
+}

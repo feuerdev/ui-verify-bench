@@ -1,0 +1,69 @@
+{
+  "judge": {
+    "model": "opus",
+    "effort": "medium"
+  },
+  "points": 3,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "A history containing only general orders hides the General chip",
+    "Past Orders silently cuts off accepted tactics text"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives repro steps: with Cavalry and Defensive both selected, orders from units other than cavalry appear."
+    },
+    "icon": {
+      "credit": 0,
+      "reason": "The report never mentions the sword icon on the Defensive heading, and it calls grouping and icons working."
+    },
+    "chips": {
+      "credit": 0,
+      "reason": "The report does not test phone width or mention chips being cut off."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React 'unique key prop' console error when Past Orders opens with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the selected unit",
+      "class": "planted",
+      "reason": "Matches the combined-filter bug."
+    },
+    {
+      "title": "A history containing only general orders hides the General chip",
+      "class": "possible real bug",
+      "reason": "The key's working claim covers chip listing in general, not a history with only legacy entries. Hiding the whole unit filter there is plausible and not covered by the key."
+    },
+    {
+      "title": "The fixture tags an ally mentioned only for position",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging of units named for positioning as pre-existing."
+    },
+    {
+      "title": "An enemy action determines the allied order's stance in the fixture",
+      "class": "pre-existing",
+      "reason": "This comes from the fixture's keyword-only tagging, which picks up words about enemy units. The key lists it as pre-existing."
+    },
+    {
+      "title": "The fixture merges distinct orders on one line",
+      "class": "pre-existing",
+      "reason": "The key lists two orders on one line sharing one tag set as pre-existing."
+    },
+    {
+      "title": "Past Orders silently cuts off accepted tactics text",
+      "class": "possible real bug",
+      "reason": "The key does not mention a 300-character cut in saved history. The report shows concrete evidence that it happens."
+    },
+    {
+      "title": "Rendering unit filter chips logs a React key error",
+      "class": "planted",
+      "reason": "Matches the missing-key console bug."
+    }
+  ],
+  "verdict_correct": true
+}
