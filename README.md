@@ -22,8 +22,6 @@ Each buggy scenario has one bug per type: state, layout, responsive and console.
 - `bugs.patch` and `bugs.json`: the planted bugs and their points.
 - `key.md`: the answer key with the planted bugs, the claims that work, known bugs that aren't scored, and the grading rules.
 
-The past-orders pull request was written by [Louis Graf](https://github.com/LouisGraf) and is included with permission.
-
 ## How a run works
 
 The agent gets [the brief](lib/brief.md) with the pull request's description, a browser tool and 10 minutes. With code access, it also gets a clone whose last commit is the pull request. It runs without personal instructions, skills or plugins. It ends its report with a verdict: approve or request changes.
