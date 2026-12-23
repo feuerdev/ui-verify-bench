@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Typing during a send re-enables Send and drops the result"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken: /, /run, /friends and the guide show 'This battle is sent along with your message.', and the /run request carried no battle."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "Its bugs list says Send sits between the 'Feedback' label and the text box."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks the 360px claim broken: the panel's left edge is at -34px at 390px wide on the home and battle pages, cutting off the label and field."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'no console errors' broken because battle pages log '<div> cannot be a descendant of <p>'."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on phone widths",
+      "class": "planted",
+      "reason": "Matches clip: the panel is 360px wide with its left edge off-screen at 390px on non-tutorial pages."
+    },
+    {
+      "title": "Pages without a battle say the battle is sent along",
+      "class": "planted",
+      "reason": "Matches note."
+    },
+    {
+      "title": "Console error for a div inside a p on battle pages",
+      "class": "planted",
+      "reason": "Matches nesting."
+    },
+    {
+      "title": "Send button sits above the message box",
+      "class": "planted",
+      "reason": "Matches order."
+    },
+    {
+      "title": "Typing during a send re-enables Send and drops the result",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. The report's evidence (send.reset() in onChange, two requests made, a failure not shown) makes it plausible, and it differs from the working claim about clearing after a successful send."
+    }
+  ],
+  "verdict_correct": true
+}

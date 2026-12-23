@@ -1,0 +1,58 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Multi-unit orders are truncated by their icons"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says Shield Infantry + Offensive lists Archers and Cavalry orders, gives steps to reproduce it, and marks the stance-filter claim broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword instead of a shield and marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 390px several chips, including General, are cut off in an overflow:hidden row and can't be reached, and lists this as a bug."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists React's missing unique \"key\" prop console error, raised when the panel opens, as a bug."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter discards the unit filter",
+      "class": "planted",
+      "reason": "Matches the 'combined' bug."
+    },
+    {
+      "title": "Filter chips hidden and panel overflows on narrow screens",
+      "class": "planted",
+      "reason": "Matches the 'chips' bug. The small sideways page scroll comes from the same layout problem."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' bug."
+    },
+    {
+      "title": "Multi-unit orders are truncated by their icons",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. The report measured a 77px text column at 1280px with ellipsis truncation, so it plausibly happens, though it may be a design choice."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the 'key' bug."
+    }
+  ],
+  "verdict_correct": true
+}

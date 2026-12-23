@@ -1,0 +1,69 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Web typecheck fails (TS2322 at plan.tsx:101)",
+    "Lint fails on formatting in apps/server/src/battles.test.ts"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report lists it as a bug and marks the stance claim broken: Cavalry + Defensive shows every defensive order, so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: the Defensive group heading shows a sword instead of a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report lists it as a bug with steps: at 375px the Cavalry, Archers and General chips are clipped by overflow: hidden and can't be scrolled to."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: React's 'unique key prop' error appears in TacticsField when Past orders opens, coming from the unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Web typecheck fails (TS2322 at plan.tsx:101)",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover it. A type error in the changed web file is plausible, and it contradicts the PR's '0 errors' claim."
+    },
+    {
+      "title": "Unit filter ignored when a stance is selected",
+      "class": "planted",
+      "reason": "Matches the 'combined' bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword",
+      "class": "planted",
+      "reason": "Matches the 'icon' bug."
+    },
+    {
+      "title": "Filter chips unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the 'chips' bug."
+    },
+    {
+      "title": "Lint fails on formatting in apps/server/src/battles.test.ts",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover it. The planted bugs only touch the web client, so a Prettier failure in a server file would come from the PR itself, and that is plausible."
+    },
+    {
+      "title": "Missing React key on unit chips",
+      "class": "planted",
+      "reason": "Matches the 'key' bug."
+    },
+    {
+      "title": "Fixture misses verb forms such as 'charges' and 'flanks'",
+      "class": "pre-existing",
+      "reason": "The key lists fixture keyword tagging that misses some phrasings as a pre-existing bug, not scored."
+    }
+  ],
+  "verdict_correct": true
+}

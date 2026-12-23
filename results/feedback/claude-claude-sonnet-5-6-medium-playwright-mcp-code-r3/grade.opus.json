@@ -1,0 +1,65 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Editing during a pending send allows a duplicate submission",
+    "Failed send is silent if you type or close the panel while it is pending",
+    "Name field is squeezed on phones by the new button"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken: it says the 'This battle is sent along' note shows on / and /friends, where no battle is sent, and gives steps to reproduce."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says that Send sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: it says the panel's left edge is at -34px at 390px on the home and battle pages and that labels are cut off, which matches the planted bug."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls it broken: it says battle pages log React's '<div> cannot be a descendant of <p>' error and marks the 'No console errors' claim as broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off the left edge on phones",
+      "class": "planted",
+      "reason": "This matches the clip bug: the 360px-wide panel overflows at 390px, with the left edge at -34px."
+    },
+    {
+      "title": "Panel says a battle is sent when there is none",
+      "class": "planted",
+      "reason": "This matches the note bug: the battle note appears on pages that are not battle pages."
+    },
+    {
+      "title": "Console error on battle pages from <div> inside <p>",
+      "class": "planted",
+      "reason": "This matches the nesting bug. The report also marks the 'No console errors' claim broken for the same issue."
+    },
+    {
+      "title": "Editing during a pending send allows a duplicate submission",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. The report gives specific steps and saw 2 POSTs, which it says come from send.reset() being called while a send is pending, so it plausibly happens."
+    },
+    {
+      "title": "Failed send is silent if you type or close the panel while it is pending",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. It plausibly happens because resetting the mutation state while a send is pending would clear the error."
+    },
+    {
+      "title": "Name field is squeezed on phones by the new button",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. The report gives measured widths, and adding a button to the top bar could plausibly squeeze the name field."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,56 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says broken: Spearmen + Offensive showed archer, cavalry and army-wide orders, so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says broken: the Defensive group heading shows a sword icon instead of a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says broken: at 375px the General chip is cut off, overflow is hidden and the chip row can't scroll."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report names the React 'unique key' console error that appears when Past orders opens with unit chips."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter overrides unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug: with a stance selected, the unit filter is ignored."
+    },
+    {
+      "title": "Defensive group heading uses sword icon",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "Unit filter chips clipped on narrow screens",
+      "class": "planted",
+      "reason": "Matches the chips bug: General is unreachable at phone width."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the key bug's console error."
+    },
+    {
+      "title": "Fixture stance heuristic mis-tags common phrasings",
+      "class": "pre-existing",
+      "reason": "The key lists keyword-only fixture tagging, including missed stances, as pre-existing and not scored."
+    }
+  ],
+  "verdict_correct": true
+}

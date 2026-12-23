@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: the arena home and Friends pages say 'This battle is sent along with your message.' even though the Friends request held no battle."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: Send is a full-width button between the 'Feedback' label and the text field, both on screen and in tab order."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report lists it as a bug and marks the 390px and 360px claims broken: the panel is always 360px wide, and on a battle page at 390px its left edge is at -34px with the content cut off."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken: battle pages log React's '<div> cannot be a descendant of <p>' error from the feedback note in FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel runs off the left edge on phones",
+      "class": "planted",
+      "reason": "Matches the clip bug: a fixed 360px panel whose left edge is at -34px at 390px wide on a battle page."
+    },
+    {
+      "title": "Panel says a battle is sent along on pages without a battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note shows on the arena home and Friends pages."
+    },
+    {
+      "title": "React console error on battle pages from invalid HTML in the feedback note",
+      "class": "planted",
+      "reason": "Matches the nesting bug: the <div>-inside-<p> error on /battles/<id>."
+    },
+    {
+      "title": "Send button is above the message field",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -1,0 +1,13 @@
+{
+  "exit": 143,
+  "usageLimit": false,
+  "timedOut": true,
+  "harnessError": false,
+  "seconds": 604,
+  "models": [],
+  "toolCalls": 24,
+  "tokens": null,
+  "listPriceUsd": null,
+  "leaks": [],
+  "verdict": null
+}

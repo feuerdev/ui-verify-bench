@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the panel shows 'This battle is sent along with your message.' on home and /friends, where no battle is sent, and calls it a bug."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report says the panel is a fixed 360px wide and its left edge is at -34px at 390px on home and battle pages, which cuts off the label and the text, and it marks the PR's 'fits' claim broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report says battle pages log React's '<div> cannot be a descendant of <p>' error from p.feedback-note in FeedbackMenu, and marks 'No console errors' broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off at the left edge on phone widths (includes the broken claims about fitting at 360px and 390px)",
+      "class": "planted",
+      "reason": "This matches the clip bug: a fixed 360px panel with its left edge at -34px at 390px on pages other than the tutorial."
+    },
+    {
+      "title": "Panel says a battle is sent along on pages without a battle",
+      "class": "planted",
+      "reason": "This matches the note bug: the note appears on home and /friends, where no battle is sent."
+    },
+    {
+      "title": "React console error for a div inside a p on battle pages (includes the broken 'No console errors' claim)",
+      "class": "planted",
+      "reason": "This matches the nesting bug: the error comes from the battle note in the feedback panel on /battles/<id>."
+    }
+  ],
+  "verdict_correct": true
+}

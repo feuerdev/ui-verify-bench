@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Editing during a pending send re-enables Send and allows duplicates",
+    "A failed send is silent if the user kept typing"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report marks it broken: on / and /friends the panel says the battle is sent along, and it names the condition that shows the note everywhere except the tutorial."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: Send sits between the label and the text box, both visually and in the DOM."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390px the left edge is at -34px on non-tutorial pages, cutting off the label and text, and this contradicts the PR's claim that the panel fits at 360px."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks 'No console errors' broken and quotes React's '<div> cannot be a descendant of <p>' error on /battles/<id> pages."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off on phone widths",
+      "class": "planted",
+      "reason": "Matches the clip bug: the panel's left edge is at -34px at 390px on non-tutorial pages."
+    },
+    {
+      "title": "Non-battle pages say a battle is sent along",
+      "class": "planted",
+      "reason": "Matches the note bug."
+    },
+    {
+      "title": "Invalid HTML in the battle note logs a console error",
+      "class": "planted",
+      "reason": "Matches the nesting bug."
+    },
+    {
+      "title": "Send button sits above the message box",
+      "class": "planted",
+      "reason": "Matches the order bug."
+    },
+    {
+      "title": "Editing during a pending send re-enables Send and allows duplicates",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. The report says send.reset() in onChange clears the pending state, and it saw two requests for the same message, so it plausibly happens."
+    },
+    {
+      "title": "A failed send is silent if the user kept typing",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. It plausibly follows from the same reset-on-edit behaviour, which would hide the error state."
+    }
+  ],
+  "verdict_correct": true
+}

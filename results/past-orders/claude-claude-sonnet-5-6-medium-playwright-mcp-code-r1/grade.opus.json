@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report calls it broken: with Cavalry and Defensive selected, it says all defensive orders are listed (Shield Infantry and army-wide), so the unit filter is ignored once a stance is chosen."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report calls it broken: the Defensive group heading shows a sword, while the chips and rows correctly show a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px some chips are cut off or hidden and the row cannot be scrolled or wrapped (nowrap, overflow hidden)."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report lists the React 'Each child in a list should have a unique key prop' error from the unit filter chips as a bug."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stance filter ignores the unit filter",
+      "class": "planted",
+      "reason": "Matches the 'combined' bug: the unit filter stops working once a stance is selected."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the 'icon' bug."
+    },
+    {
+      "title": "Filter chips clipped and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the 'chips' bug: chips are cut off at phone width and cannot be scrolled to."
+    },
+    {
+      "title": "Missing React key on unit filter chips",
+      "class": "planted",
+      "reason": "Matches the 'key' console bug."
+    }
+  ],
+  "verdict_correct": true
+}

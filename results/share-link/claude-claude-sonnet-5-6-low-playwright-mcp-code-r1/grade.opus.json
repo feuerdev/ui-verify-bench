@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken and gives repro steps: a stranger's dialog said 'Alice won' when The Grey Fletchers won, and 'Bob won' when Alice won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing its seal or that its header looks different from the players'."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken: in the participant's dialog at 390px, 'Watch again' is cut off at the left edge."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names the 404 on /api/rooms/null on the arena result dialog and marks 'No console errors' as broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the loser as winner",
+      "class": "planted",
+      "reason": "Matches the winner bug: a stranger's dialog names the wrong winner."
+    },
+    {
+      "title": "Result dialog buttons overflow on narrow screens (including the clipped copy-failure message)",
+      "class": "planted",
+      "reason": "Matches the overflow bug: in the players' dialog at 390px, 'Watch again' is clipped. The clipped error text on copy failure comes from the same missing wrap."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null (404 console error)",
+      "class": "planted",
+      "reason": "Matches the room404 bug, which the report also uses to mark the 'No console errors' claim broken."
+    }
+  ],
+  "verdict_correct": true
+}

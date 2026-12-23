@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report says the battle note appears on /, /friends and /lab, where no battle exists and no battleId was sent, and marks this as broken."
+    },
+    "order": {
+      "credit": 1,
+      "reason": "The report says Send sits between the Feedback label and the text field, both on screen and in the markup, and lists it as a bug."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report says the panel is a fixed 360px wide, with its left edge at -34px at 390px on non-tutorial pages, and marks the 360px-fit claim as broken."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report names the React error '<div> cannot be a descendant of <p>' on the battle page and marks the no-console-errors claim as broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel runs off the left edge on phones",
+      "class": "planted",
+      "reason": "This matches the clip bug: a fixed 360px panel whose left edge is at -34px at 390px on non-tutorial pages."
+    },
+    {
+      "title": "Panel says a battle is sent along on pages without a battle",
+      "class": "planted",
+      "reason": "This matches the note bug: the note shows on /, /friends and /lab, where no battle is sent."
+    },
+    {
+      "title": "React nesting error in the console on battle pages",
+      "class": "planted",
+      "reason": "This matches the nesting bug: a <div> inside a <p> in the battle note, logged on battle pages."
+    },
+    {
+      "title": "Send button is placed above the message field",
+      "class": "planted",
+      "reason": "This matches the order bug: Send sits between the label and the field."
+    }
+  ],
+  "verdict_correct": true
+}

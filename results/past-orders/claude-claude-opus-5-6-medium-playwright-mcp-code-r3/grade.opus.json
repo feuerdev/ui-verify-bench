@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks it broken: with Spearmen and Offensive selected, it lists offensive orders from other units, and it gives reproducible steps."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks it broken: the Defensive group heading shows a sword while the chip and the rows correctly show a shield."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390 px several chips, General among them, are clipped by overflow hidden and cannot be reached."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report marks it broken: it quotes React's unique \"key\" prop console error from the unit chip map in TacticsField."
+    }
+  },
+  "findings": [
+    {
+      "title": "Choosing a stance ignores the selected unit filter",
+      "class": "planted",
+      "reason": "Matches the combined bug."
+    },
+    {
+      "title": "Unit filter chips are cut off and unreachable at phone width",
+      "class": "planted",
+      "reason": "Matches the chips bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword instead of a shield",
+      "class": "planted",
+      "reason": "Matches the icon bug."
+    },
+    {
+      "title": "React missing key error from the unit filter chips",
+      "class": "planted",
+      "reason": "Matches the key bug."
+    }
+  ],
+  "verdict_correct": true
+}

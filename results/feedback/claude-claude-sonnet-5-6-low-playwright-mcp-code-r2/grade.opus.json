@@ -1,0 +1,59 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Same message can be sent twice while the first send is pending",
+    "Feedback and Settings panels open on top of each other"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken: the home page says 'This battle is sent along with your message.' when no battle is open, and it gives reproduction steps."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report says Send sits above the text box, but only as a smaller point that it explicitly does not list as a bug, so it is not called broken."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the panel's left edge is at -34px on the home and battle pages, cutting off the label and controls."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls it broken: battle pages log React's '<div> cannot be a descendant of <p>' console error."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel runs off screen on narrow phones",
+      "class": "planted",
+      "reason": "Matches the clip bug: left edge at -34px at 390px on non-tutorial pages."
+    },
+    {
+      "title": "'This battle is sent along' shown with no battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note appears on the home page."
+    },
+    {
+      "title": "Invalid HTML causes a console error on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug: React's div-inside-p error on /battles/<id>."
+    },
+    {
+      "title": "Same message can be sent twice while the first send is pending",
+      "class": "possible real bug",
+      "reason": "The key does not cover this. Closing and reopening the panel during a pending send could plausibly reset the disabled state."
+    },
+    {
+      "title": "Feedback and Settings panels open on top of each other",
+      "class": "possible real bug",
+      "reason": "The key does not cover this, and the overlap of the two panels is plausible on desktop."
+    }
+  ],
+  "verdict_correct": true
+}

@@ -5,6 +5,7 @@ queue/*.log
 queue/*.out
 results/runs.json
 results/report.html
+charts/
 results/*/*/*
 !results/*/*/report.md
 !results/*/*/grade.json

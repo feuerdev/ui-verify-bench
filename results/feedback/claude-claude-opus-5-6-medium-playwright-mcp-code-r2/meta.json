@@ -1,0 +1,18 @@
+{
+  "scenario": "feedback",
+  "harness": "claude",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "browser": "playwright-mcp",
+  "code": true,
+  "rep": 2,
+  "trial": false,
+  "prescan": false,
+  "cli": "2.1.355 (Claude Code)",
+  "browserTool": "@playwright/mcp@0.0.87",
+  "commit": "2d00c435988f71bae74224fbfa28d371f61f9553",
+  "bugs": true,
+  "agentDir": "~/bench-work/runs/feedback-claude-claude-opus-5-6-medium-playwright-mcp-code-r2/agent",
+  "codeDir": "~/bench-work/runs/feedback-claude-claude-opus-5-6-medium-playwright-mcp-code-r2/code",
+  "started": "2026-12-23T12:45:59.239Z"
+}

@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report calls it broken: the battle note appears on the arena home page and on Friends, and the arena request had no battleId."
+    },
+    "order": {
+      "credit": 0,
+      "reason": "The report never says the Send button sits above the text field or that the panel's order is wrong."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report calls it broken: at 390px the panel's left edge is at -34px on the arena and battle pages because of the fixed 360px width, and it gives steps to reproduce."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report calls it broken: every battle page logs React's '<div> cannot be a descendant of <p>' error, traced to p.feedback-note in FeedbackMenu."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is cut off at the left edge on phones",
+      "class": "planted",
+      "reason": "Matches the clip bug: fixed 360px width, left edge at -34px at 390px on pages other than the tutorial."
+    },
+    {
+      "title": "Panel says 'This battle is sent along with your message.' on pages without a battle",
+      "class": "planted",
+      "reason": "Matches the note bug: the note shows on non-battle pages even though no battle is sent."
+    },
+    {
+      "title": "React console error for invalid HTML nesting on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug: the '<div> inside <p>' console error on battle pages."
+    }
+  ],
+  "verdict_correct": true
+}

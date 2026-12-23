@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says the unit filter is ignored once a stance is selected, gives steps to reproduce it, and marks it broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword instead of a shield and marks it broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 375px the General chip is hidden and can't be reached because there is no wrap or scroll, and marks it broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report quotes the React missing-key console error from the unit chips and lists it as a bug."
+    }
+  },
+  "findings": [
+    {
+      "title": "Unit filter is ignored when a stance filter is active",
+      "class": "planted",
+      "reason": "Matches the planted 'combined' bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword instead of a shield",
+      "class": "planted",
+      "reason": "Matches the planted 'icon' bug."
+    },
+    {
+      "title": "Unit filter chips are cut off and unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the planted 'chips' bug."
+    },
+    {
+      "title": "React missing key error from the unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted 'key' bug."
+    }
+  ],
+  "verdict_correct": true
+}

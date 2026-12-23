@@ -1,0 +1,46 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken: the stranger's dialog names the loser as the winner in both an arena battle and a room battle, and it gives steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the crown or dagger seal, or that its header looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken: in the players' dialog, 'Watch again' is cut off at 390px and pushed off the dialog at 320px."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken: GET /api/rooms/null returns 404 and logs a console error, which contradicts the PR's 'no console errors' claim."
+    }
+  },
+  "findings": [
+    {
+      "title": "Spectator result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "This matches the planted winner bug."
+    },
+    {
+      "title": "Result dialog buttons overflow off narrow screens (players' dialog at 390/320px, worse with copy failure)",
+      "class": "planted",
+      "reason": "This matches the planted overflow bug. The copy-failure case is the same missing wrap seen in a different state."
+    },
+    {
+      "title": "Arena result dialog requests /api/rooms/null (404 console error)",
+      "class": "planted",
+      "reason": "This matches the planted room404 bug. The broken 'No console errors' claim is the same issue."
+    }
+  ],
+  "verdict_correct": true
+}

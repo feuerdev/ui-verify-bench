@@ -55,6 +55,8 @@ node lib/report.mjs
 
 They write `results/runs.json` and `results/report.html`, and need Node 24.
 
+`node lib/charts.mjs results/runs.json charts` draws the same data as SVG charts into `charts/`.
+
 ## Known limits
 
 - All scenarios come from one app, and each setup has few runs. Small differences between setups can be chance.
@@ -63,6 +65,7 @@ They write `results/runs.json` and `results/report.html`, and need Node 24.
 - Claude Code has server-side flags that can change between runs. They weren't recorded before 16 December 2026, and one of them may affect Sonnet 5.5.
 - Some finished `feedback` runs were discarded and repeated because their log mentioned a rate limit, which the queue mistook for a usage limit.
 - GPT costs are calculated from token counts and [list prices](lib/prices.json). They leave out cache-write fees, which Codex reported as zero tokens, and the higher rate for very long requests. Claude costs are Claude Code's own figure.
+- A run that hits the 10-minute limit counts, but has no cost and is left out of the cost average.
 - The answer keys are public, so models trained on this repository may know the bugs.
 
 ## Running it

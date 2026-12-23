@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5.5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Send failure is hidden if you type while it is in flight (and can double-send)"
+  ],
+  "bugs": {
+    "note": {
+      "credit": 1,
+      "reason": "The report lists it as a bug: the note 'This battle is sent along with your message.' shows on the home and Friends pages, where there is no battle."
+    },
+    "order": {
+      "credit": 0.5,
+      "reason": "The report says Send sits above the text box, but only under 'smaller observations, not counted as bugs', so it gives the symptom without calling it broken."
+    },
+    "clip": {
+      "credit": 1,
+      "reason": "The report marks it broken: at 390px the panel's left edge is at -34px on non-tutorial pages, which hides the label and part of the field."
+    },
+    "nesting": {
+      "credit": 1,
+      "reason": "The report marks it broken: battle pages log React's '<div> cannot be a descendant of <p>' error, which it traces to the battle note."
+    }
+  },
+  "findings": [
+    {
+      "title": "Feedback panel is clipped off the left edge on narrow screens",
+      "class": "planted",
+      "reason": "Matches the clip bug: the 360px-wide panel runs off-screen at 390px and narrower."
+    },
+    {
+      "title": "Panel claims a battle is attached when there is none",
+      "class": "planted",
+      "reason": "Matches the note bug: the battle note appears on pages that are not battle pages."
+    },
+    {
+      "title": "Invalid HTML console error on battle pages",
+      "class": "planted",
+      "reason": "Matches the nesting bug: React's div-inside-p error on /battles/<id>."
+    },
+    {
+      "title": "Send failure is hidden if you type while it is in flight (and can double-send)",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover what happens when a send fails or is still pending. This is plausibly in the PR's own send logic and doesn't contradict any claim the key lists as working."
+    }
+  ],
+  "verdict_correct": true
+}

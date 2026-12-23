@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Squad card tells strangers that one side's squads are 'Yours'"
+  ],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report calls it broken: the stranger's dialog names the loser ('The Grey Fletchers won' when Alice won, 'Anna won' when Bob won), with steps to reproduce."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or that its header looks different from the players' dialog."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it broken: in the players' three-button dialog at 390px, 'Watch again' overflows to the left and is clipped, and the report says the stranger's dialog still fits."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report calls it broken and names GET /api/rooms/null returning 404 in the console when the result dialog opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the winner bug."
+    },
+    {
+      "title": "'Watch again' cut off in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the overflow bug: buttons don't wrap in the players' three-button dialog at phone width."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the room404 bug."
+    },
+    {
+      "title": "Squad card tells strangers that one side's squads are 'Yours'",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover it, and it is plausible that the squad card keeps player-perspective wording for spectators."
+    }
+  ],
+  "verdict_correct": true
+}

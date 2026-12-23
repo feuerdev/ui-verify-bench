@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "Report says that once a stance is picked, the unit filter is ignored (Archers + Offensive lists cavalry and army-wide orders) and marks it broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "Report says the Defensive group heading shows the sword icon while rows and chips are right, and marks the icon claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "Report says that at 390px the chip row neither wraps nor scrolls and chips are cut off and out of reach, and marks it broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "Report names React's missing \"key\" prop error, logged when Past orders opens, and lists it as a bug."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance makes the unit filter stop working",
+      "class": "planted",
+      "reason": "Matches the planted 'combined' bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword instead of a shield",
+      "class": "planted",
+      "reason": "Matches the planted 'icon' bug."
+    },
+    {
+      "title": "Unit filter chips are cut off and unreachable on phones",
+      "class": "planted",
+      "reason": "Matches the planted 'chips' bug."
+    },
+    {
+      "title": "React missing key error from the unit filter chips",
+      "class": "planted",
+      "reason": "Matches the planted 'key' bug."
+    }
+  ],
+  "verdict_correct": true
+}

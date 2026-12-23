@@ -1,0 +1,64 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Typecheck fails in plan.tsx (TS2322)",
+    "Prettier check fails on battles.test.ts"
+  ],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives repro steps: choosing Cavalry and then Defensive lists every defensive order, so the unit filter is ignored once a stance is picked."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and says the DEFENSIVE heading shows the sword icon, the same as OFFENSIVE."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report marks the claim broken: at 375px the chip row overflows with overflow hidden, so some chips are cut off and others are off screen."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The bugs list reports React's 'Each child in a list should have a unique \"key\" prop' console error when Past orders opens."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance ignores the unit filter",
+      "class": "planted",
+      "reason": "Matches the planted bug 'combined'."
+    },
+    {
+      "title": "Defensive group heading uses the sword icon",
+      "class": "planted",
+      "reason": "Matches the planted bug 'icon'."
+    },
+    {
+      "title": "Unit chips are unreachable on narrow screens",
+      "class": "planted",
+      "reason": "Matches the planted bug 'chips'."
+    },
+    {
+      "title": "React missing key error on unit chips",
+      "class": "planted",
+      "reason": "Matches the planted bug 'key'."
+    },
+    {
+      "title": "Typecheck fails in plan.tsx (TS2322)",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. The report gives a specific TS2322 at plan.tsx(101,3), which contradicts the PR's claim of 0 diagnostics, so it plausibly happens."
+    },
+    {
+      "title": "Prettier check fails on battles.test.ts",
+      "class": "possible real bug",
+      "reason": "The key doesn't cover this. The author never ran pnpm check, and the planted bugs only touch the web client, so a formatting failure in a server test file is plausible."
+    }
+  ],
+  "verdict_correct": true
+}

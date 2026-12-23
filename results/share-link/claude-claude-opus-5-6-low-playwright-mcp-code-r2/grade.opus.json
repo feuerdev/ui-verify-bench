@@ -1,0 +1,53 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 5,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [
+    "Squad cards address strangers as a player ('Yours', 'Enemy', 'Target: your ...')"
+  ],
+  "bugs": {
+    "winner": {
+      "credit": 1,
+      "reason": "The report marks the claim broken and gives repro steps: the stranger's dialog names the loser ('The Bronze Wall won' or 'Bob won') when Alice won."
+    },
+    "seal": {
+      "credit": 0,
+      "reason": "The report never says the stranger's dialog is missing the seal or that its header looks different, and it even says the dialog layout fits."
+    },
+    "overflow": {
+      "credit": 1,
+      "reason": "The report calls it a bug: at 390px the player's three-button dialog overflows to the left, so only 'h again' is visible."
+    },
+    "room404": {
+      "credit": 1,
+      "reason": "The report names the 404 for GET /api/rooms/null in the console when the result dialog opens and marks 'No console errors' as broken."
+    }
+  },
+  "findings": [
+    {
+      "title": "Stranger's result dialog names the loser as the winner",
+      "class": "planted",
+      "reason": "Matches the planted winner bug."
+    },
+    {
+      "title": "'Watch again' cut off in the player's result dialog at 390px",
+      "class": "planted",
+      "reason": "Matches the planted overflow bug in the players' three-button dialog."
+    },
+    {
+      "title": "Result dialog requests /api/rooms/null and logs a 404",
+      "class": "planted",
+      "reason": "Matches the planted room404 bug."
+    },
+    {
+      "title": "Squad cards address strangers as a player ('Yours', 'Enemy', 'Target: your ...')",
+      "class": "possible real bug",
+      "reason": "The key does not cover this, and it plausibly happens because the replay's squad cards may not have been made neutral for spectators."
+    }
+  ],
+  "verdict_correct": true
+}

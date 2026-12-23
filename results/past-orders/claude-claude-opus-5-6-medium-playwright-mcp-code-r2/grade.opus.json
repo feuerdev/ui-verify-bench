@@ -1,0 +1,51 @@
+{
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  },
+  "points": 6,
+  "maxPoints": 6,
+  "falsePositives": 0,
+  "possibleRealBugs": [],
+  "bugs": {
+    "combined": {
+      "credit": 1,
+      "reason": "The report says that choosing a stance makes the list ignore the selected unit (Archers/Cavalry + Defensive shows every defensive order), gives steps to reproduce it, and marks the claim broken."
+    },
+    "icon": {
+      "credit": 1,
+      "reason": "The report says the Defensive group heading shows a sword instead of a shield while the rows and chip are correct, and marks the grouping claim broken."
+    },
+    "chips": {
+      "credit": 1,
+      "reason": "The report says that at 390px the unit chips don't wrap and have overflow hidden, so Archers is clipped and General is off-screen and unreachable, and marks the claim broken."
+    },
+    "key": {
+      "credit": 1,
+      "reason": "The report gives the React 'Each child in a list should have a unique \"key\" prop' console error from the unit chips when Past orders open, and lists it as a bug."
+    }
+  },
+  "findings": [
+    {
+      "title": "Selecting a stance makes the unit filter ignored",
+      "class": "planted",
+      "reason": "This matches the 'combined' planted bug."
+    },
+    {
+      "title": "Defensive group heading shows a sword instead of a shield",
+      "class": "planted",
+      "reason": "This matches the 'icon' planted bug."
+    },
+    {
+      "title": "Unit filter chips are cut off and unreachable on phones",
+      "class": "planted",
+      "reason": "This matches the 'chips' planted bug."
+    },
+    {
+      "title": "React missing key error from the unit filter chips",
+      "class": "planted",
+      "reason": "This matches the 'key' planted bug."
+    }
+  ],
+  "verdict_correct": true
+}
